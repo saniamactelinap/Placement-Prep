@@ -1,0 +1,15 @@
+{
+  "mode": "MANUAL",
+  "allowed_modes": [
+    "MANUAL",
+    "VERIFIED_AUTO_COMMIT",
+    "VERIFIED_AUTO_PUSH"
+  ],
+  "require_java_validation": true,
+  "require_health_check": true,
+  "require_secret_scan": true,
+  "max_files_per_commit_warning": 25,
+  "remote": "origin",
+  "branch": "main",
+  "notes": "MANUAL is the default mode. Never enable VERIFIED_AUTO_COMMIT or VERIFIED_AUTO_PUSH without explicit user approval."
+}
