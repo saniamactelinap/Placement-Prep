@@ -149,15 +149,30 @@ def parse_index_rows(index_path: Path) -> tuple[str, list[dict[str, str]]]:
     return content, rows
 
 
+def normalize_slot(slot: str, now_utc: dt.datetime | None = None) -> str:
+    cleaned = slot.strip().lower()
+    if cleaned == "auto":
+        ref = now_utc or dt.datetime.now(dt.timezone.utc)
+        return "morning" if ref.hour < 12 else "night"
+    if cleaned not in {"morning", "night"}:
+        raise CurriculumError(f"Unsupported session slot {slot!r}. Expected 'auto', 'morning', or 'night'.")
+    return cleaned
+
+
 def select_next_task(
     manifest: list[dict],
     existing_rows: list[dict[str, str]],
     target_date: dt.date,
+    slot: str = "morning",
 ) -> tuple[dict | None, str]:
+    norm_slot = normalize_slot(slot)
+    slot_label = norm_slot.capitalize()
     date_str = target_date.isoformat()
+    date_key = f"{date_str} ({slot_label})"
+
     seen_dates = {row["date"] for row in existing_rows}
-    if date_str in seen_dates:
-        return None, f"Assignment already generated for {date_str}; skipping to prevent duplicate."
+    if date_key in seen_dates or (norm_slot == "morning" and date_str in seen_dates):
+        return None, f"Assignment already generated for {date_key}; skipping to prevent duplicate."
 
     seen_ids = {row["id"] for row in existing_rows}
     seen_titles = {row["title"].strip().lower() for row in existing_rows}
@@ -336,6 +351,7 @@ def render_assignment_markdown(
     task: dict,
     day_label: str,
     date_str: str,
+    slot_label: str = "Morning",
 ) -> str:
     sections = build_category_sections(task)
     objectives_md = "\n".join(f"- {obj}" for obj in task["learning_objectives"])
@@ -357,6 +373,7 @@ def render_assignment_markdown(
 - **Category:** {task['category']}
 - **Difficulty:** {task['difficulty']}
 - **DTCC Priority:** {task.get('dtcc_priority', 'High')}
+- **Session:** {slot_label}
 - **Generated Date (UTC):** {date_str}
 - **Assignment Status:** `GENERATED`
 
@@ -418,9 +435,9 @@ def update_index_content(
     )
 
 
-def build_commit_message(task: dict) -> str:
+def build_commit_message(task: dict, slot_label: str = "Morning") -> str:
     label = COMMIT_CATEGORY_LABEL.get(task["category"], task["category"].lower())
-    return f"docs(placement-prep): generate daily {label} assignment ({task['id']})"
+    return f"docs(placement-prep): generate {slot_label.lower()} {label} assignment ({task['id']})"
 
 
 def write_github_output(output_path: Path, values: dict[str, str]) -> None:
@@ -437,10 +454,13 @@ def run_generation(
     target_date: dt.date,
     dry_run: bool,
     repo_root: Path,
+    slot: str = "morning",
 ) -> dict:
+    norm_slot = normalize_slot(slot)
+    slot_label = norm_slot.capitalize()
     manifest = load_and_validate_manifest(manifest_path)
     index_content, existing_rows = parse_index_rows(index_path)
-    task, reason = select_next_task(manifest, existing_rows, target_date)
+    task, reason = select_next_task(manifest, existing_rows, target_date, slot=norm_slot)
 
     if task is None:
         return {"generated": False, "reason": reason}
@@ -450,6 +470,7 @@ def run_generation(
     year_str = f"{target_date.year:04d}"
     month_str = target_date.strftime("%B")
     date_str = target_date.isoformat()
+    date_key = f"{date_str} ({slot_label})"
 
     assignment_file = output_dir / year_str / month_str / day_label / "README.md"
     try:
@@ -461,9 +482,9 @@ def run_generation(
         os.path.relpath(assignment_file.resolve(), index_path.parent.resolve())
     ).as_posix()
 
-    markdown = render_assignment_markdown(task, day_label, date_str)
-    updated_index = update_index_content(index_content, task, date_str, rel_file_path, link_target)
-    commit_msg = build_commit_message(task)
+    markdown = render_assignment_markdown(task, day_label, date_str, slot_label=slot_label)
+    updated_index = update_index_content(index_content, task, date_key, rel_file_path, link_target)
+    commit_msg = build_commit_message(task, slot_label=slot_label)
 
     if not dry_run:
         assignment_file.parent.mkdir(parents=True, exist_ok=True)
@@ -476,7 +497,9 @@ def run_generation(
         "title": task["title"],
         "topic": task["topic"],
         "category": task["category"],
+        "slot": norm_slot,
         "date": date_str,
+        "date_key": date_key,
         "day_label": day_label,
         "file_path": rel_file_path,
         "commit_message": commit_msg,
@@ -490,6 +513,12 @@ def main() -> int:
     parser.add_argument("--index", default="Daily_Practice/INDEX.md", help="Path to Daily_Practice/INDEX.md.")
     parser.add_argument("--output-dir", default="Daily_Practice", help="Base directory for daily assignments.")
     parser.add_argument("--date", help="Override UTC date (YYYY-MM-DD) for deterministic runs/testing.")
+    parser.add_argument(
+        "--slot",
+        choices=["auto", "morning", "night"],
+        default="auto",
+        help="Session slot ('morning', 'night', or 'auto' from UTC hour).",
+    )
     parser.add_argument("--dry-run", action="store_true", help="Preview generation without writing files.")
     parser.add_argument("--commit-msg-file", help="Optional path to write the conventional commit message.")
     parser.add_argument("--github-output", help="Optional path to GITHUB_OUTPUT file.")
@@ -517,6 +546,7 @@ def main() -> int:
             target_date=target_date,
             dry_run=args.dry_run,
             repo_root=repo_root,
+            slot=args.slot,
         )
     except CurriculumError as exc:
         print(f"[ERROR] {exc}", file=sys.stderr)

@@ -2,9 +2,21 @@ name: Daily Preparation Assignment
 
 on:
   schedule:
-    # Runs daily at 00:30 UTC (06:00 IST)
-    - cron: "30 0 * * *"
+    # Runs twice daily:
+    # - 00:30 UTC (6:00 AM IST) -> Morning session
+    # - 14:30 UTC (8:00 PM IST) -> Night session
+    - cron: "30 0,14 * * *"
   workflow_dispatch:
+    inputs:
+      slot:
+        description: "Session slot (auto detects morning <12:00 UTC, night >=12:00 UTC)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - morning
+          - night
 
 permissions:
   contents: write
@@ -35,10 +47,33 @@ jobs:
         with:
           python-version: "3.13"
 
+      - name: Determine session slot
+        id: slot
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_SLOT: ${{ inputs.slot || 'auto' }}
+        run: |
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            UTC_HOUR=$(date -u +%H)
+            if [ "$((10#$UTC_HOUR))" -lt 12 ]; then
+              echo "value=morning" >> "$GITHUB_OUTPUT"
+            else
+              echo "value=night" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            case "$INPUT_SLOT" in
+              morning|night|auto) echo "value=$INPUT_SLOT" >> "$GITHUB_OUTPUT" ;;
+              *) echo "value=auto" >> "$GITHUB_OUTPUT" ;;
+            esac
+          fi
+
       - name: Generate next daily preparation assignment
         id: generate
+        env:
+          SLOT: ${{ steps.slot.outputs.value }}
         run: |
           python3 scripts/generate_daily_task.py \
+            --slot "$SLOT" \
             --commit-msg-file "${RUNNER_TEMP}/daily_commit_msg.txt" \
             --github-output "${GITHUB_OUTPUT}"
 

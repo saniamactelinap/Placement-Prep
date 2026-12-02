@@ -86,12 +86,13 @@ class DailyGeneratorTests(unittest.TestCase):
 
         content = expected_file.read_text(encoding="utf-8")
         self.assertIn("Assignment Status:** `GENERATED`", content)
+        self.assertIn("Session:** Morning", content)
         self.assertNotIn("Assignment Status:** `COMPLETED`", content)
         self.assertIn("## 1. Beginner Explanation", content)
         self.assertIn("## 8. Completion Checklist", content)
 
         idx_content = self.index.read_text(encoding="utf-8")
-        self.assertIn("| PREP-001 | Java Basics | Java | Java | 2026-12-02 |", idx_content)
+        self.assertIn("| PREP-001 | Java Basics | Java | Java | 2026-12-02 (Morning) |", idx_content)
         self.assertIn("| GENERATED |", idx_content)
         self.assertIn("(2026/December/Day_001/README.md)", idx_content)
 
@@ -129,8 +130,8 @@ class DailyGeneratorTests(unittest.TestCase):
         self.manifest.write_text(json.dumps(tasks), encoding="utf-8")
         date = dt.date(2026, 12, 5)
 
-        first = gen.run_generation(self.manifest, self.index, self.output_dir, date, False, self.root)
-        second = gen.run_generation(self.manifest, self.index, self.output_dir, date, False, self.root)
+        first = gen.run_generation(self.manifest, self.index, self.output_dir, date, False, self.root, slot="morning")
+        second = gen.run_generation(self.manifest, self.index, self.output_dir, date, False, self.root, slot="morning")
 
         self.assertTrue(first["generated"])
         self.assertFalse(second["generated"])
@@ -138,6 +139,42 @@ class DailyGeneratorTests(unittest.TestCase):
 
         _, rows = gen.parse_index_rows(self.index)
         self.assertEqual(len(rows), 1)
+
+    def test_morning_and_night_runs_same_date_generate_distinct_tasks(self) -> None:
+        tasks = [
+            make_task("PREP-001", "Java Basics", "Java", "Java", "Beginner"),
+            make_task("PREP-002", "Two Sum", "HashMaps", "DSA", "Easy"),
+            make_task("PREP-003", "Valid Anagram", "Strings", "DSA", "Easy"),
+        ]
+        self.manifest.write_text(json.dumps(tasks), encoding="utf-8")
+        date = dt.date(2026, 12, 2)
+
+        morning = gen.run_generation(self.manifest, self.index, self.output_dir, date, False, self.root, slot="morning")
+        night = gen.run_generation(self.manifest, self.index, self.output_dir, date, False, self.root, slot="night")
+        night_repeat = gen.run_generation(self.manifest, self.index, self.output_dir, date, False, self.root, slot="night")
+
+        self.assertTrue(morning["generated"])
+        self.assertTrue(night["generated"])
+        self.assertFalse(night_repeat["generated"])
+
+        self.assertEqual(morning["task_id"], "PREP-001")
+        self.assertEqual(morning["day_label"], "Day_001")
+        self.assertEqual(night["task_id"], "PREP-002")
+        self.assertEqual(night["day_label"], "Day_002")
+
+        day1 = self.output_dir / "2026" / "December" / "Day_001" / "README.md"
+        day2 = self.output_dir / "2026" / "December" / "Day_002" / "README.md"
+        self.assertTrue(day1.is_file())
+        self.assertTrue(day2.is_file())
+        self.assertIn("PREP-001", day1.read_text(encoding="utf-8"))
+        self.assertIn("Session:** Morning", day1.read_text(encoding="utf-8"))
+        self.assertIn("PREP-002", day2.read_text(encoding="utf-8"))
+        self.assertIn("Session:** Night", day2.read_text(encoding="utf-8"))
+
+        _, rows = gen.parse_index_rows(self.index)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]["date"], "2026-12-02 (Morning)")
+        self.assertEqual(rows[1]["date"], "2026-12-02 (Night)")
 
     def test_exhausted_curriculum_stops_gracefully(self) -> None:
         tasks = [make_task("PREP-001")]
