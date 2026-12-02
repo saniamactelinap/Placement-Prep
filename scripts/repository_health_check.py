@@ -25,11 +25,14 @@ REQUIRED_FILES = [
     "Templates/problem_template.md",
     "Templates/concept_template.md",
     "Templates/assessment_template.md",
+    "curriculum/daily_curriculum.json",
+    "Daily_Practice/INDEX.md",
 ]
 
 REQUIRED_MARKERS = {
     "PROGRESS.md": ["<!-- PROGRESS_SUMMARY_START -->", "<!-- PROGRESS_SUMMARY_END -->"],
     "PROBLEM_INDEX.md": ["<!-- PROBLEM_INDEX_TABLE_START -->", "<!-- PROBLEM_INDEX_TABLE_END -->"],
+    "Daily_Practice/INDEX.md": ["<!-- DAILY_PRACTICE_INDEX_START -->", "<!-- DAILY_PRACTICE_INDEX_END -->"],
 }
 
 JUNK_EXTENSIONS = {".class", ".jar", ".war", ".ear", ".pyc", ".pyo", ".tmp"}

@@ -1,0 +1,4430 @@
+[
+  {
+    "id": "PREP-001",
+    "title": "Java Architecture: JDK, JRE, JVM & Compilation Flow",
+    "topic": "Java",
+    "category": "Java",
+    "difficulty": "Beginner",
+    "dtcc_priority": "High",
+    "focus": "Understand bytecode compilation (javac) vs JVM execution, platform independence, and classloading basics.",
+    "learning_objectives": [
+      "Explain the roles of JDK, JRE, and JVM",
+      "Trace a .java file through javac to .class bytecode and java execution",
+      "Write and run a standalone Main.java CLI program"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      },
+      {
+        "label": "HackerRank Java Domain",
+        "url": "https://www.hackerrank.com/domains/java"
+      }
+    ]
+  },
+  {
+    "id": "PREP-002",
+    "title": "Primitive Data Types, Type Casting & Overflow Traps",
+    "topic": "Java",
+    "category": "Java",
+    "difficulty": "Beginner",
+    "dtcc_priority": "High",
+    "focus": "Master sizes/ranges of byte, short, int, long, double, char, boolean, implicit widening vs explicit narrowing, and 32-bit int overflow fixes.",
+    "learning_objectives": [
+      "Prevent integer overflow in sums/products using long",
+      "Distinguish int division vs floating-point division",
+      "Verify edge values Integer.MAX_VALUE and Integer.MIN_VALUE"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      },
+      {
+        "label": "HackerRank Java Domain",
+        "url": "https://www.hackerrank.com/domains/java"
+      }
+    ]
+  },
+  {
+    "id": "PREP-003",
+    "title": "Operators, Control Flow & Switch Expressions",
+    "topic": "Java",
+    "category": "Java",
+    "difficulty": "Beginner",
+    "dtcc_priority": "High",
+    "focus": "Practice arithmetic, relational, logical short-circuiting (&&, ||), ternary, and switch statements/expressions.",
+    "learning_objectives": [
+      "Trace short-circuit evaluation with null/bounds guards",
+      "Implement clean conditional branching without deep nesting",
+      "Solve HackerRank Java stdin/stdout & if-else exercises"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      },
+      {
+        "label": "HackerRank Java Domain",
+        "url": "https://www.hackerrank.com/domains/java"
+      }
+    ]
+  },
+  {
+    "id": "PREP-004",
+    "title": "Loops, Scanner Input Pitfalls & Fast I/O Patterns",
+    "topic": "Java",
+    "category": "Java",
+    "difficulty": "Beginner",
+    "dtcc_priority": "High",
+    "focus": "Avoid Scanner nextInt()+nextLine() newline bugs and learn BufferedReader + StringTokenizer for large OA inputs.",
+    "learning_objectives": [
+      "Handle multi-line and mixed token input cleanly",
+      "Compare Scanner vs BufferedReader throughput on 10^5 inputs",
+      "Write reusable stdin parsing helpers in Main.java"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      },
+      {
+        "label": "HackerRank Java Domain",
+        "url": "https://www.hackerrank.com/domains/java"
+      },
+      {
+        "label": "CodeChef Practice",
+        "url": "https://www.codechef.com/practice"
+      }
+    ]
+  },
+  {
+    "id": "PREP-005",
+    "title": "1D & 2D Arrays in Java Memory",
+    "topic": "Arrays",
+    "category": "Java",
+    "difficulty": "Beginner",
+    "dtcc_priority": "High",
+    "focus": "Understand array references, fixed capacity, Arrays.copyOf, Arrays.fill, and row-major 2D array iteration.",
+    "learning_objectives": [
+      "Initialize and traverse 1D and jagged 2D arrays safely",
+      "Avoid ArrayIndexOutOfBoundsException at boundaries",
+      "Implement array reversal and rotation without extra libraries"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      },
+      {
+        "label": "HackerRank Java Domain",
+        "url": "https://www.hackerrank.com/domains/java"
+      }
+    ]
+  },
+  {
+    "id": "PREP-006",
+    "title": "Strings, Immutability & String Constant Pool",
+    "topic": "Strings",
+    "category": "Java",
+    "difficulty": "Beginner",
+    "dtcc_priority": "High",
+    "focus": "Distinguish == (reference equality) from .equals() (value equality), understand String Pool interning, and why String is immutable.",
+    "learning_objectives": [
+      "Explain why == fails on runtime-constructed Strings",
+      "Identify O(N^2) concatenation traps in loops",
+      "Practice core String APIs: charAt, substring, split, trim"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      },
+      {
+        "label": "HackerRank Java Domain",
+        "url": "https://www.hackerrank.com/domains/java"
+      }
+    ]
+  },
+  {
+    "id": "PREP-007",
+    "title": "StringBuilder & StringBuffer Performance Lab",
+    "topic": "Strings",
+    "category": "Java",
+    "difficulty": "Beginner",
+    "dtcc_priority": "High",
+    "focus": "Use mutable StringBuilder for O(N) string assembly and understand thread-safety trade-offs vs StringBuffer.",
+    "learning_objectives": [
+      "Build palindromes, reversed words, and CSV formatters in O(N)",
+      "Contrast String, StringBuilder, and StringBuffer",
+      "Benchmark loop concatenation vs StringBuilder"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      },
+      {
+        "label": "HackerRank Java Domain",
+        "url": "https://www.hackerrank.com/domains/java"
+      }
+    ]
+  },
+  {
+    "id": "PREP-008",
+    "title": "Methods, Pass-by-Value & Method Overloading",
+    "topic": "Java",
+    "category": "Java",
+    "difficulty": "Beginner",
+    "dtcc_priority": "High",
+    "focus": "Clarify that Java is strictly pass-by-value (including object reference values) and practice compile-time overloading rules.",
+    "learning_objectives": [
+      "Trace primitive vs object-reference mutations inside methods",
+      "Identify valid vs ambiguous method overloads",
+      "Design clean modular helper methods"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-009",
+    "title": "Classes, Objects, Constructors & the this Keyword",
+    "topic": "OOP",
+    "category": "Java",
+    "difficulty": "Beginner",
+    "dtcc_priority": "High",
+    "focus": "Design cohesive classes with default/parameterized constructors and constructor chaining via this(...).",
+    "learning_objectives": [
+      "Use this to resolve shadowing and chain constructors",
+      "Trace object initialization order in memory",
+      "Model a real-world BankAccount or TradeOrder class"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      },
+      {
+        "label": "HackerRank Java Domain",
+        "url": "https://www.hackerrank.com/domains/java"
+      }
+    ]
+  },
+  {
+    "id": "PREP-010",
+    "title": "The static Keyword, Blocks & Utility Design",
+    "topic": "OOP",
+    "category": "Java",
+    "difficulty": "Beginner",
+    "dtcc_priority": "High",
+    "focus": "Understand static fields, static methods, static initializer blocks, and why main() is static.",
+    "learning_objectives": [
+      "Explain why static methods cannot reference instance this",
+      "Track shared counters across instances safely",
+      "Recognize when static utility classes fit best"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-011",
+    "title": "Encapsulation, Immutability & Access Modifiers",
+    "topic": "OOP",
+    "category": "Java",
+    "difficulty": "Beginner",
+    "dtcc_priority": "High",
+    "focus": "Apply private, default, protected, and public visibility; build defensive copies for immutable classes.",
+    "learning_objectives": [
+      "Compare all 4 access modifiers across package/subclass boundaries",
+      "Protect internal mutable collections via getters",
+      "Design an immutable DTO class in Java"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-012",
+    "title": "Inheritance, super Keyword & Method Overriding",
+    "topic": "OOP",
+    "category": "Java",
+    "difficulty": "Beginner",
+    "dtcc_priority": "High",
+    "focus": "Implement IS-A hierarchies using extends, super() chaining, @Override, and covariant return types.",
+    "learning_objectives": [
+      "Trace parent-to-child constructor execution order",
+      "Distinguish overriding vs hiding static methods",
+      "Prevent fragile inheritance with final where appropriate"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      },
+      {
+        "label": "HackerRank Java Domain",
+        "url": "https://www.hackerrank.com/domains/java"
+      }
+    ]
+  },
+  {
+    "id": "PREP-013",
+    "title": "Polymorphism & Dynamic Method Dispatch",
+    "topic": "OOP",
+    "category": "Java",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Contrast compile-time overloading with runtime overriding via parent references pointing to child objects.",
+    "learning_objectives": [
+      "Trace dynamic dispatch on overridden methods",
+      "Understand upcasting vs safe downcasting with instanceof",
+      "Write a polymorphic payment/notification processor"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      },
+      {
+        "label": "HackerRank Java Domain",
+        "url": "https://www.hackerrank.com/domains/java"
+      }
+    ]
+  },
+  {
+    "id": "PREP-014",
+    "title": "Abstraction: Abstract Classes vs Interfaces",
+    "topic": "OOP",
+    "category": "Java",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Compare abstract classes (state + partial implementation) with interfaces (contracts, default/static methods, multiple inheritance).",
+    "learning_objectives": [
+      "Choose appropriately between abstract class and interface",
+      "Use Java 8+ default and static interface methods cleanly",
+      "Implement multiple interfaces without diamond ambiguity"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      },
+      {
+        "label": "HackerRank Java Domain",
+        "url": "https://www.hackerrank.com/domains/java"
+      }
+    ]
+  },
+  {
+    "id": "PREP-015",
+    "title": "Exception Handling: Checked vs Unchecked & try-with-resources",
+    "topic": "Java",
+    "category": "Java",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Master Throwable hierarchy, try-catch-finally execution, throw vs throws, AutoCloseable, and custom business exceptions.",
+    "learning_objectives": [
+      "Differentiate checked vs unchecked (RuntimeException) cases",
+      "Trace finally block behavior even with early returns",
+      "Create and throw a custom InvalidTransactionException"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      },
+      {
+        "label": "HackerRank Java Domain",
+        "url": "https://www.hackerrank.com/domains/java"
+      }
+    ]
+  },
+  {
+    "id": "PREP-016",
+    "title": "ArrayList & LinkedList Internals and Trade-Offs",
+    "topic": "Java",
+    "category": "Java",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Understand dynamic array resizing (1.5x growth) vs doubly-linked node overhead and O(1) vs O(N) operations.",
+    "learning_objectives": [
+      "Compare get, add, remove complexities for ArrayList vs LinkedList",
+      "Avoid ConcurrentModificationException while removing in loops",
+      "Convert cleanly between arrays and Lists"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      },
+      {
+        "label": "HackerRank Java Domain",
+        "url": "https://www.hackerrank.com/domains/java"
+      }
+    ]
+  },
+  {
+    "id": "PREP-017",
+    "title": "HashMap Internal Working: Hashing, Buckets & Treeification",
+    "topic": "HashMaps",
+    "category": "Java",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Deep dive into hashCode(), equals() contract, bucket indexing, collision chaining, load factor 0.75, and Java 8 red-black tree bins.",
+    "learning_objectives": [
+      "Explain why overriding equals requires overriding hashCode",
+      "Use getOrDefault, computeIfAbsent, and merge idioms",
+      "Analyze average O(1) vs worst-case complexity"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      },
+      {
+        "label": "HackerRank Java Domain",
+        "url": "https://www.hackerrank.com/domains/java"
+      }
+    ]
+  },
+  {
+    "id": "PREP-018",
+    "title": "HashSet, LinkedHashSet & TreeSet Comparison",
+    "topic": "HashSets",
+    "category": "Java",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Compare O(1) unordered HashSet, insertion-ordered LinkedHashSet, and O(log N) sorted TreeSet.",
+    "learning_objectives": [
+      "Deduplicate collections while preserving or sorting order",
+      "Use TreeSet ceiling/floor/lower/higher operations",
+      "Understand how HashSet delegates to a backing HashMap"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      },
+      {
+        "label": "HackerRank Java Domain",
+        "url": "https://www.hackerrank.com/domains/java"
+      }
+    ]
+  },
+  {
+    "id": "PREP-019",
+    "title": "TreeMap, LinkedHashMap & Ordering Guarantees",
+    "topic": "HashMaps",
+    "category": "Java",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Use TreeMap for range queries (floorKey, ceilingKey, subMap) and LinkedHashMap for insertion/access order (LRU basis).",
+    "learning_objectives": [
+      "Solve interval/floor-lookup tasks using TreeMap",
+      "Build a fixed-capacity cache using LinkedHashMap",
+      "Compare HashMap, LinkedHashMap, and TreeMap"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-020",
+    "title": "Queue, ArrayDeque & PriorityQueue Mastery",
+    "topic": "Queues",
+    "category": "Java",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Use ArrayDeque for fast stack/queue operations (replacing legacy Stack) and PriorityQueue for min/max heaps.",
+    "learning_objectives": [
+      "Configure min-heap vs max-heap with Comparator.reverseOrder()",
+      "Implement custom priority rules for int[] or objects",
+      "Avoid NullPointerException and non-deterministic iteration order in PriorityQueue"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-021",
+    "title": "Generics, Wildcards & Type Safety",
+    "topic": "Java",
+    "category": "Java",
+    "difficulty": "Medium",
+    "dtcc_priority": "Medium",
+    "focus": "Write generic classes/methods, understand type erasure, and apply PECS (Producer Extends, Consumer Super).",
+    "learning_objectives": [
+      "Implement a generic Pair<K, V> or Box<T> utility",
+      "Explain bounded type parameters (<T extends Comparable<T>>)",
+      "Understand why primitive generics like List<int> fail"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-022",
+    "title": "Comparable vs Comparator Custom Sorting",
+    "topic": "Sorting",
+    "category": "Java",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Implement natural ordering with Comparable<T> and flexible multi-key sorting with Comparator.comparing(...).thenComparing(...).",
+    "learning_objectives": [
+      "Sort custom objects by multiple fields with tie-breakers",
+      "Avoid integer subtraction overflow (a - b) inside comparators; use Integer.compare",
+      "Sort 2D arrays and Map entries cleanly"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      },
+      {
+        "label": "HackerRank Java Domain",
+        "url": "https://www.hackerrank.com/domains/java"
+      }
+    ]
+  },
+  {
+    "id": "PREP-023",
+    "title": "Lambda Expressions & Functional Interfaces",
+    "topic": "Java",
+    "category": "Java",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Use Predicate, Function, Consumer, Supplier, BiFunction, and method references cleanly.",
+    "learning_objectives": [
+      "Write custom @FunctionalInterface contracts",
+      "Chain Predicates (and, or, negate) and Functions (andThen)",
+      "Understand effectively-final variable capture rules"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-024",
+    "title": "Java Streams API: map, filter, reduce & groupingBy",
+    "topic": "Java",
+    "category": "Java",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Master Stream pipelines, Collectors.groupingBy, partitioningBy, joining, and lazy intermediate operations.",
+    "learning_objectives": [
+      "Transform loops into readable filter-map-collect pipelines",
+      "Group and aggregate transaction records with Collectors.groupingBy",
+      "Know when classic loops outperform Streams in tight OA constraints"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-025",
+    "title": "Multithreading, Synchronization & Race Conditions",
+    "topic": "Java",
+    "category": "Java",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Cover Thread, Runnable, Callable/Future, thread lifecycle, race conditions, synchronized, volatile, and deadlock avoidance.",
+    "learning_objectives": [
+      "Demonstrate a race condition and fix it with synchronized",
+      "Contrast Runnable vs Callable and wait() vs sleep()",
+      "Explain volatile visibility vs atomic operations"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-026",
+    "title": "JVM Memory Basics, Garbage Collection & Java Internals",
+    "topic": "Java",
+    "category": "Java",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Study Stack frames vs Heap (Eden, Survivor, Old Gen), Metaspace, GC roots, and common Java interview internals.",
+    "learning_objectives": [
+      "Explain Heap vs Stack memory allocation for objects and references",
+      "Describe Mark-Sweep-Compact and generational GC intuition",
+      "Answer common DTCC Java internals & memory interview questions"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-027",
+    "title": "Two Sum (Brute Force vs HashMap Complement)",
+    "topic": "HashMaps",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Contrast O(N^2) nested pair search with single-pass O(N) HashMap index lookup.",
+    "learning_objectives": [
+      "Identify complement-lookup hashing signal",
+      "Handle negative numbers and duplicate values without reusing the same index",
+      "Implement and test BruteForce.java and Optimal.java"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Two Sum",
+        "url": "https://leetcode.com/problems/two-sum/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-028",
+    "title": "Contains Duplicate & Duplicate Within K Distance",
+    "topic": "HashSets",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Compare sorting O(N log N) vs HashSet O(N) membership checking and sliding window HashSet of size K.",
+    "learning_objectives": [
+      "Choose between space-optimal sorting and time-optimal HashSet",
+      "Maintain a bounded window HashSet for Contains Duplicate II",
+      "Verify empty and single-element arrays"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Contains Duplicate",
+        "url": "https://leetcode.com/problems/contains-duplicate/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-029",
+    "title": "Best Time to Buy and Sell Stock (Single Transaction)",
+    "topic": "Arrays",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Track running minimum buy price while scanning forward to maximize profit in O(N) time and O(1) space.",
+    "learning_objectives": [
+      "Recognize prefix-minimum state tracking",
+      "Handle strictly decreasing prices (profit = 0)",
+      "Trace edge cases of length 1"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Best Time to Buy and Sell Stock",
+        "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+      },
+      {
+        "label": "HackerRank Interview Prep Kit",
+        "url": "https://www.hackerrank.com/interview/interview-preparation-kit"
+      }
+    ]
+  },
+  {
+    "id": "PREP-030",
+    "title": "Best Time to Buy and Sell Stock II (Valley-Peak Greedy)",
+    "topic": "Arrays",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Accumulate every positive upward delta (prices[i] - prices[i-1]) for unlimited transactions.",
+    "learning_objectives": [
+      "Prove equivalence between summing upward steps and optimal peak-valley pairs",
+      "Handle flat and monotonic arrays",
+      "Verify O(N) time and O(1) space"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Best Time to Buy and Sell Stock II",
+        "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-031",
+    "title": "Maximum Subarray Sum (Kadane's Algorithm)",
+    "topic": "Arrays",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Compare O(N^3)/O(N^2) subarray sums with Kadane's O(N) reset rule.",
+    "learning_objectives": [
+      "Handle arrays where all elements are negative",
+      "Track start and end indices of the maximum subarray as follow-up",
+      "Explain why resetting negative running sum is optimal"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Maximum Subarray",
+        "url": "https://leetcode.com/problems/maximum-subarray/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-032",
+    "title": "Maximum Product Subarray (Min/Max Tracking)",
+    "topic": "Arrays",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Track both running max and running min because multiplying by a negative flips min into max.",
+    "learning_objectives": [
+      "Handle zero resets and negative-pair sign flips",
+      "Watch for 32-bit overflow if products grow large",
+      "Compare prefix/suffix product sweep vs min/max DP"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Maximum Product Subarray",
+        "url": "https://leetcode.com/problems/maximum-product-subarray/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-033",
+    "title": "Rotate Array by K Steps (Reversal Algorithm)",
+    "topic": "Arrays",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Normalize k = k % n and reverse 3 segments in-place for O(N) time and O(1) space.",
+    "learning_objectives": [
+      "Handle k > n, k == 0, and n == 1",
+      "Compare cyclic replacement vs 3-step reversal",
+      "Trace left vs right rotation carefully"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Rotate Array",
+        "url": "https://leetcode.com/problems/rotate-array/"
+      },
+      {
+        "label": "HackerRank Interview Prep Kit",
+        "url": "https://www.hackerrank.com/interview/interview-preparation-kit"
+      }
+    ]
+  },
+  {
+    "id": "PREP-034",
+    "title": "Majority Element & Majority Element II (Boyer-Moore)",
+    "topic": "Arrays",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Understand O(1)-space candidate cancellation for > N/2 and extending to 2 candidates for > N/3.",
+    "learning_objectives": [
+      "Implement O(N) HashMap baseline and O(1)-space Boyer-Moore",
+      "Always run a verification pass when majority isn't guaranteed",
+      "Explain the cancellation invariant clearly"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Majority Element",
+        "url": "https://leetcode.com/problems/majority-element/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-035",
+    "title": "Next Permutation (Lexicographical Pivot & Reverse)",
+    "topic": "Arrays",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Find first decreasing element from right, swap with next greater on right, and reverse suffix.",
+    "learning_objectives": [
+      "Handle strictly descending arrays wrapping to ascending",
+      "Trace duplicates carefully during pivot & swap comparisons",
+      "Verify O(N) time and O(1) space"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Next Permutation",
+        "url": "https://leetcode.com/problems/next-permutation/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-036",
+    "title": "Product of Array Except Self (Prefix & Suffix Products)",
+    "topic": "Prefix Sum",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Compute prefix and suffix products without using division (handling zeroes safely).",
+    "learning_objectives": [
+      "Handle zero, one, and multiple zeroes in input",
+      "Compress suffix pass to O(1) auxiliary space",
+      "Check int vs long intermediate products"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Product of Array Except Self",
+        "url": "https://leetcode.com/problems/product-of-array-except-self/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-037",
+    "title": "Subarray Sum Equals K (Prefix Sum + HashMap)",
+    "topic": "Prefix Sum",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Count subarrays summing to k by storing prefixSum frequencies (seeding map with (0, 1)).",
+    "learning_objectives": [
+      "Explain why sliding window fails when negative numbers exist",
+      "Explain why map.put(0, 1) is mandatory",
+      "Compare O(N^2) prefix loops vs O(N) HashMap"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Subarray Sum Equals K",
+        "url": "https://leetcode.com/problems/subarray-sum-equals-k/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-038",
+    "title": "Subarray Sums Divisible by K (Modulo Prefix Map)",
+    "topic": "Prefix Sum",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Normalize negative remainders using ((rem % k) + k) % k so congruent prefix sums pair cleanly.",
+    "learning_objectives": [
+      "Normalize negative Java % remainders properly",
+      "Seed remainderMap.put(0, 1)",
+      "Test arrays containing negative numbers and multiples of k"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Subarray Sums Divisible by K",
+        "url": "https://leetcode.com/problems/subarray-sums-divisible-by-k/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-039",
+    "title": "Contiguous Array (Equal 0s and 1s via Prefix Map)",
+    "topic": "Prefix Sum",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Map 0 -> -1 and store earliest index of each prefix sum to maximize subarray length.",
+    "learning_objectives": [
+      "Seed prefixMap with (0, -1) for zero-index subarrays",
+      "Explain why only the earliest index is kept",
+      "Test all-0 and all-1 inputs"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Contiguous Array",
+        "url": "https://leetcode.com/problems/contiguous-array/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-040",
+    "title": "Find Pivot Index & Range Sum Query 1D/2D",
+    "topic": "Prefix Sum",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Maintain leftSum for equilibrium index and build 1D/2D prefix matrices for O(1) range queries.",
+    "learning_objectives": [
+      "Verify index 0 and index n-1 boundary pivots",
+      "Use (m+1)x(n+1) padding for clean 2D prefix sums",
+      "Test arrays with negative values"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Find Pivot Index",
+        "url": "https://leetcode.com/problems/find-pivot-index/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-041",
+    "title": "Group Anagrams (Canonical Key Hashing)",
+    "topic": "HashMaps",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Compare sorted-string key O(N * K log K) vs character-count key O(N * K).",
+    "learning_objectives": [
+      "Design collision-free canonical keys for anagrams",
+      "Handle empty strings and single-character strings",
+      "Use computeIfAbsent cleanly in Java"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Group Anagrams",
+        "url": "https://leetcode.com/problems/group-anagrams/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-042",
+    "title": "Longest Consecutive Sequence (HashSet Boundary Start)",
+    "topic": "HashSets",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Only expand streaks from numbers x where (x - 1) is absent in the HashSet for O(N) total time.",
+    "learning_objectives": [
+      "Prove why inner while loop executes O(N) times overall",
+      "Handle duplicates and negative numbers",
+      "Compare sorting O(N log N) vs HashSet O(N)"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Longest Consecutive Sequence",
+        "url": "https://leetcode.com/problems/longest-consecutive-sequence/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-043",
+    "title": "Intersection & Union of Arrays (HashSet Patterns)",
+    "topic": "HashSets",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Deduplicate intersections with HashSet and handle multiplicity with HashMap frequency counts.",
+    "learning_objectives": [
+      "Contrast Intersection of Two Arrays I vs II",
+      "Compare HashSet O(N+M) vs sorted two-pointer approach",
+      "Handle empty arrays cleanly"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Intersection of Two Arrays",
+        "url": "https://leetcode.com/problems/intersection-of-two-arrays/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-044",
+    "title": "Two-Sum Variants: 4Sum II (Split Pair Hashing)",
+    "topic": "HashMaps",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "Medium",
+    "focus": "Split 4 arrays into two pair-sum groups (A+B in HashMap, lookup -(C+D)) to cut O(N^4) down to O(N^2).",
+    "learning_objectives": [
+      "Recognize meet-in-the-middle pair hashing",
+      "Use long if sums can exceed int range",
+      "Count duplicate pair combinations accurately"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: 4Sum II",
+        "url": "https://leetcode.com/problems/4sum-ii/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-045",
+    "title": "Set Matrix Zeroes (In-Place Marker Rows/Cols)",
+    "topic": "Arrays",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Use first row and first column as O(1)-space markers plus one boolean for row0/col0 overlap.",
+    "learning_objectives": [
+      "Avoid corrupting row0/col0 markers before marking inner cells",
+      "Compare O(M*N), O(M+N), and O(1) space solutions",
+      "Test 1xN and Nx1 matrices"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Set Matrix Zeroes",
+        "url": "https://leetcode.com/problems/set-matrix-zeroes/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-046",
+    "title": "Spiral Matrix Traversal & Rotate Image 90 Degrees",
+    "topic": "Arrays",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Master boundary-shrinking loops (top, bottom, left, right) and transpose + row-reverse for in-place 90-degree rotation.",
+    "learning_objectives": [
+      "Guard inner bottom/left spiral passes to prevent duplicate reads on non-square matrices",
+      "Rotate an NxN matrix in-place without an auxiliary matrix",
+      "Test 1x1, 1xN, and Mx1 matrices"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Spiral Matrix",
+        "url": "https://leetcode.com/problems/spiral-matrix/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-047",
+    "title": "Missing Number & Find All Duplicates in an Array",
+    "topic": "Arrays",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Use negative index-marking on 1..N arrays to find missing/duplicate elements in O(N) time and O(1) space.",
+    "learning_objectives": [
+      "Apply Math.abs(nums[i]) - 1 indexing safely",
+      "Compare negative marking vs HashSet baseline",
+      "Restore array if immutability is requested"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Find All Duplicates in an Array",
+        "url": "https://leetcode.com/problems/find-all-duplicates-in-an-array/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-048",
+    "title": "First Missing Positive (Cyclic Index Placement)",
+    "topic": "Arrays",
+    "category": "DSA",
+    "difficulty": "Hard",
+    "dtcc_priority": "Medium",
+    "focus": "Place each value v in [1..N] at index v - 1 in O(N) time and O(1) extra space.",
+    "learning_objectives": [
+      "Ignore non-positive values, values > N, and duplicate swaps (nums[v-1] == v) to prevent infinite loops",
+      "Find first index where nums[i] != i + 1",
+      "Test all-negative and contiguous [1..N] inputs"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: First Missing Positive",
+        "url": "https://leetcode.com/problems/first-missing-positive/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-049",
+    "title": "Isomorphic Strings & Word Pattern (Bijection Hashing)",
+    "topic": "HashMaps",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Enforce one-to-one mapping in both directions (mapAtoB and mapBtoA) so two chars cannot map to the same target.",
+    "learning_objectives": [
+      "Catch many-to-one mapping bugs using two maps or seen-target HashSet",
+      "Split words safely and compare lengths first",
+      "Test single-character and mismatch-length cases"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Isomorphic Strings",
+        "url": "https://leetcode.com/problems/isomorphic-strings/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-050",
+    "title": "Design HashMap / Sparse Frequency Table Concepts",
+    "topic": "HashMaps",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "Medium",
+    "focus": "Implement bucket-array separate chaining from scratch to solidify Java HashMap internals.",
+    "learning_objectives": [
+      "Choose modulo bucket index safely for keys",
+      "Support put, get, remove on linked nodes",
+      "Analyze load factor and rehashing triggers"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Design HashMap",
+        "url": "https://leetcode.com/problems/design-hashmap/"
+      },
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-051",
+    "title": "Valid Anagram & Character Frequency Patterns",
+    "topic": "Strings",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Use int[26] frequency balancing vs HashMap for Unicode character sets.",
+    "learning_objectives": [
+      "Check length mismatch first for O(1) rejection",
+      "Compare O(N log N) sort vs O(N) O(1)-space counting",
+      "Extend solution to case-sensitive or Unicode inputs"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Valid Anagram",
+        "url": "https://leetcode.com/problems/valid-anagram/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-052",
+    "title": "First Unique Character & String Parsing Drills",
+    "topic": "Strings",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Use two-pass counting or index tracking to locate the earliest non-repeating character.",
+    "learning_objectives": [
+      "Return -1 cleanly when all characters repeat",
+      "Compare int[26] vs LinkedHashMap for general charsets",
+      "Analyze O(N) time and O(1) alphabet space"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: First Unique Character in a String",
+        "url": "https://leetcode.com/problems/first-unique-character-in-a-string/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-053",
+    "title": "Longest Common Prefix & String Sorting Ends Trick",
+    "topic": "Strings",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Practice horizontal/vertical scanning and sorting-ends comparison for string prefixes.",
+    "learning_objectives": [
+      "Handle empty array or empty string safely",
+      "Compare vertical scan vs first/last sorted string scan",
+      "Avoid IndexOutOfBounds on uneven lengths"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Longest Common Prefix",
+        "url": "https://leetcode.com/problems/longest-common-prefix/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-054",
+    "title": "Reverse Words in a String & Whitespace Normalization",
+    "topic": "Strings",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Trim leading/trailing spaces and collapse multiple internal spaces cleanly.",
+    "learning_objectives": [
+      "Implement both split-based and two-pointer char[] approaches",
+      "Handle single-word and multi-space edge cases",
+      "Use StringBuilder cleanly"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Reverse Words in a String",
+        "url": "https://leetcode.com/problems/reverse-words-in-a-string/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-055",
+    "title": "String Compression (Run-Length Encoding In-Place)",
+    "topic": "Strings",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Compress consecutive runs cleanly and handle multi-digit counts in char arrays.",
+    "learning_objectives": [
+      "Handle single-character runs without appending '1'",
+      "Write multi-digit counts (>= 10) digit-by-digit",
+      "Verify length-1 and all-same-char cases"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: String Compression",
+        "url": "https://leetcode.com/problems/string-compression/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-056",
+    "title": "Longest Palindromic Substring (Expand Around Center)",
+    "topic": "Strings",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Expand from all 2N - 1 centers (odd and even lengths) in O(N^2) time and O(1) space.",
+    "learning_objectives": [
+      "Handle both odd-length (i, i) and even-length (i, i+1) centers",
+      "Track bestStart and bestLen instead of slicing substrings inside loops",
+      "Compare center expansion vs 2D DP"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Longest Palindromic Substring",
+        "url": "https://leetcode.com/problems/longest-palindromic-substring/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-057",
+    "title": "Valid Palindrome I & II (At Most One Deletion)",
+    "topic": "Two Pointers",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Skip non-alphanumeric chars for Valid Palindrome I; branch on first mismatch (skip left OR skip right) for Valid Palindrome II.",
+    "learning_objectives": [
+      "Solve in O(N) time and O(1) extra space",
+      "Write clean helper isPalRange(s, l, r)",
+      "Test already-palindrome and 1-mismatch edge cases"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Valid Palindrome II",
+        "url": "https://leetcode.com/problems/valid-palindrome-ii/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-058",
+    "title": "Move Zeroes & Remove Duplicates from Sorted Array",
+    "topic": "Two Pointers",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Use same-direction slow/fast pointers to compact elements in-place in O(1) space.",
+    "learning_objectives": [
+      "Maintain relative order of non-zero / unique elements",
+      "Extend Remove Duplicates to Allow At Most Two Duplicates",
+      "Test empty and single-element arrays"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Move Zeroes",
+        "url": "https://leetcode.com/problems/move-zeroes/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-059",
+    "title": "Merge Sorted Array In-Place & Squares of a Sorted Array",
+    "topic": "Two Pointers",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Fill output from the tail using largest absolute/value comparisons at opposite ends.",
+    "learning_objectives": [
+      "Handle negative squares cleanly by comparing abs(left) vs abs(right)",
+      "Avoid O(N log N) re-sorting",
+      "Handle exhausted side cleanly"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Squares of a Sorted Array",
+        "url": "https://leetcode.com/problems/squares-of-a-sorted-array/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-060",
+    "title": "Sort Colors (Dutch National Flag 3-Way Partition)",
+    "topic": "Two Pointers",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Maintain low, mid, high regions in a single pass with O(1) space.",
+    "learning_objectives": [
+      "Explain why mid increments after swapping with low, but NOT after swapping with high",
+      "Compare counting sort (2-pass) vs 1-pass DNF",
+      "Test arrays missing one or two colors"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Sort Colors",
+        "url": "https://leetcode.com/problems/sort-colors/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-061",
+    "title": "Two Sum II: Sorted Array Two Pointers",
+    "topic": "Two Pointers",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Converge left and right pointers based on sum comparison with target in O(1) space.",
+    "learning_objectives": [
+      "Prove why moving left/right never skips the valid pair",
+      "Watch for integer overflow in sums",
+      "Contrast with unsorted Two Sum"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Two Sum II",
+        "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-062",
+    "title": "3Sum & 3Sum Closest (Sorted Duplicate Skipping)",
+    "topic": "Two Pointers",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Fix one element, run two-pointer 2Sum on suffix, and skip adjacent duplicates at all 3 positions.",
+    "learning_objectives": [
+      "Sort first in O(N log N) and break early when nums[i] > 0 (for 3Sum=0)",
+      "Skip duplicates on i, left, and right cleanly",
+      "Analyze O(N^2) time complexity"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: 3Sum",
+        "url": "https://leetcode.com/problems/3sum/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-063",
+    "title": "Container With Most Water (Greedy Two Pointers)",
+    "topic": "Two Pointers",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Move the shorter boundary inward because width shrinks and only a taller shorter-wall can increase area.",
+    "learning_objectives": [
+      "Explain the greedy proof for advancing the shorter pointer",
+      "Compare O(N^2) brute force vs O(N) two pointers",
+      "Test equal heights and strictly monotonic heights"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Container With Most Water",
+        "url": "https://leetcode.com/problems/container-with-most-water/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-064",
+    "title": "Trapping Rain Water (Prefix Max vs Two Pointers)",
+    "topic": "Two Pointers",
+    "category": "DSA",
+    "difficulty": "Hard",
+    "dtcc_priority": "High",
+    "focus": "Compare O(N)-space leftMax/rightMax arrays with O(1)-space two-pointer water accumulation.",
+    "learning_objectives": [
+      "Derive water[i] = min(leftMax, rightMax) - height[i]",
+      "Implement both prefix-array and O(1)-space two-pointer solutions",
+      "Verify flat and monotonic inputs yield 0"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Trapping Rain Water",
+        "url": "https://leetcode.com/problems/trapping-rain-water/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-065",
+    "title": "Fixed Sliding Window: Max Average / Max Sum of Size K",
+    "topic": "Sliding Window",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Slide a fixed window of size k by adding incoming right element and subtracting outgoing left element.",
+    "learning_objectives": [
+      "Avoid recomputing window sum in O(K) per step",
+      "Handle negative values and k == n",
+      "Use long for window sum if needed"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Maximum Average Subarray I",
+        "url": "https://leetcode.com/problems/maximum-average-subarray-i/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-066",
+    "title": "Longest Substring Without Repeating Characters",
+    "topic": "Sliding Window",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Expand right pointer and jump/shrink left pointer using a last-seen index array or HashSet.",
+    "learning_objectives": [
+      "Use left = Math.max(left, lastSeen[c] + 1) to avoid moving left backward",
+      "Compare HashSet shrink vs last-seen jump optimization",
+      "Test empty string and all-unique characters"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Longest Substring Without Repeating Characters",
+        "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-067",
+    "title": "Longest Repeating Character Replacement",
+    "topic": "Sliding Window",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Maintain window character counts and keep (windowLen - maxFreq <= k) valid.",
+    "learning_objectives": [
+      "Explain why maxFreq doesn't need to be decremented when shrinking",
+      "Test k == 0 and k >= n",
+      "Verify O(26 * N) -> O(N) complexity"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Longest Repeating Character Replacement",
+        "url": "https://leetcode.com/problems/longest-repeating-character-replacement/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-068",
+    "title": "Max Consecutive Ones III & Fruit Into Baskets",
+    "topic": "Sliding Window",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Master variable sliding window with 'at most K zeroes' or 'at most 2 distinct types'.",
+    "learning_objectives": [
+      "Shrink left while constraint is violated (zeroCount > k or map.size() > 2)",
+      "Delete zero-frequency keys from HashMap cleanly",
+      "Test k == 0"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Max Consecutive Ones III",
+        "url": "https://leetcode.com/problems/max-consecutive-ones-iii/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-069",
+    "title": "Minimum Size Subarray Sum (Variable Shrinkable Window)",
+    "topic": "Sliding Window",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Because all numbers are positive, shrinking left monotonically decreases sum; find minimum window >= target.",
+    "learning_objectives": [
+      "Initialize minLen = Integer.MAX_VALUE and return 0 if unachievable",
+      "Explain why positivity is required for sliding window here",
+      "Compare O(N) window vs O(N log N) prefix binary search"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Minimum Size Subarray Sum",
+        "url": "https://leetcode.com/problems/minimum-size-subarray-sum/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-070",
+    "title": "Permutation in String / Find All Anagrams in a String",
+    "topic": "Sliding Window",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Compare two int[26] frequency arrays across a fixed window of size p.length().",
+    "learning_objectives": [
+      "Track matched character count in O(1) per slide",
+      "Handle s.length() < p.length() early",
+      "Test overlapping anagram matches"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Find All Anagrams in a String",
+        "url": "https://leetcode.com/problems/find-all-anagrams-in-a-string/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-071",
+    "title": "Subarray Product Less Than K",
+    "topic": "Sliding Window",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Count valid windows ending at right using (right - left + 1) when product < k.",
+    "learning_objectives": [
+      "Handle k <= 1 early returning 0 (for positive nums >= 1)",
+      "Accumulate right - left + 1 valid subarrays per step",
+      "Avoid product overflow using long"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Subarray Product Less Than K",
+        "url": "https://leetcode.com/problems/subarray-product-less-than-k/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-072",
+    "title": "Minimum Window Substring",
+    "topic": "Sliding Window",
+    "category": "DSA",
+    "difficulty": "Hard",
+    "dtcc_priority": "High",
+    "focus": "Expand right until all required character counts are satisfied, then shrink left greedily while maintaining validity.",
+    "learning_objectives": [
+      "Track required unique chars vs formed unique chars",
+      "Handle duplicate required characters accurately",
+      "Test missing characters returning empty string"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Minimum Window Substring",
+        "url": "https://leetcode.com/problems/minimum-window-substring/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-073",
+    "title": "Merge Intervals & Non-Overlapping Consolidation",
+    "topic": "Sorting",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Sort intervals by start time and merge whenever nextStart <= currentEnd.",
+    "learning_objectives": [
+      "Use Integer.compare(a[0], b[0]) in Arrays.sort",
+      "Handle touching endpoints [1,4] and [4,5]",
+      "Trace nested intervals like [1,10] and [2,5]"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Merge Intervals",
+        "url": "https://leetcode.com/problems/merge-intervals/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-074",
+    "title": "Insert Interval (Linear Partition Merge)",
+    "topic": "Sorting",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Process non-overlapping left intervals, merge overlapping middle intervals, and append remaining right intervals.",
+    "learning_objectives": [
+      "Handle insertion before all, after all, or empty list",
+      "Maintain O(N) time without re-sorting",
+      "Trace overlapping bounds updates"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Insert Interval",
+        "url": "https://leetcode.com/problems/insert-interval/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-075",
+    "title": "Custom Comparator: Largest Number String Construction",
+    "topic": "Sorting",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Sort numeric strings using custom comparator (b + a).compareTo(a + b).",
+    "learning_objectives": [
+      "Handle all-zero array edge case returning '0' instead of '000'",
+      "Prove transitivity of concatenation comparator",
+      "Convert int[] to String[] cleanly"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Largest Number",
+        "url": "https://leetcode.com/problems/largest-number/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-076",
+    "title": "Merge Sort & Counting Inversions",
+    "topic": "Sorting",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Divide and conquer in O(N log N) and count cross-half inversions (mid - i + 1) during merge.",
+    "learning_objectives": [
+      "Implement Merge Sort from scratch in Java",
+      "Use long for inversion counts up to N*(N-1)/2",
+      "Test already-sorted and reverse-sorted arrays"
+    ],
+    "resources": [
+      {
+        "label": "HackerRank Interview Prep Kit",
+        "url": "https://www.hackerrank.com/interview/interview-preparation-kit"
+      },
+      {
+        "label": "CodeChef Practice",
+        "url": "https://www.codechef.com/practice"
+      },
+      {
+        "label": "LeetCode Problemset",
+        "url": "https://leetcode.com/problemset/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-077",
+    "title": "Classic Binary Search & Overflow-Safe Midpoint",
+    "topic": "Binary Search",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Use low + (high - low) / 2 and clearly choose inclusive [low, high] loop bounds.",
+    "learning_objectives": [
+      "Trace target found, missing smaller, missing larger, and size-1 inputs",
+      "Explain why (low + high) / 2 can overflow",
+      "Implement both iterative and recursive versions"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Binary Search",
+        "url": "https://leetcode.com/problems/binary-search/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-078",
+    "title": "Search Insert Position & First-Last Occurrence",
+    "topic": "Binary Search",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Master finding the leftmost index where nums[mid] >= target and rightmost index <= target.",
+    "learning_objectives": [
+      "Avoid infinite loops when shrinking search bounds",
+      "Combine two binary searches for [first, last] range",
+      "Return [-1, -1] when target is absent"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Find First and Last Position",
+        "url": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-079",
+    "title": "Search in Rotated Sorted Array I & II",
+    "topic": "Binary Search",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Identify which half [low..mid] or [mid..high] is sorted and check whether target lies inside it.",
+    "learning_objectives": [
+      "Handle single-element and unrotated arrays",
+      "Explain how duplicates affect worst-case O(N) when nums[low]==nums[mid]==nums[high]",
+      "Trace pivot transition cleanly"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Search in Rotated Sorted Array",
+        "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-080",
+    "title": "Find Minimum in Rotated Sorted Array",
+    "topic": "Binary Search",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Compare nums[mid] against nums[high] to discard the sorted non-minimum half.",
+    "learning_objectives": [
+      "Use while (low < high) invariant cleanly",
+      "Verify unrotated sorted array returns nums[0]",
+      "Test 2-element rotated array"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Find Minimum in Rotated Sorted Array",
+        "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-081",
+    "title": "Find Peak Element (Unsorted Local Maximum Search)",
+    "topic": "Binary Search",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Move toward the rising neighbor (nums[mid] < nums[mid + 1]) to guarantee a peak in O(log N).",
+    "learning_objectives": [
+      "Handle strictly ascending/descending arrays and size 1",
+      "Explain why a peak is always guaranteed on the higher side",
+      "Avoid out-of-bounds on mid + 1"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Find Peak Element",
+        "url": "https://leetcode.com/problems/find-peak-element/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-082",
+    "title": "Search a 2D Sorted Matrix I & II",
+    "topic": "Binary Search",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Compare flattened O(log(M*N)) binary search (strict row-sorted) vs staircase O(M+N) search (row+col sorted).",
+    "learning_objectives": [
+      "Choose flattened binary search vs top-right staircase correctly",
+      "Handle 1x1 and empty row edge cases",
+      "Verify integer bounds"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Search a 2D Matrix",
+        "url": "https://leetcode.com/problems/search-a-2d-matrix/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-083",
+    "title": "Binary Search on Answer: Koko Eating Bananas",
+    "topic": "Binary Search",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Search speed k in [1, maxPile] using a feasibility helper hoursRequired(k) <= h.",
+    "learning_objectives": [
+      "Recognize monotonic predicate ('minimum feasible speed')",
+      "Use long for total hours to prevent overflow",
+      "Use integer ceiling (pile + k - 1) / k"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Koko Eating Bananas",
+        "url": "https://leetcode.com/problems/koko-eating-bananas/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-084",
+    "title": "Binary Search on Answer: Capacity to Ship Packages & Split Array",
+    "topic": "Binary Search",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Search capacity between [maxWeight, sumWeights] with greedy sequential packing check.",
+    "learning_objectives": [
+      "Prove why low = max(weights) and high = sum(weights)",
+      "Trace greedy day-counting helper carefully",
+      "Recognize equivalence with Split Array Largest Sum"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Capacity To Ship Packages Within D Days",
+        "url": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-085",
+    "title": "Binary Search on Answer: Magnetic Force / Aggressive Cows",
+    "topic": "Binary Search",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Maximize the minimum distance between placed items after sorting positions.",
+    "learning_objectives": [
+      "Switch binary search to 'maximize feasible minimum' pattern",
+      "Implement greedy placement count helper",
+      "Test minimum 2-item placement"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Magnetic Force Between Two Balls",
+        "url": "https://leetcode.com/problems/magnetic-force-between-two-balls/"
+      },
+      {
+        "label": "CodeChef Practice",
+        "url": "https://www.codechef.com/practice"
+      }
+    ]
+  },
+  {
+    "id": "PREP-086",
+    "title": "Median of Two Sorted Arrays (Partition Binary Search)",
+    "topic": "Binary Search",
+    "category": "DSA",
+    "difficulty": "Hard",
+    "dtcc_priority": "Medium",
+    "focus": "Binary search partition cut on the smaller array so left-half max <= right-half min.",
+    "learning_objectives": [
+      "Ensure binary search runs on the smaller array O(log min(M,N))",
+      "Handle empty array and odd/even combined length",
+      "Use MIN_VALUE/MAX_VALUE sentinels at partition edges"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Median of Two Sorted Arrays",
+        "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-087",
+    "title": "Reverse Linked List (Iterative & Recursive)",
+    "topic": "Linked Lists",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Rewire next pointers cleanly with prev/curr/next without losing the remaining list.",
+    "learning_objectives": [
+      "Handle null and single-node lists",
+      "Compare O(1)-space iterative vs O(N)-stack recursive",
+      "Build a standalone ListNode input/print harness in Main.java"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Reverse Linked List",
+        "url": "https://leetcode.com/problems/reverse-linked-list/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-088",
+    "title": "Middle of Linked List & Floyd's Cycle Detection I & II",
+    "topic": "Linked Lists",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Use slow (1 step) and fast (2 steps) pointers to find middle, detect cycles, and locate cycle entry node.",
+    "learning_objectives": [
+      "Distinguish odd vs even length middle node behavior",
+      "Prove why resetting slow to head finds cycle entry",
+      "Handle single-node and non-cyclic lists"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Linked List Cycle",
+        "url": "https://leetcode.com/problems/linked-list-cycle/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-089",
+    "title": "Merge Two Sorted Linked Lists & Palindrome Linked List",
+    "topic": "Linked Lists",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Use dummy head for merging and middle + reverse-second-half for O(1)-space palindrome verification.",
+    "learning_objectives": [
+      "Attach remaining tail in O(1) once one list exhausts",
+      "Restore reversed second half cleanly if requested",
+      "Test 1-node and 2-node lists"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Merge Two Sorted Lists",
+        "url": "https://leetcode.com/problems/merge-two-sorted-lists/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-090",
+    "title": "Remove Nth Node From End of List (Gap Pointer)",
+    "topic": "Linked Lists",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Advance fast pointer N+1 steps ahead of slow from dummy node to delete target in one pass.",
+    "learning_objectives": [
+      "Handle deleting the original head node (N == length)",
+      "Verify N == 1 (tail deletion) and length 1",
+      "Avoid two-pass length counting"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Remove Nth Node From End of List",
+        "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-091",
+    "title": "Intersection of Two Linked Lists (Two-Pointer Length Alignment)",
+    "topic": "Linked Lists",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Switch pointers pA -> headB and pB -> headA on null so both traverse lenA + lenB steps.",
+    "learning_objectives": [
+      "Handle non-intersecting lists terminating cleanly at null",
+      "Compare HashSet O(N) space vs O(1) pointer swap",
+      "Test equal-length and head-intersection cases"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Intersection of Two Linked Lists",
+        "url": "https://leetcode.com/problems/intersection-of-two-linked-lists/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-092",
+    "title": "Add Two Numbers Represented as Linked Lists",
+    "topic": "Linked Lists",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Simulate elementary carry-addition digit by digit across unequal list lengths.",
+    "learning_objectives": [
+      "Continue loop while l1 != null || l2 != null || carry != 0",
+      "Avoid overflow by never converting lists to int/long",
+      "Test final carry creating an extra node"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Add Two Numbers",
+        "url": "https://leetcode.com/problems/add-two-numbers/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-093",
+    "title": "Reorder List (Middle + Reverse + Interleave)",
+    "topic": "Linked Lists",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Compose three core linked-list primitives cleanly in O(N) time and O(1) space.",
+    "learning_objectives": [
+      "Split list cleanly at middle (mid.next = null) to prevent cycles",
+      "Reverse second half and interleave alternating nodes",
+      "Test odd, even, and 1-node lists"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Reorder List",
+        "url": "https://leetcode.com/problems/reorder-list/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-094",
+    "title": "Copy List with Random Pointer",
+    "topic": "Linked Lists",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Compare O(N) HashMap node-mapping vs O(1)-space interleaved cloning.",
+    "learning_objectives": [
+      "Handle null random pointers and self-loops",
+      "Restore original list pointers cleanly in 3-pass interleaved approach",
+      "Verify deep copy independence"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Copy List with Random Pointer",
+        "url": "https://leetcode.com/problems/copy-list-with-random-pointer/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-095",
+    "title": "Reverse Nodes in k-Group",
+    "topic": "Linked Lists",
+    "category": "DSA",
+    "difficulty": "Hard",
+    "dtcc_priority": "Medium",
+    "focus": "Check k remaining nodes exist before reversing each k-group and linking groupPrev -> groupNext.",
+    "learning_objectives": [
+      "Leave trailing < k nodes unreversed",
+      "Maintain groupPrev and groupNext pointers cleanly",
+      "Test k = 1 and k > length"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Reverse Nodes in k-Group",
+        "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-096",
+    "title": "LRU Cache (HashMap + Doubly Linked List)",
+    "topic": "Linked Lists",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Achieve O(1) get and put using HashMap<Integer, Node> + custom head/tail sentinel DLL.",
+    "learning_objectives": [
+      "Evict least-recently-used tail neighbor when capacity is exceeded",
+      "Move accessed/updated node to MRU head in O(1)",
+      "Test capacity = 1 and repeated key updates"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: LRU Cache",
+        "url": "https://leetcode.com/problems/lru-cache/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-097",
+    "title": "Valid Parentheses (Balanced Brackets Stack)",
+    "topic": "Stacks",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Push expected closing brackets or match opening types using ArrayDeque<Character>.",
+    "learning_objectives": [
+      "Reject empty stack on closing bracket and non-empty stack at end",
+      "Handle single char and odd-length strings",
+      "Use ArrayDeque instead of legacy synchronized Stack"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Valid Parentheses",
+        "url": "https://leetcode.com/problems/valid-parentheses/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-098",
+    "title": "Min Stack (O(1) Minimum Retrieval)",
+    "topic": "Stacks",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Store (value, currentMin) pairs or auxiliary min-stack so getMin() runs in O(1).",
+    "learning_objectives": [
+      "Handle duplicate minimum values during pop()",
+      "Verify O(1) across push, pop, top, getMin",
+      "Test negative values and Integer.MIN_VALUE"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Min Stack",
+        "url": "https://leetcode.com/problems/min-stack/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-099",
+    "title": "Evaluate Reverse Polish Notation & Basic Calculator II",
+    "topic": "Stacks",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Handle operator precedence (*, / before +, -) and operand order (a - b, a / b) cleanly.",
+    "learning_objectives": [
+      "Verify operand pop order for subtraction and division",
+      "Parse multi-digit numbers and ignore spaces",
+      "Compare stack-based vs last-term O(1)-space calculator"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Evaluate Reverse Polish Notation",
+        "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-100",
+    "title": "Daily Temperatures & Next Greater Element I/II",
+    "topic": "Stacks",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Store unresolved indices in a monotonic decreasing stack; loop 2*N modulo N for circular Next Greater II.",
+    "learning_objectives": [
+      "Explain why each index is pushed and popped at most once",
+      "Initialize result array with 0/-1 for unresolved elements",
+      "Handle circular array indexing (i % n)"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Daily Temperatures",
+        "url": "https://leetcode.com/problems/daily-temperatures/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-101",
+    "title": "Asteroid Collision & Simplify Path",
+    "topic": "Stacks",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Handle stack-based simulation for directional collisions and canonical Unix path resolution (.., ., //).",
+    "learning_objectives": [
+      "Handle equal-size mutual destruction cleanly",
+      "Skip '.' and empty segments while popping on '..'",
+      "Reconstruct canonical '/' path cleanly"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Asteroid Collision",
+        "url": "https://leetcode.com/problems/asteroid-collision/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-102",
+    "title": "Decode String (Nested Multiplier + StringBuilder Stack)",
+    "topic": "Stacks",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Maintain countStack and stringStack when encountering '[' and ']' brackets.",
+    "learning_objectives": [
+      "Parse multi-digit repeat counts like 12[a]",
+      "Handle nested encodings like 3[a2[c]]",
+      "Avoid quadratic string copying"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Decode String",
+        "url": "https://leetcode.com/problems/decode-string/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-103",
+    "title": "Largest Rectangle in Histogram (Monotonic Stack)",
+    "topic": "Stacks",
+    "category": "DSA",
+    "difficulty": "Hard",
+    "dtcc_priority": "High",
+    "focus": "Compute nearest smaller left/right boundaries using a monotonic increasing index stack.",
+    "learning_objectives": [
+      "Append a 0-height sentinel at index n to flush remaining bars",
+      "Compute width = right - left - 1 cleanly",
+      "Compare O(N^2) expansion vs O(N) single-pass stack"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Largest Rectangle in Histogram",
+        "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-104",
+    "title": "Implement Queue Using Stacks & Stack Using Queues",
+    "topic": "Queues",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Amortize transfer between input and output stacks for O(1) amortized queue operations.",
+    "learning_objectives": [
+      "Transfer from inStack to outStack only when outStack is empty",
+      "Explain amortized O(1) potential argument",
+      "Test interleaved push/pop/peek calls"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Implement Queue using Stacks",
+        "url": "https://leetcode.com/problems/implement-queue-using-stacks/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-105",
+    "title": "Design Circular Queue & Number of Recent Calls",
+    "topic": "Queues",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Track front, size, and capacity using modulo indexing (front + size) % capacity.",
+    "learning_objectives": [
+      "Distinguish full vs empty state cleanly using size counter",
+      "Handle wrap-around indices without extra allocation",
+      "Implement sliding timestamp queue for RecentCounter"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Design Circular Queue",
+        "url": "https://leetcode.com/problems/design-circular-queue/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-106",
+    "title": "Sliding Window Maximum (Monotonic Deque)",
+    "topic": "Queues",
+    "category": "DSA",
+    "difficulty": "Hard",
+    "dtcc_priority": "High",
+    "focus": "Maintain candidate indices in decreasing value order inside an ArrayDeque, evicting out-of-window fronts.",
+    "learning_objectives": [
+      "Evict front index when dq.peekFirst() <= i - k",
+      "Pop smaller back elements before pushing i",
+      "Prove O(N) total deque operations"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Sliding Window Maximum",
+        "url": "https://leetcode.com/problems/sliding-window-maximum/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-107",
+    "title": "Kth Largest Element in an Array & Stream",
+    "topic": "Heaps",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Use a size-K min-heap in O(N log K) and study Quickselect average O(N) partitioning.",
+    "learning_objectives": [
+      "Maintain PriorityQueue size <= K to keep top K largest",
+      "Handle duplicates and K == 1 or K == N",
+      "Compare heap vs full sorting"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Kth Largest Element in an Array",
+        "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-108",
+    "title": "Top K Frequent Elements & Sort Characters by Frequency",
+    "topic": "Heaps",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Compare min-heap O(N log K) vs frequency-bucket array O(N).",
+    "learning_objectives": [
+      "Build frequency map + min-heap of size K",
+      "Optimize to O(N) using bucket list indexed by frequency",
+      "Handle ties and K == unique count"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Top K Frequent Elements",
+        "url": "https://leetcode.com/problems/top-k-frequent-elements/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-109",
+    "title": "K Closest Points to Origin & Last Stone Weight",
+    "topic": "Heaps",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Compare squared Euclidean distances x*x + y*y with max-heap of size K and simulate greedy max-pair extraction.",
+    "learning_objectives": [
+      "Use max-heap of size K to evict farthest point",
+      "Avoid sqrt floating-point precision loss",
+      "Handle empty/single remaining stone"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: K Closest Points to Origin",
+        "url": "https://leetcode.com/problems/k-closest-points-to-origin/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-110",
+    "title": "Task Scheduler & Reorganize String (Greedy Max-Heap)",
+    "topic": "Heaps",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Schedule highest-frequency remaining characters/tasks first while avoiding adjacent repeats or respecting cooldown n.",
+    "learning_objectives": [
+      "Check impossible threshold maxFreq > (n + 1) / 2 for Reorganize String",
+      "Simulate cooldown queue alongside max-heap for Task Scheduler",
+      "Test n = 0 and single-char inputs"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Task Scheduler",
+        "url": "https://leetcode.com/problems/task-scheduler/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-111",
+    "title": "Merge K Sorted Lists (K-Way Heap Merge)",
+    "topic": "Heaps",
+    "category": "DSA",
+    "difficulty": "Hard",
+    "dtcc_priority": "High",
+    "focus": "Push one head element per list into a min-heap for O(N log K) merged output.",
+    "learning_objectives": [
+      "Skip null/empty lists before pushing to PriorityQueue",
+      "Attach popped node and push node.next if non-null",
+      "Compare divide-and-conquer merge vs heap merge"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Merge k Sorted Lists",
+        "url": "https://leetcode.com/problems/merge-k-sorted-lists/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-112",
+    "title": "Find Median from Data Stream (Two Heaps)",
+    "topic": "Heaps",
+    "category": "DSA",
+    "difficulty": "Hard",
+    "dtcc_priority": "High",
+    "focus": "Balance a lower max-heap and upper min-heap so sizes differ by at most 1.",
+    "learning_objectives": [
+      "Enforce maxHeap.size() >= minHeap.size() and maxHeap.peek() <= minHeap.peek()",
+      "Handle odd vs even total count median calculation",
+      "Avoid integer overflow when averaging two ints"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Find Median from Data Stream",
+        "url": "https://leetcode.com/problems/find-median-from-data-stream/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-113",
+    "title": "Binary Tree Traversals: Preorder, Inorder, Postorder",
+    "topic": "Trees",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Implement all three DFS traversals both recursively and iteratively using an explicit ArrayDeque.",
+    "learning_objectives": [
+      "Write clean TreeNode builder for standalone testing",
+      "Compare recursion stack vs explicit ArrayDeque",
+      "Handle null root gracefully"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Binary Tree Inorder Traversal",
+        "url": "https://leetcode.com/problems/binary-tree-inorder-traversal/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-114",
+    "title": "Binary Tree Level Order & Zigzag Traversal (BFS)",
+    "topic": "Trees",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Process levelSize = queue.size() nodes per iteration to group nodes by depth.",
+    "learning_objectives": [
+      "Snapshot queue size before inner level loop",
+      "Toggle direction for zigzag level order",
+      "Verify O(N) time and O(W) max-width space"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Binary Tree Level Order Traversal",
+        "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-115",
+    "title": "Maximum Depth, Invert Tree & Same/Symmetric Tree",
+    "topic": "Trees",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Master base-case null returns and recursive structural symmetry checks.",
+    "learning_objectives": [
+      "Compare DFS height vs BFS level count for max depth",
+      "Check mirror symmetry left.left vs right.right",
+      "Handle skewed trees of depth N"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Maximum Depth of Binary Tree",
+        "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-116",
+    "title": "Diameter & Balanced Binary Tree (Bottom-Up O(N))",
+    "topic": "Trees",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Return height from helper while updating global max diameter / returning -1 sentinel for imbalance in a single O(N) pass.",
+    "learning_objectives": [
+      "Avoid O(N^2) top-down recomputation of heights",
+      "Distinguish edge-count diameter vs node-count diameter",
+      "Test single-node and skewed trees"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Diameter of Binary Tree",
+        "url": "https://leetcode.com/problems/diameter-of-binary-tree/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-117",
+    "title": "Subtree of Another Tree & Path Sum I/II",
+    "topic": "Trees",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Check structural tree equality at candidate roots and track root-to-leaf path sums cleanly.",
+    "learning_objectives": [
+      "Only treat leaf nodes (left == null && right == null) as complete root-to-leaf paths",
+      "Copy path list and backtrack on return in Path Sum II",
+      "Handle negative node values"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Path Sum II",
+        "url": "https://leetcode.com/problems/path-sum-ii/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-118",
+    "title": "Binary Tree Right Side View & Count Complete Tree Nodes",
+    "topic": "Trees",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Capture the last node per BFS level (or first per depth in right-first DFS) and explore complete-tree height shortcuts.",
+    "learning_objectives": [
+      "Compare BFS last-per-level vs right-root-left DFS",
+      "Handle deeper left subtree visible past shorter right subtree",
+      "Verify O(N) time and O(H) DFS space"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Binary Tree Right Side View",
+        "url": "https://leetcode.com/problems/binary-tree-right-side-view/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-119",
+    "title": "Lowest Common Ancestor (LCA) of a Binary Tree",
+    "topic": "Trees",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Return root when root == p || root == q; if both left and right return non-null, root is the split LCA.",
+    "learning_objectives": [
+      "Trace case where p is an ancestor of q",
+      "Compare binary tree LCA vs BST value-based LCA",
+      "Verify O(N) time and O(H) recursion space"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Lowest Common Ancestor of a Binary Tree",
+        "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-120",
+    "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+    "topic": "Trees",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "Medium",
+    "focus": "Use preorder head as root and an inorder value->index HashMap to split left/right subtrees in O(N).",
+    "learning_objectives": [
+      "Avoid O(N^2) linear scan in inorder using HashMap",
+      "Track subtree slice bounds cleanly",
+      "Handle skewed trees"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Construct Binary Tree from Preorder and Inorder",
+        "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-121",
+    "title": "Binary Tree Maximum Path Sum",
+    "topic": "Trees",
+    "category": "DSA",
+    "difficulty": "Hard",
+    "dtcc_priority": "Medium",
+    "focus": "Clamp negative child gains to 0 (Math.max(0, dfs(child))) while updating global max through root.",
+    "learning_objectives": [
+      "Distinguish split-path through node (left+val+right) vs extendable return gain (val+max(left,right))",
+      "Handle all-negative trees cleanly",
+      "Initialize global max to Integer.MIN_VALUE"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Binary Tree Maximum Path Sum",
+        "url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-122",
+    "title": "Serialize and Deserialize Binary Tree",
+    "topic": "Trees",
+    "category": "DSA",
+    "difficulty": "Hard",
+    "dtcc_priority": "Medium",
+    "focus": "Encode tree structure including null markers (#) via preorder or BFS so reconstruction is unambiguous.",
+    "learning_objectives": [
+      "Test empty tree, negative values, and multi-digit values",
+      "Compare preorder DFS vs level-order BFS serialization",
+      "Avoid delimiter bugs"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Serialize and Deserialize Binary Tree",
+        "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-123",
+    "title": "Validate Binary Search Tree (Range Bounds Invariant)",
+    "topic": "Trees",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Propagate strict (min, max) long bounds down recursion rather than only checking immediate children.",
+    "learning_objectives": [
+      "Catch subtree violation like right-left child < ancestor",
+      "Use Long.MIN_VALUE / Long.MAX_VALUE to handle Integer boundaries",
+      "Compare range check vs inorder previous check"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Validate Binary Search Tree",
+        "url": "https://leetcode.com/problems/validate-binary-search-tree/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-124",
+    "title": "Kth Smallest Element & LCA in a BST",
+    "topic": "Trees",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Exploit BST sorted inorder traversal for Kth smallest and split comparison for O(H) LCA.",
+    "learning_objectives": [
+      "Stop iterative inorder early once K nodes are visited",
+      "Solve BST LCA iteratively in O(1) extra space",
+      "Test K = 1 and skewed BST"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Kth Smallest Element in a BST",
+        "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-125",
+    "title": "Insert, Search & Delete Node in a BST",
+    "topic": "Trees",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "Medium",
+    "focus": "Handle 0, 1, and 2 children on delete by replacing with minimum node of right subtree.",
+    "learning_objectives": [
+      "Handle deleting root node and missing key",
+      "Verify BST property remains intact after deletion",
+      "Trace pointer reattachment cleanly"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Delete Node in a BST",
+        "url": "https://leetcode.com/problems/delete-node-in-a-bst/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-126",
+    "title": "Trie (Prefix Tree) Implementation",
+    "topic": "Trees",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "Medium",
+    "focus": "Implement insert, search, and startsWith using 26-child TrieNode arrays.",
+    "learning_objectives": [
+      "Distinguish prefix match vs full word (isEnd) match",
+      "Analyze O(L) lookup per word length",
+      "Handle empty or single-char words"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Implement Trie",
+        "url": "https://leetcode.com/problems/implement-trie-prefix-tree/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-127",
+    "title": "Recursion Foundations: Power(x, n) & Binary Exponentiation",
+    "topic": "Recursion",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Practice divide-and-conquer binary exponentiation O(log N) and trace stack frame memory.",
+    "learning_objectives": [
+      "Handle negative exponents and Integer.MIN_VALUE safely using long N",
+      "Draw recursion call tree and base cases",
+      "Compare recursive vs iterative fast exponentiation"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Pow(x, n)",
+        "url": "https://leetcode.com/problems/powx-n/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-128",
+    "title": "Generate Parentheses (Valid Prefix Backtracking)",
+    "topic": "Recursion",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Add '(' when open < n and ')' only when close < open.",
+    "learning_objectives": [
+      "Explain why invalid prefixes are pruned immediately",
+      "Use StringBuilder with push/deleteCharAt backtracking",
+      "Test n = 1, 2, 3"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Generate Parentheses",
+        "url": "https://leetcode.com/problems/generate-parentheses/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-129",
+    "title": "Word Break (Recursion + Memoization -> DP)",
+    "topic": "Recursion",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "See how naive recursive string splitting becomes O(N^2) with boolean[] memoization.",
+    "learning_objectives": [
+      "Put dictionary into HashSet for O(1) lookup",
+      "Cache failed start indices to eliminate exponential retries",
+      "Compare top-down memo vs bottom-up DP"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Word Break",
+        "url": "https://leetcode.com/problems/word-break/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-130",
+    "title": "Subsets I & II (Duplicate Skipping Pattern)",
+    "topic": "Backtracking",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Sort first for Subsets II and skip duplicate siblings via if (i > start && nums[i] == nums[i-1]) continue.",
+    "learning_objectives": [
+      "Compare take/not-take vs loop-over-choices backtracking",
+      "Always copy current path (new ArrayList<>(path)) on record",
+      "Explain why sorting enables O(1) sibling dedup"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Subsets",
+        "url": "https://leetcode.com/problems/subsets/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-131",
+    "title": "Permutations I & II (Visited Array Backtracking)",
+    "topic": "Backtracking",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Explore all N! orderings cleanly and prune duplicate branches using sorted !used[i-1] check.",
+    "learning_objectives": [
+      "Track used[] boolean flags and unmark on backtrack",
+      "Explain duplicate pruning rule for Permutations II",
+      "Verify size 1 and negative values"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Permutations",
+        "url": "https://leetcode.com/problems/permutations/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-132",
+    "title": "Combination Sum I & II",
+    "topic": "Backtracking",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Reuse same index i in Combination Sum I; advance to i + 1 and skip sorted duplicates in Combination Sum II.",
+    "learning_objectives": [
+      "Prune branches early when candidate > remaining target (after sorting)",
+      "Avoid duplicate combinations without using a Set of lists",
+      "Trace target == 0 base case"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Combination Sum",
+        "url": "https://leetcode.com/problems/combination-sum/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-133",
+    "title": "Combinations & Letter Combinations of a Phone Number",
+    "topic": "Backtracking",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Map digits 2-9 to character strings and practice bounded k-length backtracking.",
+    "learning_objectives": [
+      "Handle empty input string returning empty list",
+      "Use StringBuilder for O(N) path state",
+      "Apply remaining-elements pruning (i <= n - (k - path.size()) + 1)"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Letter Combinations of a Phone Number",
+        "url": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-134",
+    "title": "Palindrome Partitioning",
+    "topic": "Backtracking",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "Medium",
+    "focus": "Partition string at every valid palindrome prefix [start..end] and recurse from end + 1.",
+    "learning_objectives": [
+      "Write two-pointer isPalindrome(s, l, r) helper",
+      "Optionally precompute DP palindrome table",
+      "Trace 'aab' call tree"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Palindrome Partitioning",
+        "url": "https://leetcode.com/problems/palindrome-partitioning/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-135",
+    "title": "Word Search (2D Grid DFS Backtracking)",
+    "topic": "Backtracking",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Temporarily mutate visited cell (e.g., '#') during DFS and restore original char on backtrack.",
+    "learning_objectives": [
+      "Verify 4-directional bounds and character match before recursing",
+      "Restore grid character in every return path",
+      "Test 1x1 grid and revisiting prevention"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Word Search",
+        "url": "https://leetcode.com/problems/word-search/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-136",
+    "title": "N-Queens (Diagonal & Column Constraint Tracking)",
+    "topic": "Backtracking",
+    "category": "DSA",
+    "difficulty": "Hard",
+    "dtcc_priority": "Medium",
+    "focus": "Validate O(1) queen conflicts using cols[], diag1 (r - c + n), and diag2 (r + c) arrays.",
+    "learning_objectives": [
+      "Place one queen per row to collapse search space",
+      "Map diagonals without scanning board each step",
+      "Test n = 1, 2, 3, 4"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: N-Queens",
+        "url": "https://leetcode.com/problems/n-queens/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-137",
+    "title": "Rat in a Maze / Grid Path Enumeration",
+    "topic": "Backtracking",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Explore D/L/R/U lexicographical paths with visited[][] marking and restoration.",
+    "learning_objectives": [
+      "Check blocked start or blocked destination cell",
+      "Iterate directions in lexicographical order",
+      "Prevent infinite grid cycles"
+    ],
+    "resources": [
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      },
+      {
+        "label": "CodeChef Practice",
+        "url": "https://www.codechef.com/practice"
+      },
+      {
+        "label": "LeetCode Problemset",
+        "url": "https://leetcode.com/problemset/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-138",
+    "title": "Sudoku Solver Constraint Backtracking",
+    "topic": "Backtracking",
+    "category": "DSA",
+    "difficulty": "Hard",
+    "dtcc_priority": "Low",
+    "focus": "Maintain row, col, and 3x3 box booleans to fill empty cells cleanly.",
+    "learning_objectives": [
+      "Compute 3x3 subgrid index (r/3)*3 + (c/3)",
+      "Stop immediately once solved flag returns true",
+      "Undo placement if branch fails"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Sudoku Solver",
+        "url": "https://leetcode.com/problems/sudoku-solver/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-139",
+    "title": "Graph Representations & BFS / DFS Traversal Templates",
+    "topic": "Graphs",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Build adjacency lists (List<List<Integer>>) and write clean iterative BFS and recursive DFS with visited[].",
+    "learning_objectives": [
+      "Handle disconnected components by looping over all vertices 0..V-1",
+      "Contrast BFS shortest-hop guarantee vs DFS connectivity",
+      "Verify directed vs undirected edge insertion"
+    ],
+    "resources": [
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      },
+      {
+        "label": "LeetCode Problemset",
+        "url": "https://leetcode.com/problemset/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-140",
+    "title": "Number of Islands & Max Area of Island (Flood Fill)",
+    "topic": "Graphs",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Count connected land components and compute max component area via DFS/BFS flood fill.",
+    "learning_objectives": [
+      "Mark cell visited upon enqueueing in BFS to prevent duplicate queue entries",
+      "Test all-water, all-land, and 1x1 grids",
+      "Compare recursive DFS vs iterative BFS stack safety"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Number of Islands",
+        "url": "https://leetcode.com/problems/number-of-islands/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-141",
+    "title": "Rotting Oranges & Shortest Path in Binary Matrix (Multi-Source BFS)",
+    "topic": "Graphs",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Enqueue all initial sources at t = 0 and expand layer-by-layer for minimum distance/time.",
+    "learning_objectives": [
+      "Return 0 immediately if initial freshCount == 0",
+      "Return -1 if targets remain unreachable after BFS",
+      "Avoid counting an extra step after the last layer"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Rotting Oranges",
+        "url": "https://leetcode.com/problems/rotting-oranges/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-142",
+    "title": "Clone Graph (DFS/BFS + HashMap Visited Clone)",
+    "topic": "Graphs",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Map original Node -> cloned Node before recursing neighbors to handle cycles safely.",
+    "learning_objectives": [
+      "Handle null input graph",
+      "Avoid infinite recursion on cyclic graphs",
+      "Verify cloned nodes share no references with original"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Clone Graph",
+        "url": "https://leetcode.com/problems/clone-graph/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-143",
+    "title": "Course Schedule I: Directed Cycle Detection (Kahn's & 3-Color DFS)",
+    "topic": "Graphs",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Detect cycles via indegree==0 topological queue or 0/1/2 DFS state tracking.",
+    "learning_objectives": [
+      "Implement Kahn's algorithm with indegree[] array",
+      "Understand why visitedCount < numCourses implies a cycle",
+      "Test self-loops and disconnected prerequisites"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Course Schedule",
+        "url": "https://leetcode.com/problems/course-schedule/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-144",
+    "title": "Course Schedule II (Topological Ordering)",
+    "topic": "Graphs",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Return a valid linear ordering of prerequisite DAG vertices or empty array on cycle.",
+    "learning_objectives": [
+      "Build adjacency list carefully (prereq -> dependent course)",
+      "Return int[0] when cycle blocks completion",
+      "Trace multiple valid orderings"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Course Schedule II",
+        "url": "https://leetcode.com/problems/course-schedule-ii/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-145",
+    "title": "Pacific Atlantic Water Flow & Surrounded Regions (Boundary DFS/BFS)",
+    "topic": "Graphs",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "Medium",
+    "focus": "Reverse flow from ocean/border boundaries inward instead of running DFS from every interior cell.",
+    "learning_objectives": [
+      "Start traversal from border cells only",
+      "Intersect Pacific-reachable and Atlantic-reachable boolean matrices",
+      "Avoid repeated interior traversals"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Pacific Atlantic Water Flow",
+        "url": "https://leetcode.com/problems/pacific-atlantic-water-flow/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-146",
+    "title": "Is Graph Bipartite? (2-Coloring BFS/DFS)",
+    "topic": "Graphs",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Assign alternating colors 1 / -1; any edge connecting same-colored vertices fails bipartiteness.",
+    "learning_objectives": [
+      "Check every uncolored component (disconnected graphs)",
+      "Handle isolated vertices cleanly",
+      "Explain why odd cycles break bipartiteness"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Is Graph Bipartite?",
+        "url": "https://leetcode.com/problems/is-graph-bipartite/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-147",
+    "title": "Word Ladder (Shortest Transformation via BFS)",
+    "topic": "Graphs",
+    "category": "DSA",
+    "difficulty": "Hard",
+    "dtcc_priority": "Medium",
+    "focus": "Run BFS from beginWord trying 26 character substitutions per index against a wordSet.",
+    "learning_objectives": [
+      "Remove visited words from wordSet immediately on discovery",
+      "Return 0 if endWord is not in dictionary",
+      "Compare standard BFS vs bidirectional BFS"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Word Ladder",
+        "url": "https://leetcode.com/problems/word-ladder/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-148",
+    "title": "Union-Find (DSU) & Redundant Connection / Accounts Merge",
+    "topic": "Graphs",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Implement Disjoint Set Union with path compression and union by rank/size.",
+    "learning_objectives": [
+      "Write reusable UnionFind class in Java",
+      "Detect the first edge forming a cycle in Redundant Connection",
+      "Apply DSU to dynamic connectivity problems"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Redundant Connection",
+        "url": "https://leetcode.com/problems/redundant-connection/"
+      },
+      {
+        "label": "HackerRank Data Structures",
+        "url": "https://www.hackerrank.com/domains/data-structures"
+      }
+    ]
+  },
+  {
+    "id": "PREP-149",
+    "title": "Network Delay Time (Dijkstra's Shortest Path)",
+    "topic": "Graphs",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Use PriorityQueue<int[]> ordered by cumulative distance for non-negative weighted graphs.",
+    "learning_objectives": [
+      "Skip stale heap entries when poppedDist > dist[u]",
+      "Return -1 if any vertex remains INF",
+      "Explain why Dijkstra fails with negative edge weights"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Network Delay Time",
+        "url": "https://leetcode.com/problems/network-delay-time/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-150",
+    "title": "Cheapest Flights Within K Stops (Bellman-Ford Levels)",
+    "topic": "Graphs",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "Medium",
+    "focus": "Run K + 1 relaxation rounds using a copy of previous iteration's dist[] array.",
+    "learning_objectives": [
+      "Explain why dist[] must be cloned each iteration to bound edge count <= K+1",
+      "Handle unreachable destination returning -1",
+      "Compare Bellman-Ford vs state-aware Dijkstra"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Cheapest Flights Within K Stops",
+        "url": "https://leetcode.com/problems/cheapest-flights-within-k-stops/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-151",
+    "title": "Greedy Interval Scheduling: Non-overlapping Intervals & Arrows",
+    "topic": "Greedy",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Sort intervals by end time and greedily keep the earliest-finishing compatible interval.",
+    "learning_objectives": [
+      "Explain exchange argument for sorting by end time",
+      "Watch Integer.compare overflow when interval endpoints are near MIN/MAX_VALUE",
+      "Handle touching intervals [1,2] and [2,3]"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Non-overlapping Intervals",
+        "url": "https://leetcode.com/problems/non-overlapping-intervals/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-152",
+    "title": "Jump Game I & II (Furthest Reach Greedy)",
+    "topic": "Greedy",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Track maxReach in Jump Game I and BFS-like currentEnd/farthest window in Jump Game II.",
+    "learning_objectives": [
+      "Return false immediately when index i > maxReach",
+      "Count minimum jumps without nested O(N^2) DP",
+      "Test single-element array requiring 0 jumps"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Jump Game",
+        "url": "https://leetcode.com/problems/jump-game/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-153",
+    "title": "Gas Station & Partition Labels (Greedy Windowing)",
+    "topic": "Greedy",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Reset start when circular fuel tank dips < 0; expand partition end to max lastIndex of seen chars.",
+    "learning_objectives": [
+      "Verify totalSum < 0 returns -1 early for Gas Station",
+      "Track lastIndex[26] for Partition Labels",
+      "Run both in O(N) time and O(1) extra space"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Gas Station",
+        "url": "https://leetcode.com/problems/gas-station/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-154",
+    "title": "Climbing Stairs & House Robber I/II (1D DP Foundations)",
+    "topic": "Dynamic Programming",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Transition from recursive recurrence -> memoization -> tabulation -> O(1)-space variables.",
+    "learning_objectives": [
+      "Define dp[i] state clearly in plain English before coding",
+      "Handle base cases n = 0, 1, 2",
+      "Solve circular House Robber II by splitting [0..n-2] and [1..n-1]"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: House Robber",
+        "url": "https://leetcode.com/problems/house-robber/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-155",
+    "title": "Coin Change I & II (Unbounded Knapsack DP)",
+    "topic": "Dynamic Programming",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Distinguish minimum-coin optimization (Coin Change I) from combination counting (Coin Change II: outer loop coins, inner loop amount).",
+    "learning_objectives": [
+      "Use amount + 1 sentinel instead of Integer.MAX_VALUE to avoid +1 overflow",
+      "Explain why coin-outer vs amount-outer changes combinations vs permutations",
+      "Return -1 if unreachable"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Coin Change",
+        "url": "https://leetcode.com/problems/coin-change/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-156",
+    "title": "Partition Equal Subset Sum (0/1 Knapsack Boolean DP)",
+    "topic": "Dynamic Programming",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Check even totalSum, then iterate capacity backward from target down to num in 1D boolean DP.",
+    "learning_objectives": [
+      "Explain why 1D 0/1 knapsack iterates backward (avoiding item reuse)",
+      "Return false immediately on odd totalSum",
+      "Compare 2D table vs 1D space optimization"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Partition Equal Subset Sum",
+        "url": "https://leetcode.com/problems/partition-equal-subset-sum/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-157",
+    "title": "Unique Paths I/II & Minimum Path Sum (2D Grid DP)",
+    "topic": "Dynamic Programming",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Compute dp[r][c] from top dp[r-1][c] and left dp[r][c-1], then compress to 1D row DP.",
+    "learning_objectives": [
+      "Handle grid obstacles cleanly",
+      "Initialize first row and first column properly",
+      "Compress space from O(M*N) to O(N)"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Minimum Path Sum",
+        "url": "https://leetcode.com/problems/minimum-path-sum/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-158",
+    "title": "Longest Increasing Subsequence (O(N^2) vs O(N log N))",
+    "topic": "Dynamic Programming",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Contrast classic O(N^2) dp[i] with tails[] + binary search O(N log N) length tracking.",
+    "learning_objectives": [
+      "Distinguish strictly increasing (<) vs non-decreasing (<=) binary search",
+      "Implement both O(N^2) and O(N log N) approaches",
+      "Test strictly decreasing and single-element arrays"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Longest Increasing Subsequence",
+        "url": "https://leetcode.com/problems/longest-increasing-subsequence/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-159",
+    "title": "Longest Common Subsequence & Longest Palindromic Subsequence",
+    "topic": "Dynamic Programming",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Compare s1[i-1] == s2[j-1] (+1 diagonal) vs max(up, left) transitions.",
+    "learning_objectives": [
+      "Use 1-indexed DP table size (m+1) x (n+1) to simplify empty prefix base cases",
+      "Compute LPS as LCS(s, reverse(s))",
+      "Reconstruct LCS string by walking backward"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Longest Common Subsequence",
+        "url": "https://leetcode.com/problems/longest-common-subsequence/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-160",
+    "title": "Edit Distance (Levenshtein 2D DP)",
+    "topic": "Dynamic Programming",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "Medium",
+    "focus": "Model insert, delete, and replace operations cleanly in dp[i][j].",
+    "learning_objectives": [
+      "Initialize dp[i][0] = i and dp[0][j] = j",
+      "Map each operation clearly to dp[i][j-1], dp[i-1][j], dp[i-1][j-1]",
+      "Handle empty strings cleanly"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Edit Distance",
+        "url": "https://leetcode.com/problems/edit-distance/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-161",
+    "title": "Decode Ways & Target Sum (1D/State DP)",
+    "topic": "Dynamic Programming",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Handle '0' decoding rules carefully and convert Target Sum (+/-) into subset-sum counting.",
+    "learning_objectives": [
+      "Return 0 for leading '0' or invalid '00'/'30'",
+      "Derive subset sum target (total + target) / 2 for Target Sum",
+      "Optimize space to 1D"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Decode Ways",
+        "url": "https://leetcode.com/problems/decode-ways/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-162",
+    "title": "Bit Manipulation: Single Number, Counting Bits & Power of Two",
+    "topic": "Bit Manipulation",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Master XOR cancellation, n & (n - 1) lowest-bit clearing, and dp[i] = dp[i >> 1] + (i & 1).",
+    "learning_objectives": [
+      "Find unique element in O(1) space via XOR",
+      "Check power of 2 cleanly (n > 0 && (n & (n - 1)) == 0)",
+      "Watch negative n and Integer.MIN_VALUE"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Single Number",
+        "url": "https://leetcode.com/problems/single-number/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-163",
+    "title": "Bit Manipulation: Subsets via Bitmask & Single Number III",
+    "topic": "Bit Manipulation",
+    "category": "DSA",
+    "difficulty": "Medium",
+    "dtcc_priority": "Medium",
+    "focus": "Enumerate 2^N masks and partition two unique elements using rightmost differing set bit (xor & -xor).",
+    "learning_objectives": [
+      "Generate subsets iteratively using mask 0..(1<<n)-1",
+      "Extract rightmost differing bit safely (handle Integer.MIN_VALUE)",
+      "Verify O(N) time and O(1) space"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Counting Bits",
+        "url": "https://leetcode.com/problems/counting-bits/"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-164",
+    "title": "Math: Euclidean GCD/LCM, Sieve of Eratosthenes & Modular Arithmetic",
+    "topic": "Math",
+    "category": "DSA",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Compute primes up to N in O(N log log N) and use (a * b) % MOD safely with long.",
+    "learning_objectives": [
+      "Avoid overflow in LCM via (a / gcd(a, b)) * b",
+      "Start inner Sieve loop at i * i cleanly (with long i)",
+      "Solve CodeChef / HackerRank number-theory warmup problems"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode: Count Primes",
+        "url": "https://leetcode.com/problems/count-primes/"
+      },
+      {
+        "label": "CodeChef Practice",
+        "url": "https://www.codechef.com/practice"
+      },
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-165",
+    "title": "SQL Basics: SELECT, DISTINCT, WHERE, ORDER BY & LIMIT",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Beginner",
+    "dtcc_priority": "High",
+    "focus": "Query, filter, deduplicate, sort, and paginate relational tables cleanly.",
+    "learning_objectives": [
+      "Understand logical SQL execution order (FROM -> WHERE -> SELECT -> ORDER BY -> LIMIT)",
+      "Filter multi-condition predicates with AND/OR parentheses",
+      "Complete initial HackerRank SQL Select challenges"
+    ],
+    "resources": [
+      {
+        "label": "HackerRank SQL Domain",
+        "url": "https://www.hackerrank.com/domains/sql"
+      },
+      {
+        "label": "LeetCode Top SQL 50",
+        "url": "https://leetcode.com/studyplan/top-sql-50/"
+      },
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-166",
+    "title": "SQL NULL Semantics, COALESCE & CASE Expressions",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Beginner",
+    "dtcc_priority": "High",
+    "focus": "Master three-valued logic (TRUE, FALSE, UNKNOWN), IS NULL vs = NULL, COALESCE, and conditional CASE pivoting.",
+    "learning_objectives": [
+      "Explain why column = NULL never evaluates to TRUE",
+      "Avoid COUNT(col) vs COUNT(*) mismatches on nullable columns",
+      "Write conditional bucketing queries using CASE WHEN"
+    ],
+    "resources": [
+      {
+        "label": "HackerRank SQL Domain",
+        "url": "https://www.hackerrank.com/domains/sql"
+      },
+      {
+        "label": "LeetCode Top SQL 50",
+        "url": "https://leetcode.com/studyplan/top-sql-50/"
+      },
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-167",
+    "title": "SQL DML & Schema Basics: INSERT, UPDATE, DELETE & Constraints",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Beginner",
+    "dtcc_priority": "Medium",
+    "focus": "Practice PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, CHECK, and safe WHERE-guarded UPDATE/DELETE.",
+    "learning_objectives": [
+      "Contrast DELETE, TRUNCATE, and DROP",
+      "Understand ON DELETE CASCADE vs RESTRICT",
+      "Design a normalized sample schema for Orders & Customers"
+    ],
+    "resources": [
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      },
+      {
+        "label": "HackerRank SQL Domain",
+        "url": "https://www.hackerrank.com/domains/sql"
+      }
+    ]
+  },
+  {
+    "id": "PREP-168",
+    "title": "SQL Aggregations: COUNT, SUM, AVG, GROUP BY & HAVING",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Aggregate grouped rows and filter post-aggregation results with HAVING instead of WHERE.",
+    "learning_objectives": [
+      "Explain why WHERE filters rows before grouping while HAVING filters groups",
+      "Select only grouped columns or aggregates in SELECT",
+      "Solve HackerRank Aggregation & LeetCode SQL 50 grouping problems"
+    ],
+    "resources": [
+      {
+        "label": "HackerRank SQL Domain",
+        "url": "https://www.hackerrank.com/domains/sql"
+      },
+      {
+        "label": "LeetCode Top SQL 50",
+        "url": "https://leetcode.com/studyplan/top-sql-50/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-169",
+    "title": "SQL Joins: INNER, LEFT, RIGHT, FULL OUTER & Anti-Joins",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Preserve unmatched left-table rows with LEFT JOIN and watch WHERE filters that accidentally turn LEFT JOIN into INNER JOIN.",
+    "learning_objectives": [
+      "Find unmatched records using LEFT JOIN ... WHERE right.id IS NULL",
+      "Distinguish ON filter vs WHERE filter in outer joins",
+      "Solve Combine Two Tables & Customer Who Visited but Did Not Make Any Transactions"
+    ],
+    "resources": [
+      {
+        "label": "HackerRank SQL Domain",
+        "url": "https://www.hackerrank.com/domains/sql"
+      },
+      {
+        "label": "LeetCode Top SQL 50",
+        "url": "https://leetcode.com/studyplan/top-sql-50/"
+      },
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-170",
+    "title": "SQL SELF JOIN & CROSS JOIN Applications",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Compare rows within the same table (Employee-Manager hierarchies, consecutive temperature/log comparisons).",
+    "learning_objectives": [
+      "Alias the same table twice clearly (e.g., e JOIN e AS m)",
+      "Understand when CROSS JOIN generates Cartesian products",
+      "Solve Managers with at Least 5 Direct Reports / Employees Earning More Than Managers"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode Top SQL 50",
+        "url": "https://leetcode.com/studyplan/top-sql-50/"
+      },
+      {
+        "label": "HackerRank SQL Domain",
+        "url": "https://www.hackerrank.com/domains/sql"
+      }
+    ]
+  },
+  {
+    "id": "PREP-171",
+    "title": "SQL Subqueries, Correlated Subqueries & CTEs (WITH)",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Compare IN vs EXISTS, avoid NULL traps with NOT IN, and refactor multi-step logic into clean CTEs.",
+    "learning_objectives": [
+      "Explain why NOT IN returns 0 rows if the subquery yields any NULL",
+      "Prefer NOT EXISTS over NOT IN on nullable columns",
+      "Refactor nested subqueries into chained CTEs"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode Top SQL 50",
+        "url": "https://leetcode.com/studyplan/top-sql-50/"
+      },
+      {
+        "label": "HackerRank SQL Domain",
+        "url": "https://www.hackerrank.com/domains/sql"
+      },
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-172",
+    "title": "SQL Window Functions: ROW_NUMBER, RANK, DENSE_RANK, LEAD & LAG",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Rank rows within partitions, compute period-over-period deltas, and understand running sum window frames.",
+    "learning_objectives": [
+      "Contrast ROW_NUMBER (1,2,3,4), RANK (1,2,2,4), and DENSE_RANK (1,2,2,3) on ties",
+      "Find Top-3 salaries per department using a CTE + DENSE_RANK",
+      "Use LAG/LEAD for consecutive streaks and day-over-day comparisons"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode Top SQL 50",
+        "url": "https://leetcode.com/studyplan/top-sql-50/"
+      },
+      {
+        "label": "HackerRank SQL Domain",
+        "url": "https://www.hackerrank.com/domains/sql"
+      },
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-173",
+    "title": "SQL Query Optimization, Indexes & Execution Plans",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Understand B-Tree indexes, composite index leftmost-prefix rule, sargable predicates, and EXPLAIN basics.",
+    "learning_objectives": [
+      "Explain why wrapping indexed columns in functions breaks index usage",
+      "Identify trade-offs between read speed and write overhead",
+      "Compare clustered vs non-clustered index concepts"
+    ],
+    "resources": [
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      },
+      {
+        "label": "HackerRank SQL Domain",
+        "url": "https://www.hackerrank.com/domains/sql"
+      }
+    ]
+  },
+  {
+    "id": "PREP-174",
+    "title": "DBMS: Keys, Functional Dependencies, Normalization & ACID",
+    "topic": "DBMS",
+    "category": "CS_Fundamentals",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Eliminate anomalies (1NF\u2013BCNF), map isolation levels to Dirty/Non-Repeatable/Phantom reads, and review ACID.",
+    "learning_objectives": [
+      "Distinguish Super, Candidate, Primary, and Foreign Keys",
+      "Identify 2NF partial and 3NF transitive dependencies",
+      "Map isolation levels (Read Committed, Repeatable Read, Serializable) to prevented anomalies"
+    ],
+    "resources": [
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-175",
+    "title": "OS: Processes, Threads, Scheduling, Deadlocks & Virtual Memory",
+    "topic": "Operating_Systems",
+    "category": "CS_Fundamentals",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Contrast processes vs threads, CPU scheduling algorithms, Coffman deadlock conditions, Mutex vs Semaphore, and paging/TLB.",
+    "learning_objectives": [
+      "Explain why thread context switches are cheaper than process switches",
+      "Describe how lock ordering breaks Circular Wait deadlocks",
+      "Explain virtual-to-physical address translation via page tables & TLB"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-176",
+    "title": "Computer Networks: OSI, TCP/IP, HTTP/HTTPS, DNS & TCP vs UDP",
+    "topic": "Computer_Networks",
+    "category": "CS_Fundamentals",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Revise 7-layer OSI vs 4-layer TCP/IP, 3-way handshake, congestion control, DNS resolution, and TLS handshake.",
+    "learning_objectives": [
+      "Walk through what happens end-to-end when opening an HTTPS URL",
+      "Contrast TCP reliability vs UDP low-latency streaming",
+      "Answer common networking interview questions cleanly"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-177",
+    "title": "System Design Basics: Scalability, Load Balancing, Caching & DB Choice",
+    "topic": "System_Design",
+    "category": "CS_Fundamentals",
+    "difficulty": "Medium",
+    "dtcc_priority": "Medium",
+    "focus": "Understand vertical vs horizontal scaling, L4/L7 load balancers, cache-aside with TTL, and SQL vs NoSQL trade-offs.",
+    "learning_objectives": [
+      "Explain cache hit/miss, TTL, and basic cache invalidation",
+      "Compare ACID relational DBs vs horizontally scaled NoSQL",
+      "Sketch a simple URL Shortener or Rate Limiter architecture"
+    ],
+    "resources": [
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-178",
+    "title": "Aptitude Drill: Percentages, Profit/Loss, Ratios & Averages",
+    "topic": "Quantitative",
+    "category": "Aptitude",
+    "difficulty": "Easy",
+    "dtcc_priority": "Medium",
+    "focus": "Build speed and accuracy on timed arithmetic screening questions.",
+    "learning_objectives": [
+      "Solve 15 timed questions under 18 minutes",
+      "Log formula shortcuts and unit-conversion pitfalls",
+      "Review every wrong or slow question"
+    ],
+    "resources": [
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-179",
+    "title": "Aptitude Drill: Time-Speed-Distance, Work & Probability",
+    "topic": "Quantitative",
+    "category": "Aptitude",
+    "difficulty": "Medium",
+    "dtcc_priority": "Medium",
+    "focus": "Practice relative speed, pipes/work rates, permutations, combinations, and conditional probability.",
+    "learning_objectives": [
+      "Solve 15 timed questions under 20 minutes",
+      "Identify P&C counting overcount traps",
+      "Verify accuracy >= 80%"
+    ],
+    "resources": [
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-180",
+    "title": "Logical Reasoning & Data Interpretation Timed Set",
+    "topic": "Logical_Reasoning",
+    "category": "Aptitude",
+    "difficulty": "Easy",
+    "dtcc_priority": "Medium",
+    "focus": "Practice seating arrangements, syllogisms, blood relations, and chart percentage deltas.",
+    "learning_objectives": [
+      "Complete 15 reasoning/DI questions in 18 minutes",
+      "Use clean tabular grids for arrangement puzzles",
+      "Document recurring misread patterns"
+    ],
+    "resources": [
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-181",
+    "title": "HackerRank Timed OA Drill #1 (Easy: Java Arrays + Strings + SQL)",
+    "topic": "HackerRank",
+    "category": "Interview_Prep",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Simulate a 45-minute Tier-1 HackerRank screening with 2 Easy Java problems and 1 Easy SQL query.",
+    "learning_objectives": [
+      "Practice reading constraints and writing clean stdin/stdout harnesses",
+      "Verify edge cases (empty, 1 element, duplicates) before finishing",
+      "Record exact timing and bottlenecks"
+    ],
+    "resources": [
+      {
+        "label": "HackerRank Interview Prep Kit",
+        "url": "https://www.hackerrank.com/interview/interview-preparation-kit"
+      },
+      {
+        "label": "HackerRank SQL Domain",
+        "url": "https://www.hackerrank.com/domains/sql"
+      }
+    ]
+  },
+  {
+    "id": "PREP-182",
+    "title": "DTCC-Style Full Mock Assessment #1 (90-Min Simulation)",
+    "topic": "DTCC",
+    "category": "Interview_Prep",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Simulate a 90-minute assessment: 2 Medium Java DSA problems, 1 Window-Function SQL query, and 15 Java/DBMS/OS/CN MCQs.",
+    "learning_objectives": [
+      "Practice calm time management under strict 90-minute timer",
+      "Audit brute-force -> optimal transition speed",
+      "Write a post-mortem using Templates/assessment_template.md"
+    ],
+    "resources": [
+      {
+        "label": "HackerRank Interview Prep Kit",
+        "url": "https://www.hackerrank.com/interview/interview-preparation-kit"
+      },
+      {
+        "label": "HackerRank SQL Domain",
+        "url": "https://www.hackerrank.com/domains/sql"
+      },
+      {
+        "label": "LeetCode Problemset",
+        "url": "https://leetcode.com/problemset/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-183",
+    "title": "DTCC-Style Full Mock Assessment #2 (Trees/Graphs + Subqueries + Concurrency)",
+    "topic": "DTCC",
+    "category": "Interview_Prep",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Simulate a second 90-minute full-stack technical assessment focusing on BFS/DFS, SQL CTEs, and Java OOP/Threads.",
+    "learning_objectives": [
+      "Verify zero Scanner/off-by-one bugs under pressure",
+      "Review SQL NULL and LEFT JOIN traps",
+      "Log weak topics into ROADMAP.md"
+    ],
+    "resources": [
+      {
+        "label": "HackerRank Interview Prep Kit",
+        "url": "https://www.hackerrank.com/interview/interview-preparation-kit"
+      },
+      {
+        "label": "HackerRank SQL Domain",
+        "url": "https://www.hackerrank.com/domains/sql"
+      },
+      {
+        "label": "LeetCode Problemset",
+        "url": "https://leetcode.com/problemset/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-184",
+    "title": "Technical Interview Communication, Resume Deep-Dive & STAR Stories",
+    "topic": "Technical",
+    "category": "Interview_Prep",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Rehearse think-aloud problem solving, 2-minute project architecture walkthroughs, and 5 STAR behavioral stories.",
+    "learning_objectives": [
+      "Prepare 5 anticipated technical questions per resume project",
+      "Write concise 90-second STAR stories for ownership, conflict, and failure",
+      "Research DTCC's financial clearing & settlement domain"
+    ],
+    "resources": [
+      {
+        "label": "HackerRank Interview Prep Kit",
+        "url": "https://www.hackerrank.com/interview/interview-preparation-kit"
+      },
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-185",
+    "title": "Final Pre-Placement Readiness Audit & Weak-Area Sprint",
+    "topic": "DTCC",
+    "category": "Interview_Prep",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Audit PROBLEM_INDEX.md, PROGRESS.md, SQL mastery, and CS Fundamentals to target top 3 weakest patterns.",
+    "learning_objectives": [
+      "Verify all solved code passes scripts/validate_java.py",
+      "Identify top 3 weakest DSA/SQL patterns for final drill",
+      "Review Interview_Preparation notes"
+    ],
+    "resources": [
+      {
+        "label": "HackerRank Interview Prep Kit",
+        "url": "https://www.hackerrank.com/interview/interview-preparation-kit"
+      },
+      {
+        "label": "LeetCode Problemset",
+        "url": "https://leetcode.com/problemset/"
+      },
+      {
+        "label": "LeetCode Top SQL 50",
+        "url": "https://leetcode.com/studyplan/top-sql-50/"
+      }
+    ]
+  }
+]
