@@ -149,13 +149,31 @@ def parse_index_rows(index_path: Path) -> tuple[str, list[dict[str, str]]]:
     return content, rows
 
 
+VALID_SLOTS = ("morning", "afternoon", "evening", "night")
+
+SLOT_CATEGORY_PREFERENCES = {
+    "morning": ["Java", "DSA", "SQL", "CS_Fundamentals", "Interview_Prep", "Aptitude"],
+    "afternoon": ["DSA", "Java", "SQL", "CS_Fundamentals", "Aptitude", "Interview_Prep"],
+    "evening": ["SQL", "CS_Fundamentals", "Interview_Prep", "Aptitude", "DSA", "Java"],
+    "night": ["CS_Fundamentals", "Aptitude", "Interview_Prep", "SQL", "DSA", "Java"],
+}
+
+
 def normalize_slot(slot: str, now_utc: dt.datetime | None = None) -> str:
     cleaned = slot.strip().lower()
     if cleaned == "auto":
         ref = now_utc or dt.datetime.now(dt.timezone.utc)
-        return "morning" if ref.hour < 12 else "night"
-    if cleaned not in {"morning", "night"}:
-        raise CurriculumError(f"Unsupported session slot {slot!r}. Expected 'auto', 'morning', or 'night'.")
+        if ref.hour < 5:
+            return "morning"
+        if ref.hour < 10:
+            return "afternoon"
+        if ref.hour < 13:
+            return "evening"
+        return "night"
+    if cleaned not in VALID_SLOTS:
+        raise CurriculumError(
+            f"Unsupported session slot {slot!r}. Expected 'auto', 'morning', 'afternoon', 'evening', or 'night'."
+        )
     return cleaned
 
 
@@ -177,14 +195,37 @@ def select_next_task(
     seen_ids = {row["id"] for row in existing_rows}
     seen_titles = {row["title"].strip().lower() for row in existing_rows}
 
-    for task in manifest:
-        if task["id"] in seen_ids:
-            continue
-        if task["title"].strip().lower() in seen_titles:
-            continue
-        return task, "ok"
+    remaining = [
+        task
+        for task in manifest
+        if task["id"] not in seen_ids and task["title"].strip().lower() not in seen_titles
+    ]
+    if not remaining:
+        return None, "All curriculum tasks have already been generated."
 
-    return None, "All curriculum tasks have already been generated."
+    categories_used_today = {
+        row["category"]
+        for row in existing_rows
+        if row["date"].startswith(date_str)
+    }
+
+    preferred_order = SLOT_CATEGORY_PREFERENCES.get(norm_slot, [])
+
+    # Pass 1: Rotate to a preferred category not yet used today
+    for cat in preferred_order:
+        if cat in categories_used_today:
+            continue
+        for task in remaining:
+            if task["category"] == cat:
+                return task, "ok"
+
+    # Pass 2: Fallback to first remaining task in preferred category order
+    for cat in preferred_order:
+        for task in remaining:
+            if task["category"] == cat:
+                return task, "ok"
+
+    return remaining[0], "ok"
 
 
 def sanitize_cell(text: str) -> str:
@@ -515,9 +556,9 @@ def main() -> int:
     parser.add_argument("--date", help="Override UTC date (YYYY-MM-DD) for deterministic runs/testing.")
     parser.add_argument(
         "--slot",
-        choices=["auto", "morning", "night"],
+        choices=["auto", "morning", "afternoon", "evening", "night"],
         default="auto",
-        help="Session slot ('morning', 'night', or 'auto' from UTC hour).",
+        help="Session slot ('morning', 'afternoon', 'evening', 'night', or 'auto' from UTC hour).",
     )
     parser.add_argument("--dry-run", action="store_true", help="Preview generation without writing files.")
     parser.add_argument("--commit-msg-file", help="Optional path to write the conventional commit message.")

@@ -176,6 +176,56 @@ class DailyGeneratorTests(unittest.TestCase):
         self.assertEqual(rows[0]["date"], "2026-12-02 (Morning)")
         self.assertEqual(rows[1]["date"], "2026-12-02 (Night)")
 
+    def test_four_sessions_same_date_rotate_and_prevent_duplicates(self) -> None:
+        tasks = [
+            make_task("PREP-001", "Java Basics", "Java", "Java", "Beginner"),
+            make_task("PREP-027", "Two Sum", "HashMaps", "DSA", "Easy"),
+            make_task("PREP-165", "SQL Basics", "SQL", "SQL", "Beginner"),
+            make_task("PREP-174", "DBMS Normalization", "DBMS", "CS_Fundamentals", "Medium"),
+            make_task("PREP-002", "Java Types", "Java", "Java", "Beginner"),
+        ]
+        self.manifest.write_text(json.dumps(tasks), encoding="utf-8")
+        date = dt.date(2026, 12, 4)
+
+        results = {}
+        for slot in ("morning", "afternoon", "evening", "night"):
+            res = gen.run_generation(self.manifest, self.index, self.output_dir, date, False, self.root, slot=slot)
+            self.assertTrue(res["generated"], f"Expected {slot} to generate a task")
+            results[slot] = res
+
+        # All 4 task IDs and file paths must be unique and follow intelligent rotation
+        task_ids = [results[s]["task_id"] for s in ("morning", "afternoon", "evening", "night")]
+        self.assertEqual(len(set(task_ids)), 4)
+        self.assertEqual(task_ids, ["PREP-001", "PREP-027", "PREP-165", "PREP-174"])
+
+        # Commit messages identify distinct sessions & task IDs
+        self.assertIn("morning", results["morning"]["commit_message"])
+        self.assertIn("afternoon", results["afternoon"]["commit_message"])
+        self.assertIn("evening", results["evening"]["commit_message"])
+        self.assertIn("night", results["night"]["commit_message"])
+
+        # Re-running any of the 4 slots on the same date must be skipped
+        for slot in ("morning", "afternoon", "evening", "night"):
+            repeat = gen.run_generation(self.manifest, self.index, self.output_dir, date, False, self.root, slot=slot)
+            self.assertFalse(repeat["generated"], f"Expected repeat {slot} on same date to skip")
+
+        _, rows = gen.parse_index_rows(self.index)
+        self.assertEqual(len(rows), 4)
+        self.assertEqual([r["date"] for r in rows], [
+            "2026-12-04 (Morning)",
+            "2026-12-04 (Afternoon)",
+            "2026-12-04 (Evening)",
+            "2026-12-04 (Night)",
+        ])
+
+    def test_auto_slot_utc_hour_mapping(self) -> None:
+        self.assertEqual(gen.normalize_slot("auto", dt.datetime(2026, 12, 4, 0, 30, tzinfo=dt.timezone.utc)), "morning")
+        self.assertEqual(gen.normalize_slot("auto", dt.datetime(2026, 12, 4, 7, 30, tzinfo=dt.timezone.utc)), "afternoon")
+        self.assertEqual(gen.normalize_slot("auto", dt.datetime(2026, 12, 4, 11, 30, tzinfo=dt.timezone.utc)), "evening")
+        self.assertEqual(gen.normalize_slot("auto", dt.datetime(2026, 12, 4, 14, 30, tzinfo=dt.timezone.utc)), "night")
+        with self.assertRaises(gen.CurriculumError):
+            gen.normalize_slot("midnight")
+
     def test_exhausted_curriculum_stops_gracefully(self) -> None:
         tasks = [make_task("PREP-001")]
         self.manifest.write_text(json.dumps(tasks), encoding="utf-8")

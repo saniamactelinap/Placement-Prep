@@ -2,20 +2,24 @@ name: Daily Preparation Assignment
 
 on:
   schedule:
-    # Runs twice daily:
+    # Runs 4 times daily (IST = UTC + 5:30):
     # - 00:30 UTC (6:00 AM IST) -> Morning session
+    # - 07:30 UTC (1:00 PM IST) -> Afternoon session
+    # - 11:30 UTC (5:00 PM IST) -> Evening session
     # - 14:30 UTC (8:00 PM IST) -> Night session
-    - cron: "30 0,14 * * *"
+    - cron: "30 0,7,11,14 * * *"
   workflow_dispatch:
     inputs:
       slot:
-        description: "Session slot (auto detects morning <12:00 UTC, night >=12:00 UTC)"
+        description: "Session slot (auto detects Morning/Afternoon/Evening/Night from UTC hour)"
         required: false
         default: "auto"
         type: choice
         options:
           - auto
           - morning
+          - afternoon
+          - evening
           - night
 
 permissions:
@@ -54,15 +58,19 @@ jobs:
           INPUT_SLOT: ${{ inputs.slot || 'auto' }}
         run: |
           if [ "$EVENT_NAME" = "schedule" ]; then
-            UTC_HOUR=$(date -u +%H)
-            if [ "$((10#$UTC_HOUR))" -lt 12 ]; then
+            UTC_HOUR=$((10#$(date -u +%H)))
+            if [ "$UTC_HOUR" -lt 5 ]; then
               echo "value=morning" >> "$GITHUB_OUTPUT"
+            elif [ "$UTC_HOUR" -lt 10 ]; then
+              echo "value=afternoon" >> "$GITHUB_OUTPUT"
+            elif [ "$UTC_HOUR" -lt 13 ]; then
+              echo "value=evening" >> "$GITHUB_OUTPUT"
             else
               echo "value=night" >> "$GITHUB_OUTPUT"
             fi
           else
             case "$INPUT_SLOT" in
-              morning|night|auto) echo "value=$INPUT_SLOT" >> "$GITHUB_OUTPUT" ;;
+              morning|afternoon|evening|night|auto) echo "value=$INPUT_SLOT" >> "$GITHUB_OUTPUT" ;;
               *) echo "value=auto" >> "$GITHUB_OUTPUT" ;;
             esac
           fi
