@@ -2,21 +2,23 @@ name: Daily Preparation Assignment
 
 on:
   schedule:
-    # Runs 4 times daily (IST = UTC + 5:30):
-    # - 00:30 UTC (6:00 AM IST) -> Morning session
-    # - 07:30 UTC (1:00 PM IST) -> Afternoon session
-    # - 11:30 UTC (5:00 PM IST) -> Evening session
-    # - 14:30 UTC (8:00 PM IST) -> Night session
-    - cron: "30 0,7,11,14 * * *"
+    # Morning: 6:00 AM IST (00:30 UTC)
+    - cron: "30 0 * * *"
+    # Afternoon: 1:00 PM IST (07:30 UTC)
+    - cron: "30 7 * * *"
+    # Evening: 5:00 PM IST (11:30 UTC)
+    - cron: "30 11 * * *"
+    # Night: 8:00 PM IST (14:30 UTC)
+    - cron: "30 14 * * *"
   workflow_dispatch:
     inputs:
       slot:
-        description: "Session slot (auto detects Morning/Afternoon/Evening/Night from UTC hour)"
+        description: "Session slot ('next' picks next ungenerated slot for today)"
         required: false
-        default: "auto"
+        default: "next"
         type: choice
         options:
-          - auto
+          - next
           - morning
           - afternoon
           - evening
@@ -35,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout main branch
+      - name: Checkout latest main branch
         uses: actions/checkout@v4
         with:
           ref: main
@@ -51,39 +53,26 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Determine session slot
-        id: slot
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          INPUT_SLOT: ${{ inputs.slot || 'auto' }}
-        run: |
-          if [ "$EVENT_NAME" = "schedule" ]; then
-            UTC_HOUR=$((10#$(date -u +%H)))
-            if [ "$UTC_HOUR" -lt 5 ]; then
-              echo "value=morning" >> "$GITHUB_OUTPUT"
-            elif [ "$UTC_HOUR" -lt 10 ]; then
-              echo "value=afternoon" >> "$GITHUB_OUTPUT"
-            elif [ "$UTC_HOUR" -lt 13 ]; then
-              echo "value=evening" >> "$GITHUB_OUTPUT"
-            else
-              echo "value=night" >> "$GITHUB_OUTPUT"
-            fi
-          else
-            case "$INPUT_SLOT" in
-              morning|afternoon|evening|night|auto) echo "value=$INPUT_SLOT" >> "$GITHUB_OUTPUT" ;;
-              *) echo "value=auto" >> "$GITHUB_OUTPUT" ;;
-            esac
-          fi
-
-      - name: Generate next daily preparation assignment
+      - name: Generate scheduled study note
         id: generate
         env:
-          SLOT: ${{ steps.slot.outputs.value }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          INPUT_SLOT: ${{ inputs.slot || 'next' }}
         run: |
-          python3 scripts/generate_daily_task.py \
-            --slot "$SLOT" \
-            --commit-msg-file "${RUNNER_TEMP}/daily_commit_msg.txt" \
-            --github-output "${GITHUB_OUTPUT}"
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            python3 scripts/generate_daily_task.py \
+              --cron "$EVENT_SCHEDULE" \
+              --fail-on-duplicate \
+              --commit-msg-file "${RUNNER_TEMP}/daily_commit_msg.txt" \
+              --github-output "${GITHUB_OUTPUT}"
+          else
+            python3 scripts/generate_daily_task.py \
+              --slot "$INPUT_SLOT" \
+              --fail-on-duplicate \
+              --commit-msg-file "${RUNNER_TEMP}/daily_commit_msg.txt" \
+              --github-output "${GITHUB_OUTPUT}"
+          fi
 
       - name: Run generator unit tests
         run: python3 -m unittest discover -s tests -p "test_*.py" -v
@@ -94,15 +83,42 @@ jobs:
       - name: Run repository health and secret checks
         run: python3 scripts/repository_health_check.py
 
-      - name: Commit and push generated assignment
+      - name: Verify curriculum completion if no note generated
+        if: steps.generate.outputs.generated != 'true'
+        env:
+          SKIP_REASON: ${{ steps.generate.outputs.skip_reason }}
+        run: |
+          if [ "$SKIP_REASON" = "exhausted" ]; then
+            echo "## Daily Preparation Notice" >> "$GITHUB_STEP_SUMMARY"
+            echo "All curriculum tasks have already been generated. No commit created." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "ERROR: Expected a generated assignment, but generation was skipped (reason=$SKIP_REASON)." >&2
+          exit 1
+
+      - name: Commit and push generated study note
         if: steps.generate.outputs.generated == 'true'
+        env:
+          TASK_ID: ${{ steps.generate.outputs.task_id }}
+          SLOT: ${{ steps.generate.outputs.slot }}
+          FILE_PATH: ${{ steps.generate.outputs.file_path }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: |
           git add -- Daily_Practice/
           if git diff --cached --quiet; then
-            echo "No staged changes in Daily_Practice/; skipping commit."
-            exit 0
+            echo "ERROR: Generator reported success but no changes were staged in Daily_Practice/." >&2
+            exit 1
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -F "${RUNNER_TEMP}/daily_commit_msg.txt"
+          COMMIT_SHA=$(git rev-parse --short HEAD)
           git push origin HEAD:main
+          {
+            echo "## Daily Preparation Commit Verified"
+            echo "- **Schedule:** \`${EVENT_SCHEDULE:-manual}\`"
+            echo "- **Session:** \`$SLOT\`"
+            echo "- **Task ID:** \`$TASK_ID\`"
+            echo "- **File:** \`$FILE_PATH\`"
+            echo "- **Commit:** \`$COMMIT_SHA\`"
+          } >> "$GITHUB_STEP_SUMMARY"

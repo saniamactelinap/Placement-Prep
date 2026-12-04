@@ -1,86 +1,57 @@
 # Autonomous Daily Preparation Automation
 
-This repository includes a 100% free, zero-API, GitHub-hosted preparation pipeline powered by **GitHub Actions** and Python's standard library. Once pushed to `main`, it runs **four times every day** (Morning, Afternoon, Evening, and Night) to generate four distinct curated placement preparation assignments per day without requiring your computer, IDE, or Antigravity to be open.
+This repository includes a 100% free, zero-API, GitHub-hosted preparation pipeline powered by **GitHub Actions** and Python's standard library. Once pushed to `main`, it runs **four times every day** (Morning, Afternoon, Evening, and Night) via four independent `schedule` entries so your computer, IDE, or Antigravity never need to be open.
 
 ---
 
-## 1. How the Automation Works
+## 1. Four Independent Schedules & Session Mapping
 
-1. **Schedule / Trigger:** GitHub Actions starts `.github/workflows/daily-preparation.yml` on `ubuntu-latest` four times daily (`00:30`, `07:30`, `11:30`, and `14:30 UTC`) or on manual `workflow_dispatch`.
-2. **Session Slot Detection & Domain Rotation:**
-   - **Morning (`00:30 UTC` / `6:00 AM IST`):** Prioritizes **Java** (then rotates through remaining tracks).
-   - **Afternoon (`07:30 UTC` / `1:00 PM IST`):** Prioritizes **DSA** pattern practice.
-   - **Evening (`11:30 UTC` / `5:00 PM IST`):** Prioritizes **SQL** & relational querying.
-   - **Night (`14:30 UTC` / `8:00 PM IST`):** Prioritizes **CS Fundamentals** (DBMS, OS, CN, System Design), **Aptitude**, and **Interview Prep**, rotating into remaining Java/DSA tasks once those tracks finish.
-3. **Task Selection:** `scripts/generate_daily_task.py` reads:
-   - `curriculum/daily_curriculum.json` (185 curated DTCC-prioritized tasks across Java, DSA, SQL, CS Fundamentals, Aptitude, and Interview Prep).
-   - `Daily_Practice/INDEX.md` (the log of already generated tasks).
-4. **Duplicate & Idempotency Guard:**
-   - Each assignment is keyed by UTC date and session (`YYYY-MM-DD (Morning)`, `(Afternoon)`, `(Evening)`, or `(Night)`). If that exact session for today's UTC date already exists in `Daily_Practice/INDEX.md`, the script skips gracefully (`exit 0`) and creates **no** duplicate.
-   - Any Task ID or Title already recorded in `Daily_Practice/INDEX.md` is skipped, and categories already used earlier on the same date are deprioritized so all four runs on a given day cover distinct tasks and topics.
-   - When all 185 curriculum tasks have been generated, the script stops gracefully without error.
-5. **File Generation:** Creates `Daily_Practice/<YYYY>/<Month>/Day_<NNN>/README.md` with beginner explanations, learning objectives, step-by-step instructions, category-specific practice requirements, verified resource links, exercises, and an unchecked completion checklist.
-6. **Validation & Health Gate:** Runs all unit tests (`tests/test_daily_generator.py`), `scripts/validate_java.py`, and `scripts/repository_health_check.py`. If any check fails, **no commit or push occurs**.
-7. **Separate Bot Commit & Push per Run:** Stages only `Daily_Practice/`, checks `git diff --cached --quiet` to prevent empty commits, commits as `github-actions[bot]` with a distinct session + task ID message (e.g., `docs(placement-prep): generate afternoon DSA assignment (PREP-027)`), and pushes to `origin/main` using the built-in `GITHUB_TOKEN`.
+`.github/workflows/daily-preparation.yml` defines four separate cron triggers and resolves the session strictly from `github.event.schedule` (never from the runner's current clock, so GitHub Actions queue delays cannot misclassify a run):
+
+| Cron (UTC) | IST Time | Session | Domain Focus | Example Commit Message |
+| :--- | :---: | :---: | :--- | :--- |
+| `30 0 * * *` | 6:00 AM IST | **Morning** | Java & Core Java | `docs(java): add morning Java placement study notes (PREP-002)` |
+| `30 7 * * *` | 1:00 PM IST | **Afternoon** | DSA, Algorithms & Coding | `docs(dsa): add afternoon DSA coding practice (PREP-027)` |
+| `30 11 * * *` | 5:00 PM IST | **Evening** | SQL & DBMS | `docs(sql): add evening SQL preparation (PREP-165)` |
+| `30 14 * * *` | 8:00 PM IST | **Night** | OS, CN, Aptitude, Interview & DTCC | `docs(cs): add night CS fundamentals notes (PREP-175)` |
+
+> [!NOTE]
+> Once a track (such as SQL or CS Fundamentals) is finished, that session seamlessly rotates into the remaining ungenerated Java/DSA/Interview tasks until all 185 curriculum items are completed.
 
 ---
 
-## 2. Schedule & How to Change It
+## 2. How Each Run Executes & Commits Safely
 
-- **Current Schedule:** `cron: "30 0,7,11,14 * * *"`
-  - **Morning Run:** `00:30 UTC` -> **6:00 AM IST**
-  - **Afternoon Run:** `07:30 UTC` -> **1:00 PM IST**
-  - **Evening Run:** `11:30 UTC` -> **5:00 PM IST**
-  - **Night Run:** `14:30 UTC` -> **8:00 PM IST**
-- **Why `:30`?** Running at `:30` avoids the heavy GitHub Actions queue spike at `:00` UTC.
-- **How to change the run time:**
-  1. Edit `.github/workflows/daily-preparation.yml` under `on.schedule.cron`.
-  2. Use a 5-field UTC cron expression (for example, `"30 0,14 * * *"` for twice daily at 6:00 AM & 8:00 PM IST).
-  3. Commit and push the updated workflow to `main`.
+1. **Exact Cron Identification:** `scripts/generate_daily_task.py --cron "${{ github.event.schedule }}"` maps the exact trigger to `morning`, `afternoon`, `evening`, or `night` (manual `workflow_dispatch` runs accept `next` or an explicit slot).
+2. **Duplicate & Idempotency Guard:**
+   - Entries in `Daily_Practice/INDEX.md` are keyed by `YYYY-MM-DD (Morning|Afternoon|Evening|Night)` plus unique `Task ID` and `Task Title`.
+   - Scheduled runs pass `--fail-on-duplicate`, ensuring a duplicate/skipped commit **fails loudly** instead of hiding behind a green `success` status.
+   - If the entire 185-task curriculum is exhausted, the job logs an explicit summary notice and skips committing cleanly.
+3. **Structured 8-Section Study Notes:** Every generated note is written under an organized topic folder inside `Daily_Practice/` (e.g., `Daily_Practice/Java/Day_003_PREP-002.md`, `Daily_Practice/DSA/HashMaps/Day_004_PREP-027.md`) and linked from `Daily_Practice/INDEX.md`, containing:
+   - Beginner-friendly explanation
+   - Detailed concept explanation & objectives
+   - Runnable Java starter (`public class Main`) or SQL schema & query reference
+   - Dry run & sample trace
+   - Edge cases & common mistakes
+   - Interview questions & answers
+   - Practice links (LeetCode / HackerRank / CodeChef / Official Docs)
+   - Unchecked completion checklist (`GENERATED`, never pre-marked `COMPLETED`)
+4. **Validation & Health Gate:** Runs all generator unit tests (`tests/test_daily_generator.py`), `scripts/validate_java.py`, and `scripts/repository_health_check.py`.
+5. **Single Commit & Push per Run:** Stages only `Daily_Practice/`, fails if `git diff --cached --quiet`, commits as `github-actions[bot]`, and pushes to `origin/main` using `GITHUB_TOKEN` (`permissions: contents: write`) under concurrency group `daily-preparation-main` (`cancel-in-progress: false`).
 
 ---
 
 ## 3. How to Stop, Resume, and Manually Trigger
 
-- **Pause / Stop:**
-  - Go to GitHub -> **Actions** tab -> select **Daily Preparation Assignment** -> click **`...`** (top right) -> **Disable workflow**.
-- **Resume:**
-  - Go to GitHub -> **Actions** tab -> select **Daily Preparation Assignment** -> click **Enable workflow**.
-- **Manually Trigger:**
-  - Go to GitHub -> **Actions** tab -> select **Daily Preparation Assignment** -> click **Run workflow** -> choose branch `main` and optional `slot` (`auto`, `morning`, `afternoon`, `evening`, or `night`) -> click **Run workflow**.
-  - *Note:* Re-running manually for the same UTC date and session slot after an assignment was already generated for that slot will cleanly skip (`[SKIP] Assignment already generated for YYYY-MM-DD (Session)`) and create **no** duplicate task or commit.
+- **Pause / Stop:** GitHub -> **Actions** -> **Daily Preparation Assignment** -> **`...`** -> **Disable workflow**.
+- **Resume:** GitHub -> **Actions** -> **Daily Preparation Assignment** -> **Enable workflow**.
+- **Manually Trigger:** GitHub -> **Actions** -> **Daily Preparation Assignment** -> **Run workflow** -> choose `main` and `slot` (`next`, `morning`, `afternoon`, `evening`, or `night`).
 
 ---
 
-## 4. How to Check Execution History & Generated Tasks
+## 4. Permissions, Limitations & Completion Rules
 
-- **Execution History:** Open the **Actions** tab on GitHub and click **Daily Preparation Assignment** to inspect timestamps, logs, test runs, and commit/skip outcomes.
-- **Generated Tasks:**
-  - Check [Daily_Practice/INDEX.md](../Daily_Practice/INDEX.md) for the master table of all generated assignments (`Task ID`, `Generated Date`, `File Path`, and `Assignment Status`).
-  - Open the linked `Daily_Practice/<YYYY>/<Month>/Day_<NNN>/README.md` file to study and complete the day's task.
-
----
-
-## 5. GitHub Permissions & Security
-
-- The workflow requests only `permissions: contents: write`, which grants the short-lived, built-in `GITHUB_TOKEN` permission to push commits to `main`.
-- **No Personal Access Tokens (PATs)** or external secrets are needed or stored.
-- Concurrency group `daily-preparation-main` (`cancel-in-progress: false`) serializes runs so two triggers never race on `Daily_Practice/INDEX.md`.
-- Commit messages are written to `${RUNNER_TEMP}/daily_commit_msg.txt` and passed via `git commit -F` to avoid shell interpolation.
-
----
-
-## 6. Limitations of Free GitHub Actions
-
-1. **Schedule timing is best-effort:** GitHub Actions `schedule` triggers can experience delays of several minutes (and occasionally longer during peak UTC hours).
-2. **Inactivity auto-disable:** In public repositories, GitHub automatically pauses scheduled workflows if there is **no repository activity for 60 days** (GitHub sends an email/banner allowing one-click re-enable).
-3. **Public repo runner minutes:** Standard GitHub-hosted runners are free for public repositories, subject to GitHub's standard Terms of Service and abuse policies.
-4. **Branch protection rules:** If you later enable strict branch protection on `main` requiring pull requests or disallowing `github-actions[bot]` pushes, direct pushes by the workflow would be blocked until configured accordingly.
-
----
-
-## 7. Why Assignments Are Not Marked `COMPLETED` Automatically
-
-- Generating a study prompt is **not** equivalent to solving or understanding a problem.
-- Automatically generated tasks are always marked **`GENERATED`** in both `Daily_Practice/INDEX.md` and the assignment `README.md`.
-- Only **you** should change an assignment's status to `IN_PROGRESS` or `COMPLETED` after writing code, verifying outputs locally, and logging real results in `DAILY_LOG.md`.
+- **GitHub Setting Required:** Ensure **Settings -> Actions -> General -> Workflow permissions** allows **Read and write permissions** so `GITHUB_TOKEN` can push commits to `main`.
+- **Best-Effort Cron Timing:** GitHub Actions `schedule` triggers can experience queue delays during peak UTC windows. Because session mapping uses `github.event.schedule` rather than wall-clock UTC hour, delayed runs still map to their intended session.
+- **60-Day Inactivity Pause:** GitHub automatically disables scheduled workflows in public repos after 60 days without repository activity.
+- **Honest Progress Tracking:** Auto-generated notes always start with status **`GENERATED`** in `Daily_Practice/INDEX.md`. Change to `IN_PROGRESS` or `COMPLETED` only after you personally complete and verify the work.

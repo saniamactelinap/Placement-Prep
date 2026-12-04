@@ -81,6 +81,6 @@ py scripts/commit_helper.py status
 | Problem Index | Master DSA problem tracker | [PROBLEM_INDEX.md](./PROBLEM_INDEX.md) |
 | Contribution Guide | Commit conventions & automation rules | [CONTRIBUTION_GUIDE.md](./CONTRIBUTION_GUIDE.md) |
 | DTCC Prep | Immediate target company roadmap | [Company_Preparation/DTCC/README.md](./Company_Preparation/DTCC/README.md) |
-| Daily Automation | 4x daily GitHub Actions pipeline (6 AM, 1 PM, 5 PM, 8 PM IST) | [docs/DAILY_AUTOMATION.md](./docs/DAILY_AUTOMATION.md) |
+| Daily Automation | 4 independent cron runs daily (6 AM, 1 PM, 5 PM, 8 PM IST) | [docs/DAILY_AUTOMATION.md](./docs/DAILY_AUTOMATION.md) |
 | Daily Practice Index | Auto-generated daily assignments tracker | [Daily_Practice/INDEX.md](./Daily_Practice/INDEX.md) |
 | Scripts & Automation | Validation & safe Git helpers | [scripts/README.md](./scripts/README.md) |
