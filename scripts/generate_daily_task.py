@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Autonomous Placement Preparation Study Note Generator.
+Autonomous Multi-Deliverable Placement Preparation Generator.
 
 Maps exact GitHub Actions cron schedules to four daily sessions (Morning,
 Afternoon, Evening, Night), rotates intelligently across Java, DSA, SQL/DBMS,
-and OS/CN/Aptitude/DTCC Interview Prep, writes a structured 8-section study
-note into an organized topic folder under Daily_Practice/, and updates
+and OS/CN/Aptitude/DTCC Interview Prep, generates independent educational
+deliverables per session with separate commit metadata, and updates
 Daily_Practice/INDEX.md with status `GENERATED`.
 """
 
@@ -18,6 +18,8 @@ import os
 import re
 import sys
 from pathlib import Path
+
+from deliverable_content import _dsa_payload, _java_payload, _sql_payload
 
 REQUIRED_TASK_FIELDS = (
     "id",
@@ -47,24 +49,6 @@ CRON_TO_SLOT = {
     "30 14 * * *": "night",
 }
 
-COMMIT_SCOPE = {
-    "Java": "java",
-    "DSA": "dsa",
-    "SQL": "sql",
-    "CS_Fundamentals": "cs",
-    "Aptitude": "aptitude",
-    "Interview_Prep": "interview",
-}
-
-COMMIT_NOUN = {
-    "Java": "Java placement study notes",
-    "DSA": "DSA coding practice",
-    "SQL": "SQL preparation",
-    "CS_Fundamentals": "CS fundamentals notes",
-    "Aptitude": "aptitude practice notes",
-    "Interview_Prep": "interview preparation",
-}
-
 INDEX_START_MARKER = "<!-- DAILY_PRACTICE_INDEX_START -->"
 INDEX_END_MARKER = "<!-- DAILY_PRACTICE_INDEX_END -->"
 
@@ -87,7 +71,11 @@ def resolve_cron_to_slot(cron_expr: str) -> str:
     return CRON_TO_SLOT[normalized]
 
 
-def normalize_slot(slot: str, existing_rows: list[dict[str, str]] | None = None, target_date: dt.date | None = None) -> str:
+def normalize_slot(
+    slot: str,
+    existing_rows: list[dict[str, str]] | None = None,
+    target_date: dt.date | None = None,
+) -> str:
     """Validate an explicit slot or select the first ungenerated slot for manual runs."""
     cleaned = slot.strip().lower()
     if cleaned in VALID_SLOTS:
@@ -124,24 +112,17 @@ def load_and_validate_manifest(manifest_path: Path) -> list[dict]:
     for idx, task in enumerate(data):
         if not isinstance(task, dict):
             raise CurriculumError(f"Manifest entry #{idx} must be a JSON object.")
-
         for field in REQUIRED_TASK_FIELDS:
             if field not in task:
                 raise CurriculumError(f"Manifest entry #{idx} is missing required field '{field}'.")
-
         for str_field in ("id", "title", "topic", "category", "difficulty"):
             val = task.get(str_field)
             if not isinstance(val, str) or not val.strip():
                 raise CurriculumError(f"Manifest entry #{idx} field '{str_field}' must be a non-empty string.")
-
         if task["category"] not in VALID_CATEGORIES:
-            raise CurriculumError(
-                f"Manifest entry '{task['id']}' has unsupported category {task['category']!r}."
-            )
-
+            raise CurriculumError(f"Manifest entry '{task['id']}' has unsupported category {task['category']!r}.")
         if not isinstance(task["learning_objectives"], list) or not task["learning_objectives"]:
             raise CurriculumError(f"Manifest entry '{task['id']}' must define non-empty 'learning_objectives'.")
-
         if not isinstance(task["resources"], list):
             raise CurriculumError(f"Manifest entry '{task['id']}' field 'resources' must be a list.")
 
@@ -179,9 +160,7 @@ def parse_index_rows(index_path: Path) -> tuple[str, list[dict[str, str]]]:
         if not line.startswith("|"):
             continue
         cells = [c.strip() for c in line.strip("|").split("|")]
-        if len(cells) != 7:
-            continue
-        if cells[0] in {"Task ID", ":---"} or set(cells[0]) <= {"-", ":"}:
+        if len(cells) != 7 or cells[0] in {"Task ID", ":---"} or set(cells[0]) <= {"-", ":"}:
             continue
         rows.append(
             {
@@ -198,14 +177,6 @@ def parse_index_rows(index_path: Path) -> tuple[str, list[dict[str, str]]]:
 
 
 def _slot_priority_buckets(norm_slot: str) -> list:
-    """
-    Return ordered predicate functions defining ideal session-to-domain alignment:
-      - Morning:   Java and Core Java
-      - Afternoon: DSA, algorithms and coding problems
-      - Evening:   SQL and DBMS
-      - Night:     OS, CN, System Design, Aptitude, Interview Prep & DTCC
-    Falls back cleanly through other tracks once a track is exhausted.
-    """
     is_java = lambda t: t["category"] == "Java"
     is_dsa = lambda t: t["category"] == "DSA"
     is_sql_or_dbms = lambda t: t["category"] == "SQL" or (
@@ -231,7 +202,6 @@ def select_next_task(
     target_date: dt.date,
     slot: str = "morning",
 ) -> tuple[dict | None, str, str]:
-    """Select the next ungenerated task; returns (task_or_None, reason_msg, skip_reason_code)."""
     norm_slot = normalize_slot(slot, existing_rows=existing_rows, target_date=target_date)
     slot_label = norm_slot.capitalize()
     date_str = target_date.isoformat()
@@ -263,19 +233,14 @@ def select_next_task(
     }
 
     buckets = _slot_priority_buckets(norm_slot)
-
-    # Pass 1: Preferred domain order, avoiding repeating a topic already used today
     for pred in buckets:
         for task in remaining:
             if pred(task) and task["topic"].strip().lower() not in topics_used_today:
                 return task, "ok", "none"
-
-    # Pass 2: Preferred domain order regardless of same-day topic
     for pred in buckets:
         for task in remaining:
             if pred(task):
                 return task, "ok", "none"
-
     return remaining[0], "ok", "none"
 
 
@@ -288,341 +253,291 @@ def slugify_topic(name: str) -> str:
     return cleaned or "General"
 
 
-def compute_topic_note_path(output_dir: Path, task: dict, day_label: str) -> Path:
-    """
-    Place generated study notes inside organized topic folders under Daily_Practice/.
-    Examples:
-      Daily_Practice/Java/Day_003_PREP-002.md
-      Daily_Practice/DSA/HashMaps/Day_004_PREP-027.md
-      Daily_Practice/SQL/Day_005_PREP-165.md
-      Daily_Practice/CS_Fundamentals/Operating_Systems/Day_006_PREP-175.md
-    """
+def compute_pack_dir(output_dir: Path, task: dict, day_label: str) -> Path:
     cat_folder = slugify_topic(task["category"])
     topic_folder = slugify_topic(task["topic"])
-    filename = f"{day_label}_{task['id']}.md"
+    pack_name = f"{day_label}_{task['id']}"
     if cat_folder.lower() == topic_folder.lower():
-        return output_dir / cat_folder / filename
-    return output_dir / cat_folder / topic_folder / filename
+        return output_dir / cat_folder / pack_name
+    return output_dir / cat_folder / topic_folder / pack_name
 
 
-def build_rich_study_sections(task: dict) -> dict[str, str]:
-    cat = task["category"]
-    topic = task["topic"]
-    title = task["title"]
-    focus = task.get("focus", "").strip()
-    objs = task["learning_objectives"]
-
-    if cat == "Java":
-        beginner = (
-            f"Think of **{title}** as learning how Java organizes data and behavior under the hood so your code is "
-            f"predictable under assessment constraints. {focus}"
-        )
-        detailed = (
-            f"### Core Mechanics ({topic})\n"
-            f"- **Primary Focus:** {focus}\n"
-            f"- **Key Objectives:** {'; '.join(objs)}.\n"
-            "- **Runtime & Memory Lens:** Always track what lives on the **Stack** (local primitives and object references) "
-            "versus the **Heap** (objects, arrays, and `String` instances), and check the time/space cost of standard library calls."
-        )
-        code_block = """```java
-import java.util.*;
-
-public class Main {
-    public static void main(String[] args) {
-        // Starter harness for practicing: """ + title + """
-        Scanner sc = new Scanner(System.in);
-        if (sc.hasNextLine()) {
-            String sample = sc.nextLine().trim();
-            System.out.println("Input received: " + sample);
-        }
-        // TODO: Implement concept demonstration and edge-case checks here.
-    }
-}
-```"""
-        dry_run = (
-            "**Sample Input:**\n```text\nDTCC_Java_Practice\n```\n"
-            "**Expected Trace & Output:**\n"
-            "1. `sc.nextLine().trim()` reads `\"DTCC_Java_Practice\"` safely without leaving a trailing newline bug.\n"
-            "2. Replace the `TODO` block with two test cases: one normal case and one boundary case (such as `null`, empty input, or `Integer.MAX_VALUE`).\n"
-            "3. Expected output after implementing: print both the computed result and verify it matches your hand-traced prediction."
-        )
-        edge_cases = (
-            "- **Null / Empty Inputs:** Guard references before calling `.length()` or `.equals()`.\n"
-            "- **`==` vs `.equals()`:** Never compare `String` or wrapper `Integer` values > 127 using `==`.\n"
-            "- **Integer Overflow:** Promote `int` sums/products to `long` when values exceed $10^9$.\n"
-            "- **`Scanner` Pitfall:** Calling `nextLine()` right after `nextInt()` reads an empty leftover newline."
-        )
-        qa = (
-            f"1. **Q:** Why does **{topic}** matter in Java coding assessments?  \n"
-            f"   **A:** It directly impacts correctness, memory safety, and avoiding hidden $O(N^2)$ or overflow bugs.\n"
-            f"2. **Q:** What happens if you violate the core rule behind **{title}**?  \n"
-            "   **A:** You risk subtle runtime exceptions (`NullPointerException`, `ConcurrentModificationException`) or wrong answers on boundary tests."
-        )
-    elif cat == "DSA":
-        beginner = (
-            f"At its core, **{title}** trains the **{topic}** pattern. {focus} "
-            "Always solve it first in the simplest way you can explain clearly (brute force), spot which inner loop or "
-            "repeated check wastes time, and then apply the pattern to remove that bottleneck."
-        )
-        detailed = (
-            f"### Pattern Recognition & Strategy ({topic})\n"
-            f"- **Signal in Problem Statements:** {focus}\n"
-            f"- **Progression:** Brute Force (verify correctness on tiny inputs) -> Better (when a trade-off exists) -> Optimal (**{topic}**).\n"
-            f"- **Study Goals:** {'; '.join(objs)}."
-        )
-        code_block = """```java
-import java.util.*;
-
-public class Main {
-    // 1. Implement bruteForce(...) first to establish a clear baseline.
-    // 2. Implement solveOptimal(...) using the """ + topic + """ pattern.
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        if (!sc.hasNextInt()) {
-            return;
-        }
-        int n = sc.nextInt();
-        int[] arr = new int[n];
-        for (int i = 0; i < n; i++) {
-            arr[i] = sc.nextInt();
-        }
-        System.out.println("Loaded array of size: " + arr.length);
-    }
-}
-```"""
-        dry_run = (
-            "**Sample Input:**\n```text\n5\n2 7 11 15 -2\n```\n"
-            "**Step-by-Step Dry Run Template:**\n"
-            "1. Trace index `i = 0 .. n - 1` by hand on paper before executing code.\n"
-            "2. Record the state of your data structure (pointers, window bounds, `HashMap`, `Deque`, or `dp[]`) after each iteration.\n"
-            "3. Confirm your hand-traced result matches `Optimal.java` output, then document both `BruteForce.java` and `Optimal.java` in `DSA/`."
-        )
-        edge_cases = (
-            "- **Empty or Minimum Input (`n = 0` or `n = 1`):** Ensure loops do not index out of bounds.\n"
-            "- **Duplicates & Ties:** Verify whether duplicate values overwrite map indices or affect pointer movement.\n"
-            "- **Negative Values & Zero:** Check whether sliding window assumptions break when negatives exist.\n"
-            "- **Large Input (`N = 10^5`):** Confirm optimal solution avoids $O(N^2)$ TLE and uses `long` where sums exceed $2^{31}-1$."
-        )
-        qa = (
-            f"1. **Q:** How do you recognize that **{title}** uses **{topic}** in an interview?  \n"
-            f"   **A:** {focus}\n"
-            "2. **Q:** Why shouldn't you jump straight to the optimal code without mentioning brute force?  \n"
-            "   **A:** Explaining the brute-force bottleneck proves you understand *why* the optimization is valid and helps you catch edge cases early."
-        )
-    elif cat == "SQL":
-        beginner = (
-            f"SQL operates on **sets of rows**, not one row at a time like a loop. **{title}** teaches you how the database "
-            f"engine filters, combines, or ranks those sets cleanly. {focus}"
-        )
-        detailed = (
-            f"### Relational Execution & Mechanics ({topic})\n"
-            "- **Logical Query Execution Order:** `FROM` / `JOIN` -> `WHERE` -> `GROUP BY` -> `HAVING` -> `SELECT` (incl. Window Functions) -> `DISTINCT` -> `ORDER BY` -> `LIMIT`.\n"
-            f"- **Focus for This Session:** {focus}\n"
-            f"- **Objectives:** {'; '.join(objs)}."
-        )
-        code_block = """```sql
--- Sample Practice Schema
-CREATE TABLE employees (
-    emp_id INT PRIMARY KEY,
-    emp_name VARCHAR(50) NOT NULL,
-    dept_id INT,
-    salary INT
-);
-
-INSERT INTO employees VALUES
-(1, 'Asha', 10, 85000),
-(2, 'Rohan', 10, 95000),
-(3, 'Meera', 20, 95000),
-(4, 'Kabir', NULL, 70000);
-
--- Practice Query Starter (adapt to today's topic: """ + title + """)
-SELECT dept_id, COUNT(*) AS emp_count, MAX(salary) AS top_salary
-FROM employees
-GROUP BY dept_id;
-```"""
-        dry_run = (
-            "**Sample Trace on Above Data:**\n"
-            "- Row `(4, 'Kabir', NULL, 70000)` has `dept_id = NULL`.\n"
-            "- `GROUP BY dept_id` groups all `NULL` `dept_id` rows into their own group (`dept_id = NULL`, `emp_count = 1`, `top_salary = 70000`).\n"
-            "- Notice that `COUNT(*)` counts the `NULL` row whereas `COUNT(dept_id)` would return `0` for that group."
-        )
-        edge_cases = (
-            "- **`NULL` Three-Valued Logic:** `col = NULL` and `col != NULL` both evaluate to `UNKNOWN`; always use `IS NULL` / `IS NOT NULL`.\n"
-            "- **`NOT IN` Trap:** If a subquery returns even one `NULL`, `NOT IN (...)` returns zero rows — prefer `NOT EXISTS`.\n"
-            "- **`LEFT JOIN` + `WHERE` Mistake:** Filtering right-table columns in `WHERE` (instead of `ON`) silently converts a `LEFT JOIN` into an `INNER JOIN`.\n"
-            "- **Tie Handling:** Know when `ROW_NUMBER()`, `RANK()`, and `DENSE_RANK()` diverge on equal values."
-        )
-        qa = (
-            "1. **Q:** What is the difference between `WHERE` and `HAVING`?  \n"
-            "   **A:** `WHERE` filters individual rows *before* `GROUP BY`, whereas `HAVING` filters aggregated groups *after* `GROUP BY`.\n"
-            "2. **Q:** Why does `COUNT(column)` differ from `COUNT(*)`?  \n"
-            "   **A:** `COUNT(*)` counts all rows including `NULL`s, while `COUNT(column)` skips rows where `column IS NULL`."
-        )
-    elif cat == "CS_Fundamentals":
-        beginner = (
-            f"Think of **{title}** in terms of how real software systems protect data consistency, share CPU/memory safely, "
-            f"or move packets reliably across networks. {focus}"
-        )
-        detailed = (
-            f"### Core Technical Concepts ({topic})\n"
-            f"- **Session Focus:** {focus}\n"
-            f"- **Key Targets:** {'; '.join(objs)}.\n"
-            "- **Interview Lens:** Connect theory directly to practical consequences (latency, throughput, deadlocks, anomalies, or memory overhead)."
-        )
-        code_block = """```text
-Concept Walkthrough Checklist (""" + topic + """):
-1. State the exact problem the mechanism solves (e.g., race condition, anomaly, packet loss).
-2. Trace the step-by-step state transition or protocol flow.
-3. Contrast the trade-off against the alternative design.
-```"""
-        dry_run = (
-            "**Concrete Scenario Walkthrough:**\n"
-            "- **Input / Scenario:** Two concurrent operations or requests arrive simultaneously on a shared resource.\n"
-            "- **Step 1:** Trace what fails *without* the mechanism (e.g., lost update, deadlock cycle, or cache miss stampede).\n"
-            "- **Step 2:** Trace step-by-step how applying today's rule restores correctness and what cost it introduces."
-        )
-        edge_cases = (
-            "- **Confusing Similar Terms:** Clearly separate related concepts (e.g., Process vs Thread, Mutex vs Semaphore, TCP vs UDP, 3NF vs BCNF).\n"
-            "- **Ignoring Trade-Offs:** Every optimization (indexing, caching, strict isolation) adds write/memory/latency cost elsewhere."
-        )
-        qa = (
-            f"1. **Q:** What is the single biggest failure mode prevented by **{title}**?  \n"
-            f"   **A:** Summarize the anomaly, deadlock, or inconsistency described in `{topic}` along with one concrete mitigation.\n"
-            "2. **Q:** Give one real-world backend or Java example where this concept appears.  \n"
-            "   **A:** Relate it to database transactions, JVM threads, HTTP/TLS requests, or OS scheduling."
-        )
-    elif cat == "Aptitude":
-        beginner = (
-            f"Timed aptitude rounds test pattern speed and careful reading under pressure. **{title}** focuses on "
-            f"accuracy first, then shaving seconds via ratio/percentage shortcuts. {focus}"
-        )
-        detailed = (
-            f"### Speed & Accuracy Framework ({topic})\n"
-            f"- **Focus:** {focus}\n"
-            f"- **Targets:** {'; '.join(objs)}."
-        )
-        code_block = """```text
-Timed Drill Protocol (15 Questions / 18-20 Minutes):
-- Pass 1 (12 min): Solve direct formula/ratio questions (< 60s each).
-- Pass 2 (6-8 min): Tackle multi-step word problems and DI sets.
-- Review: Re-solve every incorrect or >90s question from scratch.
-```"""
-        dry_run = (
-            "**Worked Sanity Check Habit:**\n"
-            "- **Input:** Read units (km/hr vs m/s, % of original vs % of new) before computing.\n"
-            "- **Output Check:** Estimate order of magnitude first so obvious calculation slips are caught immediately."
-        )
-        edge_cases = (
-            "- **Unit Mismatch:** Forgetting $\\times \\frac{5}{18}$ conversion between km/h and m/s.\n"
-            "- **Base Percentage Shift:** Successive $+20\\%$ then $-20\\%$ yields $-4\\%$ net, not $0\\%$."
-        )
-        qa = (
-            "1. **Q:** How do you avoid spending 3+ minutes stuck on one aptitude question?  \n"
-            "   **A:** Set a hard 75-second checkpoint; mark and skip if the setup isn't clear, then return in Pass 2."
-        )
-    else:  # Interview_Prep
-        beginner = (
-            f"Technical interviews and online assessments evaluate both **problem-solving** and **calm structured execution**. "
-            f"**{title}** simulates real DTCC / HackerRank expectations. {focus}"
-        )
-        detailed = (
-            f"### Assessment / Interview Execution Plan ({topic})\n"
-            f"- **Focus:** {focus}\n"
-            f"- **Goals:** {'; '.join(objs)}."
-        )
-        code_block = """```text
-4-Step Live Coding & OA Communication Script:
-1. Clarify constraints, edge cases, and input/output types (60s).
-2. State brute force + complexity first.
-3. Explain the bottleneck -> introduce optimal pattern -> verify complexity.
-4. Code cleanly, then dry-run 1 normal case + 2 edge cases line by line.
-```"""
-        dry_run = (
-            "**Simulation Log Template:**\n"
-            "- **Time Allocated:** 45–90 minutes (strict timer).\n"
-            "- **Post-Run Audit:** Record exact time spent per problem, test cases passed on first submit, and any missed boundary condition."
-        )
-        edge_cases = (
-            "- **Over-optimizing too early:** Jumping to complex code without confirming constraints wastes time.\n"
-            "- **Skipping dry runs:** Off-by-one and `Scanner` bugs are caught in 30 seconds by tracing sample input manually."
-        )
-        qa = (
-            "1. **Q:** What should you do if you get stuck mid-interview?  \n"
-            "   **A:** Verbalize what you know, test a smaller concrete example, state the brute-force invariant, and ask a targeted clarifying question."
-        )
-
-    return {
-        "beginner": beginner,
-        "detailed": detailed,
-        "code_block": code_block,
-        "dry_run": dry_run,
-        "edge_cases": edge_cases,
-        "qa": qa,
-    }
-
-
-def render_assignment_markdown(
-    task: dict,
-    day_label: str,
-    date_str: str,
-    slot_label: str = "Morning",
-) -> str:
-    sections = build_rich_study_sections(task)
-    objectives_md = "\n".join(f"- {obj}" for obj in task["learning_objectives"])
-
+def _format_resources(task: dict) -> str:
     resources = task.get("resources", [])
     if resources:
-        resources_md = "\n".join(f"- [{res['label']}]({res['url']})" for res in resources)
-    else:
-        resources_md = "- [LeetCode Problemset](https://leetcode.com/problemset/)\n- [HackerRank Domains](https://www.hackerrank.com/)"
+        return "\n".join(f"- [{res['label']}]({res['url']})" for res in resources)
+    return "- [LeetCode Problemset](https://leetcode.com/problemset/)\n- [HackerRank](https://www.hackerrank.com/)"
 
-    return f"""# {day_label}: {task['title']}
 
-- **Task ID:** `{task['id']}`
-- **Topic:** {task['topic']}
-- **Category:** {task['category']}
-- **Difficulty:** {task['difficulty']}
-- **DTCC Priority:** {task.get('dtcc_priority', 'High')}
-- **Session:** {slot_label}
-- **Generated Date (UTC):** {date_str}
-- **Assignment Status:** `GENERATED`
+def build_session_deliverables(
+    task: dict,
+    pack_dir: Path,
+    day_label: str,
+    date_str: str,
+    slot_label: str,
+) -> tuple[Path, list[tuple[list[Path], str, dict[Path, str]]]]:
+    """
+    Build independent educational deliverables and commit groups for the task's domain.
+    Returns (entry_doc_path, list of (files_in_commit, commit_message, file_contents_map)).
+    """
+    tid = task["id"]
+    title = task["title"]
+    topic = task["topic"]
+    cat = task["category"]
+    focus = task.get("focus", "").strip()
+    objs_md = "\n".join(f"- {o}" for o in task["learning_objectives"])
+    res_md = _format_resources(task)
+    short_title = title.split("(")[0].strip()
 
+    meta_header = (
+        f"- **Task ID:** `{tid}`\n"
+        f"- **Topic:** {topic}\n"
+        f"- **Category:** {cat}\n"
+        f"- **Difficulty:** {task['difficulty']}\n"
+        f"- **DTCC Priority:** {task.get('dtcc_priority', 'High')}\n"
+        f"- **Session:** {slot_label}\n"
+        f"- **Generated Date (UTC):** {date_str}\n"
+        f"- **Assignment Status:** `GENERATED`\n"
+    )
+
+    if cat == "Java":
+        p = _java_payload(task)
+        concept_path = pack_dir / "Concept.md"
+        main_path = pack_dir / "Main.java"
+        dry_path = pack_dir / "DryRun.md"
+        qa_path = pack_dir / "InterviewQA.md"
+        test_java_path = pack_dir / "tests" / "UnitTest.java"
+        test_tc_path = pack_dir / "tests" / "TestCases.md"
+
+        concept_md = f"""# {day_label}: {title} — Concept Explanation
+
+{meta_header}
 > [!NOTE]
-> This study note was automatically generated from `curriculum/daily_curriculum.json`. No code has been executed as solved work and this task is **not** marked completed. Update `Daily_Practice/INDEX.md` to `IN_PROGRESS` or `COMPLETED` only after you personally study, code, test, and verify your deliverables.
-
----
+> Automatically generated study deliverable (`GENERATED`). Not marked completed until personally verified.
 
 ## 1. Beginner-Friendly Explanation
-{sections['beginner']}
+Think of **{short_title}** as understanding how Java manages memory, types, and behavior under the hood so your code remains clean and bug-free under assessment time limits. {focus}
 
 ## 2. Detailed Concept Explanation
-{sections['detailed']}
+- **Focus:** {focus}
+- **Learning Objectives:**
+{objs_md}
+- **Stack vs Heap Lens:** Track which primitives/references live on the **Stack** versus objects allocated on the **Heap**.
 
-### Learning Objectives
-{objectives_md}
+## 3. Practice Links
+{res_md}
 
-## 3. Code / Query Reference
-{sections['code_block']}
-
-## 4. Dry Run & Sample Trace
-{sections['dry_run']}
-
-## 5. Edge Cases & Common Mistakes
-{sections['edge_cases']}
-
-## 6. Interview Questions & Answers
-{sections['qa']}
-
-## 7. Practice Links
-{resources_md}
-
-## 8. Completion Checklist
-- [ ] Read the beginner and detailed explanations carefully
-- [ ] Completed the Java code, SQL queries, or structured exercise locally
-- [ ] Hand-traced the dry run and verified edge cases without fabricating outputs
-- [ ] Updated `Daily_Practice/INDEX.md` status from `GENERATED` -> `COMPLETED`
-- [ ] Logged verified study outcome in `DAILY_LOG.md`
+## 4. Completion Checklist
+- [ ] Studied concept notes and objectives
+- [ ] Executed `Main.java` and `tests/UnitTest.java` locally
+- [ ] Updated `Daily_Practice/INDEX.md` status to `COMPLETED` after verification
 """
+        dry_md = f"""# {day_label}: {title} — Dry Run & Trace
+
+## Step-by-Step Execution Trace
+{p['dry_trace']}
+
+## Expected Console Output (`Main.java`)
+Run locally with `javac Main.java && java Main` (or `py scripts/validate_java.py`) to verify observed output.
+"""
+        qa_md = f"""# {day_label}: {title} — Edge Cases & Interview Q&A
+
+## Edge Cases & Common Mistakes
+- **Null References:** Always check for `null` before dereferencing methods.
+- **Value vs Reference Equality:** Use `.equals()` instead of `==` for `String` and wrapper objects.
+- **Numeric Overflow:** Promote intermediate arithmetic to `long` when values exceed $10^9$.
+
+## Interview Questions & Answers
+{p['extra_qa']}
+2. **Q:** What is the most common pitfall candidates hit with **{short_title}** in online tests?  
+   **A:** Missing boundary inputs (`null`, empty collections, `Integer.MIN_VALUE`/`MAX_VALUE`) or assuming mutability/equality rules without testing.
+"""
+        groups = [
+            ([concept_path], f"docs(java): add {slot_label.lower()} concept explanation ({tid})", {concept_path: concept_md}),
+            ([main_path], f"feat(java): add runnable {slot_label.lower()} Java example ({tid})", {main_path: p["main_java"]}),
+            ([dry_path], f"docs(java): add {slot_label.lower()} dry-run examples ({tid})", {dry_path: dry_md}),
+            ([qa_path], f"docs(java): add {slot_label.lower()} interview questions ({tid})", {qa_path: qa_md}),
+            (
+                [test_java_path, test_tc_path],
+                f"test(java): add {slot_label.lower()} Java unit tests ({tid})",
+                {test_java_path: p["unit_java"], test_tc_path: p["unit_testcases"]},
+            ),
+        ]
+        return concept_path, groups
+
+    if cat == "DSA":
+        p = _dsa_payload(task)
+        readme_path = pack_dir / "README.md"
+        opt_path = pack_dir / "Optimal.java"
+        dry_path = pack_dir / "DryRun.md"
+        comp_path = pack_dir / "Complexity.md"
+        tc_path = pack_dir / "TestCases.md"
+
+        readme_md = f"""# {day_label}: {title}
+
+{meta_header}
+> [!NOTE]
+> Automatically generated DSA study pack (`GENERATED`). Complete and verify locally before marking `COMPLETED`.
+
+## 1. Beginner-Friendly Explanation
+This problem reinforces the **{topic}** pattern. {focus} Start with a clear brute-force idea first, spot the repeated work, and eliminate it using **{topic}**.
+
+## 2. Learning Objectives
+{objs_md}
+
+## 3. Practice Links
+{res_md}
+
+## 4. Completion Checklist
+- [ ] Read problem explanation and identified the **{topic}** signal
+- [ ] Reviewed `Optimal.java` and wrote `BruteForce.java` for comparison
+- [ ] Traced `DryRun.md` and verified `Complexity.md`
+- [ ] Validated `TestCases.md` via `py scripts/validate_java.py`
+"""
+        dry_md = f"""# {day_label}: {title} — Step-by-Step Dry Run
+
+## Sample Input & Trace
+{p['dry_run']}
+"""
+        comp_md = f"""# {day_label}: {title} — Complexity Analysis & Edge Cases
+
+## Time & Space Complexity
+{p['complexity']}
+
+## Edge Cases & Common Mistakes
+- **Minimum Size (`n = 0` or `n = 1`):** Guard index lookups before accessing `nums[1]` or `nums[n - 1]`.
+- **Duplicates & Negative Values:** Confirm whether duplicates or negatives break assumptions.
+- **Integer Overflow:** Use `long` for prefix sums or products exceeding `Integer.MAX_VALUE`.
+
+## Interview Follow-Up Questions
+1. **Q:** Why does **{topic}** outperform the brute-force approach here?  
+   **A:** {focus}
+2. **Q:** What happens if the input size scales to $N = 10^5$?  
+   **A:** An $O(N^2)$ approach exceeds time limits (~$10^{{10}}$ ops), whereas optimal $O(N)$ / $O(N \\log N)$ completes comfortably.
+"""
+        groups = [
+            ([readme_path], f"docs(dsa): add {slot_label.lower()} problem explanation ({tid})", {readme_path: readme_md}),
+            ([opt_path], f"feat(dsa): add {slot_label.lower()} optimal Java solution ({tid})", {opt_path: p["optimal_java"]}),
+            ([dry_path], f"docs(dsa): add {slot_label.lower()} step-by-step dry run ({tid})", {dry_path: dry_md}),
+            ([comp_path], f"docs(dsa): add {slot_label.lower()} complexity analysis ({tid})", {comp_path: comp_md}),
+            ([tc_path], f"test(dsa): add {slot_label.lower()} validated test cases ({tid})", {tc_path: p["testcases_md"]}),
+        ]
+        return readme_path, groups
+
+    if cat == "SQL" or (cat == "CS_Fundamentals" and topic == "DBMS"):
+        p = _sql_payload(task)
+        schema_path = pack_dir / "schema.sql"
+        joins_path = pack_dir / "joins_exercises.sql"
+        subq_path = pack_dir / "subqueries_exercises.sql"
+        sol_path = pack_dir / "solutions.sql"
+        readme_path = pack_dir / "README.md"
+
+        readme_md = f"""# {day_label}: {title}
+
+{meta_header}
+> [!NOTE]
+> Automatically generated SQL/DBMS study pack (`GENERATED`). Verified syntactically with SQLite via `scripts/validate_sql.py`.
+
+## 1. Beginner-Friendly & Technical Overview
+{focus}
+
+## 2. Learning Objectives
+{objs_md}
+
+## 3. Edge Cases & Interview Q&A
+- **`NULL` Semantics:** Use `IS NULL` / `IS NOT NULL` and prefer `NOT EXISTS` over `NOT IN` when nulls may exist.
+- **`WHERE` vs `HAVING`:** `WHERE` filters rows before grouping; `HAVING` filters grouped aggregates afterward.
+- **Q:** How does logical SQL execution order differ from syntactic order?  
+  **A:** Databases evaluate `FROM` / `JOIN` -> `WHERE` -> `GROUP BY` -> `HAVING` -> `SELECT` -> `ORDER BY` -> `LIMIT`.
+
+## 4. Practice Links
+{res_md}
+
+## 5. Completion Checklist
+- [ ] Reviewed `schema.sql` and sample rows
+- [ ] Attempted `joins_exercises.sql` and `subqueries_exercises.sql` before reading `solutions.sql`
+- [ ] Verified queries with `py scripts/validate_sql.py`
+"""
+        groups = [
+            ([schema_path], f"feat(sql): add {slot_label.lower()} schema and sample data ({tid})", {schema_path: p["schema_sql"]}),
+            ([joins_path], f"docs(sql): add {slot_label.lower()} join exercises ({tid})", {joins_path: p["joins_sql"]}),
+            ([subq_path], f"docs(sql): add {slot_label.lower()} subquery and DBMS exercises ({tid})", {subq_path: p["subqueries_sql"]}),
+            (
+                [sol_path, readme_path],
+                f"feat(sql): add {slot_label.lower()} verified SQL solutions ({tid})",
+                {sol_path: p["solutions_sql"], readme_path: readme_md},
+            ),
+        ]
+        return readme_path, groups
+
+    # Night / CS Fundamentals / Aptitude / Interview Prep (5 independent deliverables)
+    cs_path = pack_dir / "CS_Notes.md"
+    apt_path = pack_dir / "Aptitude_Drill.md"
+    dtcc_path = pack_dir / "DTCC_Prep.md"
+    qa_path = pack_dir / "Revision_QA.md"
+    scen_path = pack_dir / "Scenario_Walkthrough.md"
+
+    cs_md = f"""# {day_label}: {title} — Core Study Notes
+
+{meta_header}
+> [!NOTE]
+> Automatically generated study deliverable (`GENERATED`).
+
+## 1. Beginner-Friendly Explanation
+{focus}
+
+## 2. Detailed Technical Breakdown & Objectives
+{objs_md}
+
+## 3. Practice Links
+{res_md}
+"""
+    apt_md = f"""# {day_label}: {title} — Timed Aptitude & Logic Drill
+
+## Timed Practice Set (15 Minutes Target)
+1. **Ratio & Speed Check:** If a batch job processes 4,500 records in 3 minutes, how many seconds does it take for 12,000 records at the same rate?  
+   - *Solution:* Rate = `4500 / 180 = 25 records/sec`. Time = `12000 / 25 = 480 seconds (8 minutes)`.
+2. **Percentage Shift Trap:** A server's latency increases by $25\\%$ during peak load and later drops by $20\\%$ after caching. What is the net percentage change?  
+   - *Solution:* $1.25 \\times 0.80 = 1.00$ -> **$0\\%$ net change** (not $+5\\%$).
+3. **Probability Check:** Two independent microservices succeed with probabilities $0.9$ and $0.8$. What is the probability at least one fails?  
+   - *Solution:* $1 - (0.9 \\times 0.8) = 1 - 0.72 = 0.28$ (**28%**).
+"""
+    dtcc_md = f"""# {day_label}: {title} — DTCC & HackerRank Assessment Focus
+
+## Engineering Takeaways for DTCC
+- **Reliability & Correctness:** Connect **{topic}** principles to high-integrity financial clearing workflows (auditability, zero data loss, deterministic error handling).
+- **Assessment Habits:** Clarify integer bounds (`long` vs `int`), null edge cases, and concurrency/isolation trade-offs.
+
+## Completion Checklist
+- [ ] Reviewed `CS_Notes.md` and `Scenario_Walkthrough.md`
+- [ ] Completed `Aptitude_Drill.md` under a 15-minute timer
+- [ ] Practiced `Revision_QA.md` aloud in 60–90 second answers
+- [ ] Updated `Daily_Practice/INDEX.md` status to `COMPLETED` after genuine practice
+"""
+    qa_md = f"""# {day_label}: {title} — Interview Revision Q&A
+
+1. **Q:** Summarize the core problem solved by **{title}** in two sentences.  
+   **A:** {focus}
+2. **Q:** What is the key trade-off engineers must evaluate when applying **{topic}**?  
+   **A:** Balance throughput/latency gains against memory overhead, lock contention, or operational complexity.
+3. **Q:** How would you explain a failure mode in **{topic}** during a DTCC technical interview?  
+   **A:** State the exact trigger condition, observe the symptom, and explain the concrete mitigation (e.g., lock ordering, idempotency keys, TTL, or retry backoff).
+"""
+    scen_md = f"""# {day_label}: {title} — Real-World Scenario & Dry Run
+
+## Scenario Walkthrough
+- **Context:** Production service under concurrent load during end-of-day batch settlement.
+- **Step 1 (Failure Without Guard):** Trace what breaks when invariants for **{topic}** are violated (e.g., race condition, deadlock, timeout, or missed edge case).
+- **Step 2 (Mitigation & Verification):** Apply the design principle from today's objectives (`{task['learning_objectives'][0]}`), then verify with an explicit test check.
+"""
+    groups = [
+        ([cs_path], f"docs(cs): add {slot_label.lower()} core study notes ({tid})", {cs_path: cs_md}),
+        ([apt_path], f"docs(aptitude): add {slot_label.lower()} timed aptitude drill ({tid})", {apt_path: apt_md}),
+        ([dtcc_path], f"docs(dtcc): add {slot_label.lower()} DTCC interview preparation ({tid})", {dtcc_path: dtcc_md}),
+        ([qa_path], f"docs(interview): add {slot_label.lower()} revision Q&A ({tid})", {qa_path: qa_md}),
+        ([scen_path], f"docs(interview): add {slot_label.lower()} scenario walkthrough ({tid})", {scen_path: scen_md}),
+    ]
+    return cs_path, groups
 
 
 def update_index_content(
@@ -641,17 +556,7 @@ def update_index_content(
         f"| [{display_path}]({link_target}) "
         f"| GENERATED |"
     )
-    return original_content.replace(
-        INDEX_END_MARKER,
-        f"{new_row}\n{INDEX_END_MARKER}",
-        1,
-    )
-
-
-def build_commit_message(task: dict, slot_label: str = "Morning") -> str:
-    scope = COMMIT_SCOPE.get(task["category"], "prep")
-    noun = COMMIT_NOUN.get(task["category"], "placement study notes")
-    return f"docs({scope}): add {slot_label.lower()} {noun} ({task['id']})"
+    return original_content.replace(INDEX_END_MARKER, f"{new_row}\n{INDEX_END_MARKER}", 1)
 
 
 def write_github_output(output_path: Path, values: dict[str, str]) -> None:
@@ -690,23 +595,33 @@ def run_generation(
     date_str = target_date.isoformat()
     date_key = f"{date_str} ({slot_label})"
 
-    assignment_file = compute_topic_note_path(output_dir, task, day_label)
-    try:
-        rel_file_path = assignment_file.resolve().relative_to(repo_root.resolve()).as_posix()
-    except ValueError:
-        rel_file_path = assignment_file.as_posix()
+    pack_dir = compute_pack_dir(output_dir, task, day_label)
+    entry_path, groups = build_session_deliverables(task, pack_dir, day_label, date_str, slot_label)
 
-    link_target = Path(
-        os.path.relpath(assignment_file.resolve(), index_path.parent.resolve())
-    ).as_posix()
+    def _rel(p: Path) -> str:
+        try:
+            return p.resolve().relative_to(repo_root.resolve()).as_posix()
+        except ValueError:
+            return p.as_posix()
 
-    markdown = render_assignment_markdown(task, day_label, date_str, slot_label=slot_label)
-    updated_index = update_index_content(index_content, task, date_key, rel_file_path, link_target)
-    commit_msg = build_commit_message(task, slot_label=slot_label)
+    rel_entry_path = _rel(entry_path)
+    link_target = Path(os.path.relpath(entry_path.resolve(), index_path.parent.resolve())).as_posix()
+    updated_index = update_index_content(index_content, task, date_key, rel_entry_path, link_target)
+
+    # Include Daily_Practice/INDEX.md in the final deliverable commit of the session
+    rel_index_path = _rel(index_path)
+    commit_plan: list[dict] = []
+    for idx, (files, msg, contents_map) in enumerate(groups):
+        rel_files = [_rel(f) for f in files]
+        if idx == len(groups) - 1 and rel_index_path not in rel_files:
+            rel_files.append(rel_index_path)
+        commit_plan.append({"files": rel_files, "message": msg})
+        if not dry_run:
+            for fpath, text in contents_map.items():
+                fpath.parent.mkdir(parents=True, exist_ok=True)
+                fpath.write_text(text, encoding="utf-8")
 
     if not dry_run:
-        assignment_file.parent.mkdir(parents=True, exist_ok=True)
-        assignment_file.write_text(markdown, encoding="utf-8")
         index_path.write_text(updated_index, encoding="utf-8")
 
     return {
@@ -720,22 +635,21 @@ def run_generation(
         "date": date_str,
         "date_key": date_key,
         "day_label": day_label,
-        "file_path": rel_file_path,
-        "commit_message": commit_msg,
+        "file_path": rel_entry_path,
+        "commit_message": commit_plan[-1]["message"],
+        "commit_plan": commit_plan,
+        "deliverable_count": len(commit_plan),
         "dry_run": dry_run,
     }
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate the next scheduled placement study note.")
+    parser = argparse.ArgumentParser(description="Generate scheduled multi-deliverable placement study pack.")
     parser.add_argument("--manifest", default="curriculum/daily_curriculum.json", help="Path to curriculum JSON.")
     parser.add_argument("--index", default="Daily_Practice/INDEX.md", help="Path to Daily_Practice/INDEX.md.")
     parser.add_argument("--output-dir", default="Daily_Practice", help="Base directory for generated notes.")
     parser.add_argument("--date", help="Override UTC date (YYYY-MM-DD) for deterministic runs/testing.")
-    parser.add_argument(
-        "--cron",
-        help="Exact GitHub Actions cron expression (e.g. '30 0 * * *') used to resolve session slot.",
-    )
+    parser.add_argument("--cron", help="Exact GitHub Actions cron expression (e.g. '30 0 * * *').")
     parser.add_argument(
         "--slot",
         choices=["morning", "afternoon", "evening", "night", "next"],
@@ -748,7 +662,7 @@ def main() -> int:
         action="store_true",
         help="Exit non-zero if skipped because today's slot was already generated.",
     )
-    parser.add_argument("--commit-msg-file", help="Optional path to write the conventional commit message.")
+    parser.add_argument("--commits-file", help="Optional JSON path to write ordered per-deliverable commits.")
     parser.add_argument("--github-output", help="Optional path to GITHUB_OUTPUT file.")
     args = parser.parse_args()
 
@@ -786,11 +700,7 @@ def main() -> int:
         if args.github_output:
             write_github_output(
                 Path(args.github_output),
-                {
-                    "generated": "false",
-                    "skip_reason": result["skip_reason"],
-                    "slot": result["slot"],
-                },
+                {"generated": "false", "skip_reason": result["skip_reason"], "slot": result["slot"]},
             )
         if args.fail_on_duplicate and result["skip_reason"] == "duplicate":
             print("[ERROR] Duplicate slot skipped with --fail-on-duplicate enabled.", file=sys.stderr)
@@ -798,14 +708,17 @@ def main() -> int:
         return 0
 
     prefix = "[DRY-RUN]" if args.dry_run else "[OK]"
-    print(f"{prefix} Generated {result['day_label']} [{result['slot']}] ({result['task_id']}): {result['title']}")
-    print(f"  Path   : {result['file_path']}")
-    print(f"  Commit : {result['commit_message']}")
+    print(
+        f"{prefix} Generated {result['day_label']} [{result['slot']}] ({result['task_id']}): "
+        f"{result['title']} ({result['deliverable_count']} deliverable commits)"
+    )
+    for idx, item in enumerate(result["commit_plan"], start=1):
+        print(f"  [{idx}] {item['message']} -> {', '.join(item['files'])}")
 
-    if args.commit_msg_file and not args.dry_run:
-        msg_path = Path(args.commit_msg_file)
-        msg_path.parent.mkdir(parents=True, exist_ok=True)
-        msg_path.write_text(result["commit_message"] + "\n", encoding="utf-8")
+    if args.commits_file and not args.dry_run:
+        cpath = Path(args.commits_file)
+        cpath.parent.mkdir(parents=True, exist_ok=True)
+        cpath.write_text(json.dumps(result["commit_plan"], indent=2) + "\n", encoding="utf-8")
 
     if args.github_output:
         write_github_output(
@@ -816,6 +729,7 @@ def main() -> int:
                 "slot": result["slot"],
                 "task_id": result["task_id"],
                 "file_path": result["file_path"],
+                "deliverable_count": str(result["deliverable_count"]),
             },
         )
 

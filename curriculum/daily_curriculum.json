@@ -4426,5 +4426,1073 @@
         "url": "https://leetcode.com/studyplan/top-sql-50/"
       }
     ]
+  },
+  {
+    "id": "PREP-186",
+    "title": "Java Enums, Methods on Constants & Switch Pattern Matching",
+    "topic": "Java",
+    "category": "Java",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Model fixed domain states (OrderStatus, TradeSide) safely with Java enum fields, constructors, and switch exhaustiveness.",
+    "learning_objectives": [
+      "Attach fields and behavior to enum constants",
+      "Compare enum == vs .equals() safety",
+      "Use EnumSet and EnumMap for fast domain lookups"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      },
+      {
+        "label": "HackerRank Java Domain",
+        "url": "https://www.hackerrank.com/domains/java"
+      }
+    ]
+  },
+  {
+    "id": "PREP-187",
+    "title": "Java Records & Immutable Data Carriers",
+    "topic": "Java",
+    "category": "Java",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Use Java record types for concise immutable DTOs with compact validation constructors and generated equals/hashCode.",
+    "learning_objectives": [
+      "Define records with compact constructors validating invariants",
+      "Contrast record immutability with traditional POJOs",
+      "Use records cleanly as HashMap composite keys"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-188",
+    "title": "Sealed Classes & Exhaustive Type Hierarchies",
+    "topic": "OOP",
+    "category": "Java",
+    "difficulty": "Medium",
+    "dtcc_priority": "Medium",
+    "focus": "Restrict inheritance trees with sealed/permits/final/non-sealed for safer domain modeling.",
+    "learning_objectives": [
+      "Design a sealed PaymentResult hierarchy",
+      "Combine sealed hierarchies with switch pattern matching",
+      "Explain domain-modeling benefits over open inheritance"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-189",
+    "title": "ExecutorService, Thread Pools & CompletableFuture Basics",
+    "topic": "Java",
+    "category": "Java",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Replace raw new Thread() calls with bounded ExecutorService thread pools and async CompletableFuture pipelines.",
+    "learning_objectives": [
+      "Configure FixedThreadPool and shut down executors cleanly",
+      "Chain supplyAsync, thenApply, and exceptionally",
+      "Identify thread-pool starvation and blocking pitfalls"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-190",
+    "title": "Java File I/O, NIO.2 Path API & Try-With-Resources",
+    "topic": "Java",
+    "category": "Java",
+    "difficulty": "Easy",
+    "dtcc_priority": "Medium",
+    "focus": "Read and write UTF-8 files safely using java.nio.file.Files, Path, BufferedReader, and try-with-resources.",
+    "learning_objectives": [
+      "Avoid platform path-separator bugs using Path.of",
+      "Stream large files line-by-line without loading everything into Heap",
+      "Ensure streams close automatically on exceptions"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-191",
+    "title": "Java Design Patterns: Singleton, Factory & Builder in Practice",
+    "topic": "OOP",
+    "category": "Java",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Implement thread-safe Bill Pugh / Enum Singleton, Factory Method, and fluent Builder in clean Java.",
+    "learning_objectives": [
+      "Avoid double-checked locking bugs without volatile",
+      "Use Builder for objects with many optional fields",
+      "Contrast Factory vs Abstract Factory concisely"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-192",
+    "title": "SQL Window Frames: ROWS vs RANGE & Moving Averages",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Control exact sliding window boundaries using ROWS BETWEEN 2 PRECEDING AND CURRENT ROW vs RANGE.",
+    "learning_objectives": [
+      "Distinguish physical row offsets (ROWS) from logical value ranges (RANGE)",
+      "Compute 3-day moving averages accurately",
+      "Avoid default RANGE UNBOUNDED PRECEDING surprises on duplicate dates"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode Top SQL 50",
+        "url": "https://leetcode.com/studyplan/top-sql-50/"
+      },
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-193",
+    "title": "SQL Recursive CTEs for Hierarchies & Sequences",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Traverse org charts, manager chains, and date/number series using anchor + UNION ALL recursive members.",
+    "learning_objectives": [
+      "Write base-case anchor and recursive join cleanly",
+      "Prevent infinite recursion using depth caps or cycle checks",
+      "Compute employee reporting depth from CEO downward"
+    ],
+    "resources": [
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      },
+      {
+        "label": "LeetCode Top SQL 50",
+        "url": "https://leetcode.com/studyplan/top-sql-50/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-194",
+    "title": "SQL Set Operations: UNION, UNION ALL, INTERSECT & EXCEPT",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Combine multiple SELECT result sets while understanding deduplication cost of UNION vs UNION ALL.",
+    "learning_objectives": [
+      "Prefer UNION ALL when duplicates are impossible or desired (avoids sort/hash dedup)",
+      "Match column count and compatible types across branches",
+      "Emulate INTERSECT/EXCEPT cleanly across SQL dialects"
+    ],
+    "resources": [
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      },
+      {
+        "label": "HackerRank SQL Domain",
+        "url": "https://www.hackerrank.com/domains/sql"
+      }
+    ]
+  },
+  {
+    "id": "PREP-195",
+    "title": "SQL String, Date & Formatting Functions",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Practice TRIM, LOWER, SUBSTR, COALESCE, date extraction, and cross-dialect awareness.",
+    "learning_objectives": [
+      "Normalize messy text columns consistently",
+      "Group events by month/year without breaking sargability where avoidable",
+      "Solve LeetCode SQL string-formatting tasks"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode Top SQL 50",
+        "url": "https://leetcode.com/studyplan/top-sql-50/"
+      },
+      {
+        "label": "HackerRank SQL Domain",
+        "url": "https://www.hackerrank.com/domains/sql"
+      }
+    ]
+  },
+  {
+    "id": "PREP-196",
+    "title": "SQL Conditional Aggregation & Pivoting with CASE",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Compute multiple filtered counts/sums in a single table scan using SUM(CASE WHEN ... THEN 1 ELSE 0 END).",
+    "learning_objectives": [
+      "Pivot row categories into summary columns cleanly",
+      "Compute conversion/approval rates safely avoiding integer division truncation",
+      "Handle zero-denominator protection with NULLIF"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode Top SQL 50",
+        "url": "https://leetcode.com/studyplan/top-sql-50/"
+      },
+      {
+        "label": "HackerRank SQL Domain",
+        "url": "https://www.hackerrank.com/domains/sql"
+      }
+    ]
+  },
+  {
+    "id": "PREP-197",
+    "title": "SQL Anti-Join & Semi-Join Patterns Compared",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Compare LEFT JOIN ... IS NULL, NOT EXISTS, and NOT IN across NULL safety and optimizer behavior.",
+    "learning_objectives": [
+      "Identify NULL traps in NOT IN",
+      "Write clean semi-joins with EXISTS",
+      "Find inactive customers or unassigned orders safely"
+    ],
+    "resources": [
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      },
+      {
+        "label": "LeetCode Top SQL 50",
+        "url": "https://leetcode.com/studyplan/top-sql-50/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-198",
+    "title": "SQL Top-N per Group (DENSE_RANK vs Correlated Subquery)",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Return top-K records per department/category cleanly with CTE + DENSE_RANK / ROW_NUMBER.",
+    "learning_objectives": [
+      "Handle salary ties correctly with DENSE_RANK vs ROW_NUMBER",
+      "Compare window approach vs correlated count approach",
+      "Verify departments with fewer than K employees"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode Top SQL 50",
+        "url": "https://leetcode.com/studyplan/top-sql-50/"
+      },
+      {
+        "label": "HackerRank SQL Domain",
+        "url": "https://www.hackerrank.com/domains/sql"
+      }
+    ]
+  },
+  {
+    "id": "PREP-199",
+    "title": "SQL Gaps & Islands: Consecutive Streaks Detection",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Hard",
+    "dtcc_priority": "High",
+    "focus": "Group consecutive IDs or dates using row_num difference (id - ROW_NUMBER() OVER (ORDER BY id)).",
+    "learning_objectives": [
+      "Spot consecutive login days or seat blocks using invariant difference",
+      "Aggregate island start, end, and streak length",
+      "Handle duplicate timestamps before numbering"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode Top SQL 50",
+        "url": "https://leetcode.com/studyplan/top-sql-50/"
+      },
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-200",
+    "title": "SQL Running Totals & Percentage Contribution Reports",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Compute cumulative balances and per-row share of total using SUM() OVER (PARTITION BY ...).",
+    "learning_objectives": [
+      "Compare aggregate GROUP BY vs window OVER() without collapsing rows",
+      "Handle division by zero with NULLIF",
+      "Format cumulative financial ledger balances"
+    ],
+    "resources": [
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      },
+      {
+        "label": "LeetCode Top SQL 50",
+        "url": "https://leetcode.com/studyplan/top-sql-50/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-201",
+    "title": "SQL Views, CTEs & Materialized Views",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Easy",
+    "dtcc_priority": "Medium",
+    "focus": "Contrast non-materialized Views (stored query), CTEs (single-statement scope), and Materialized Views (cached storage).",
+    "learning_objectives": [
+      "Explain when views improve security/abstraction vs performance",
+      "Discuss refresh trade-offs for materialized views",
+      "Avoid deeply nested view-on-view performance traps"
+    ],
+    "resources": [
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-202",
+    "title": "SQL Composite Indexes & Leftmost Prefix Rule",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Order composite index columns (a, b, c) by equality predicates first, then range/sort columns.",
+    "learning_objectives": [
+      "Predict which WHERE predicates can use INDEX(dept_id, salary)",
+      "Understand covering index (index-only scan) benefits",
+      "Balance read speedup vs INSERT/UPDATE maintenance cost"
+    ],
+    "resources": [
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-203",
+    "title": "SQL Sargable Predicates & Query Refactoring",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Rewrite non-sargable expressions (leading wildcards '%abc', functions on indexed columns) into index-friendly range predicates.",
+    "learning_objectives": [
+      "Rewrite YEAR(order_date) = 2026 into range >= '2026-01-01' AND < '2027-01-01'",
+      "Explain why OR across different columns may prevent single-index seeks",
+      "Spot implicit type-cast traps"
+    ],
+    "resources": [
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-204",
+    "title": "SQL Transactions, Savepoints & Deadlock Resolution",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Use BEGIN, COMMIT, ROLLBACK, and SAVEPOINT cleanly while reasoning about lock acquisition order.",
+    "learning_objectives": [
+      "Trace partial rollback to a SAVEPOINT",
+      "Explain how consistent row-lock ordering avoids DB deadlocks",
+      "Understand retry strategies on serialization failures"
+    ],
+    "resources": [
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-205",
+    "title": "DBMS: 1NF, 2NF & 3NF Step-by-Step Normalization",
+    "topic": "DBMS",
+    "category": "CS_Fundamentals",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Decompose repeating groups, partial dependencies on composite keys, and transitive dependencies.",
+    "learning_objectives": [
+      "Verify 1NF atomic attributes",
+      "Eliminate 2NF partial dependencies cleanly",
+      "Eliminate 3NF non-key -> non-key dependencies"
+    ],
+    "resources": [
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-206",
+    "title": "DBMS: BCNF & Lossless-Join / Dependency Preservation",
+    "topic": "DBMS",
+    "category": "CS_Fundamentals",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Enforce that every non-trivial functional dependency X -> Y has superkey X, preserving lossless joins.",
+    "learning_objectives": [
+      "Identify schemas that satisfy 3NF yet violate BCNF",
+      "Verify lossless decomposition via common-attribute superkey check",
+      "Balance normalization against read-heavy join costs"
+    ],
+    "resources": [
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-207",
+    "title": "DBMS: B+ Tree Indexing & Page Storage Internals",
+    "topic": "DBMS",
+    "category": "CS_Fundamentals",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Understand why databases prefer B+ Trees over binary search trees or hash indexes for range scans.",
+    "learning_objectives": [
+      "Contrast B-Tree vs B+ Tree leaf linked lists",
+      "Explain fanout and low tree height (3-4 levels for millions of rows)",
+      "Contrast clustered vs secondary (non-clustered) indexes"
+    ],
+    "resources": [
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-208",
+    "title": "DBMS: Two-Phase Locking (2PL), Strict 2PL & Deadlocks",
+    "topic": "DBMS",
+    "category": "CS_Fundamentals",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Understand growing/shrinking lock phases, Strict 2PL preventing cascading aborts, and wait-for graphs.",
+    "learning_objectives": [
+      "Contrast Shared (S) vs Exclusive (X) locks",
+      "Explain why Strict 2PL holds X-locks until commit",
+      "Trace wait-for cycle detection"
+    ],
+    "resources": [
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-209",
+    "title": "DBMS: MVCC & Snapshot Isolation Intuition",
+    "topic": "DBMS",
+    "category": "CS_Fundamentals",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "See how Multi-Version Concurrency Control lets readers never block writers and writers never block readers.",
+    "learning_objectives": [
+      "Contrast locking vs MVCC row versioning",
+      "Identify write skew anomaly under Snapshot Isolation",
+      "Explain vacuum/garbage cleanup of old tuple versions"
+    ],
+    "resources": [
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-210",
+    "title": "DBMS: Write-Ahead Logging (WAL) & ARIES Crash Recovery",
+    "topic": "DBMS",
+    "category": "CS_Fundamentals",
+    "difficulty": "Medium",
+    "dtcc_priority": "Medium",
+    "focus": "Understand how sequential WAL flush guarantees Durability (D) and Atomicity (A) via redo/undo.",
+    "learning_objectives": [
+      "Explain why log records hit disk before dirty data pages",
+      "Contrast STEAL/NO-FORCE buffer policies",
+      "Describe checkpointing benefits"
+    ],
+    "resources": [
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-211",
+    "title": "SQL Case Study: Banking & Financial Clearing Ledger",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Write reconciliation, net settlement position, and failed-transaction audit queries on a ledger schema.",
+    "learning_objectives": [
+      "Compute net debit/credit balances per account safely",
+      "Detect unmatched settlement legs via anti-join",
+      "Verify balance conservation invariants"
+    ],
+    "resources": [
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      },
+      {
+        "label": "HackerRank SQL Domain",
+        "url": "https://www.hackerrank.com/domains/sql"
+      }
+    ]
+  },
+  {
+    "id": "PREP-212",
+    "title": "SQL Case Study: E-Commerce Orders, Refunds & Retention",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Analyze repeat buyers, net revenue excluding cancelled/refunded orders, and monthly cohort retention.",
+    "learning_objectives": [
+      "Filter cancelled orders accurately without dropping zero-order customers",
+      "Compute first-order date per user using MIN() OVER or GROUP BY",
+      "Calculate month-over-month revenue growth with LAG"
+    ],
+    "resources": [
+      {
+        "label": "LeetCode Top SQL 50",
+        "url": "https://leetcode.com/studyplan/top-sql-50/"
+      },
+      {
+        "label": "HackerRank SQL Domain",
+        "url": "https://www.hackerrank.com/domains/sql"
+      }
+    ]
+  },
+  {
+    "id": "PREP-213",
+    "title": "SQL Mock Assessment: Multi-Table Analytics & Optimization",
+    "topic": "SQL",
+    "category": "SQL",
+    "difficulty": "Hard",
+    "dtcc_priority": "High",
+    "focus": "Solve a timed multi-table SQL problem combining joins, CTEs, window ranking, and NULL edge cases.",
+    "learning_objectives": [
+      "Complete schema + 3 analytical queries under 30 minutes",
+      "Verify ties, NULL foreign keys, and empty groups",
+      "Explain index recommendations for the schema"
+    ],
+    "resources": [
+      {
+        "label": "HackerRank SQL Domain",
+        "url": "https://www.hackerrank.com/domains/sql"
+      },
+      {
+        "label": "LeetCode Top SQL 50",
+        "url": "https://leetcode.com/studyplan/top-sql-50/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-214",
+    "title": "OS: CPU Scheduling Algorithms & Starvation Prevention",
+    "topic": "Operating_Systems",
+    "category": "CS_Fundamentals",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Compare FCFS, SJF, SRTF, Priority, Round Robin, and Multi-Level Feedback Queue (MLFQ) trade-offs.",
+    "learning_objectives": [
+      "Compute waiting time and turnaround time from Gantt charts",
+      "Explain convoy effect in FCFS and aging for starvation",
+      "Analyze Round Robin time quantum impact on context switches"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-215",
+    "title": "OS: Synchronization, Semaphores & Classic Concurrency Problems",
+    "topic": "Operating_Systems",
+    "category": "CS_Fundamentals",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Trace Bounded-Buffer Producer-Consumer, Readers-Writers, and Dining Philosophers synchronization.",
+    "learning_objectives": [
+      "Contrast Mutex (ownership) vs Counting Semaphore (signaling)",
+      "Identify busy-waiting vs blocking wait",
+      "Prevent deadlock in Dining Philosophers via asymmetric resource ordering"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-216",
+    "title": "OS: Deadlocks, Banker's Algorithm & Resource Allocation Graphs",
+    "topic": "Operating_Systems",
+    "category": "CS_Fundamentals",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Verify safe sequences with Banker's Algorithm and distinguish prevention, avoidance, and detection.",
+    "learning_objectives": [
+      "Recall all 4 Coffman conditions and how breaking each prevents deadlock",
+      "Trace Need = Max - Allocation in Banker's safety check",
+      "Distinguish deadlock vs livelock vs starvation"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-217",
+    "title": "OS: Paging, Segmentation, Page Replacement & Thrashing",
+    "topic": "Operating_Systems",
+    "category": "CS_Fundamentals",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Compare FIFO (Belady's anomaly), Optimal, and LRU page replacement plus TLB effective access time.",
+    "learning_objectives": [
+      "Compute Effective Access Time given TLB hit ratio",
+      "Explain page faults and thrashing under excessive multiprogramming",
+      "Describe working-set mitigation"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-218",
+    "title": "OS: File Systems, Inodes, Hard vs Soft Links & I/O",
+    "topic": "Operating_Systems",
+    "category": "CS_Fundamentals",
+    "difficulty": "Easy",
+    "dtcc_priority": "Medium",
+    "focus": "Understand inode metadata vs directory entries, hard links vs symbolic links, and buffered vs direct I/O.",
+    "learning_objectives": [
+      "Contrast hard link inode sharing vs symbolic path pointer",
+      "Explain what happens on unlink while a process holds an open file descriptor",
+      "Compare SSTF vs SCAN disk scheduling intuition"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-219",
+    "title": "CN: TCP Flow Control, Congestion Control & Connection Teardown",
+    "topic": "Computer_Networks",
+    "category": "CS_Fundamentals",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Master sliding window flow control, Slow Start, Congestion Avoidance, Fast Retransmit, and 4-way FIN/TIME_WAIT.",
+    "learning_objectives": [
+      "Distinguish rwnd (receiver flow control) vs cwnd (network congestion control)",
+      "Explain why TIME_WAIT exists for 2*MSL",
+      "Contrast 3-way handshake vs 4-way teardown"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-220",
+    "title": "CN: HTTP/1.1 vs HTTP/2, REST Semantics & Status Codes",
+    "topic": "Computer_Networks",
+    "category": "CS_Fundamentals",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Review idempotency (GET/PUT/DELETE vs POST), status codes (2xx/3xx/4xx/5xx), multiplexing, and CORS.",
+    "learning_objectives": [
+      "Contrast 401 Unauthorized vs 403 Forbidden and 502 vs 503 vs 504",
+      "Explain HTTP/1.1 head-of-line blocking vs HTTP/2 streams",
+      "Explain safe vs idempotent HTTP methods"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-221",
+    "title": "CN: IPv4/IPv6, Subnetting, CIDR & ARP",
+    "topic": "Computer_Networks",
+    "category": "CS_Fundamentals",
+    "difficulty": "Medium",
+    "dtcc_priority": "Medium",
+    "focus": "Calculate network address, broadcast address, and usable hosts from CIDR masks like /24 or /26.",
+    "learning_objectives": [
+      "Compute host count 2^(32-prefix) - 2 cleanly",
+      "Explain ARP's role mapping IP -> MAC on a LAN",
+      "Contrast private RFC1918 ranges vs public IPs"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-222",
+    "title": "CN: DNS Resolution, Caching, NAT & Firewalls",
+    "topic": "Computer_Networks",
+    "category": "CS_Fundamentals",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Trace recursive resolver -> root -> TLD -> authoritative nameserver queries plus TTL caching.",
+    "learning_objectives": [
+      "Contrast iterative vs recursive DNS steps",
+      "Explain how NAT maps internal private ports to public endpoints",
+      "Explain stateful vs stateless packet filtering"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-223",
+    "title": "CN: TLS 1.3 Handshake, Symmetric vs Asymmetric Encryption & HTTPS",
+    "topic": "Computer_Networks",
+    "category": "CS_Fundamentals",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Understand why HTTPS uses asymmetric RSA/ECDHE for key exchange/auth and symmetric AES-GCM for bulk data.",
+    "learning_objectives": [
+      "Explain certificate chain verification against trusted root CAs",
+      "Contrast authentication, integrity, and confidentiality",
+      "Explain Forward Secrecy (ECDHE)"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-224",
+    "title": "System Design: Rate Limiting & API Gateway Patterns",
+    "topic": "System_Design",
+    "category": "CS_Fundamentals",
+    "difficulty": "Medium",
+    "dtcc_priority": "Medium",
+    "focus": "Compare Token Bucket, Leaky Bucket, Fixed Window Counter, and Sliding Window Log rate limiters.",
+    "learning_objectives": [
+      "Spot Fixed Window boundary burst edge case",
+      "Explain Redis atomic INCR + EXPIRE / Lua patterns",
+      "Return HTTP 429 Too Many Requests with Retry-After"
+    ],
+    "resources": [
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-225",
+    "title": "System Design: Database Replication, Sharding & CAP Theorem",
+    "topic": "System_Design",
+    "category": "CS_Fundamentals",
+    "difficulty": "Medium",
+    "dtcc_priority": "Medium",
+    "focus": "Compare leader-follower replication lag vs consistent hashing sharding and CP vs AP trade-offs.",
+    "learning_objectives": [
+      "Explain why network partitions force a C vs A choice (PACELC intuition)",
+      "Identify hot-shard / celebrity key problems",
+      "Contrast synchronous vs asynchronous replication"
+    ],
+    "resources": [
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-226",
+    "title": "System Design: Message Queues, Idempotency & Async Clearing",
+    "topic": "System_Design",
+    "category": "CS_Fundamentals",
+    "difficulty": "Medium",
+    "dtcc_priority": "Medium",
+    "focus": "Design reliable async event pipelines with idempotency keys, retries with backoff, and Dead-Letter Queues.",
+    "learning_objectives": [
+      "Explain at-least-once delivery + idempotent consumers",
+      "Prevent duplicate financial postings using idempotency keys",
+      "Explain backpressure and DLQ triage"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-227",
+    "title": "Aptitude: Mixtures, Alligations & Partnerships",
+    "topic": "Quantitative",
+    "category": "Aptitude",
+    "difficulty": "Easy",
+    "dtcc_priority": "Medium",
+    "focus": "Apply rule of alligation ratios and time-weighted investment shares quickly.",
+    "learning_objectives": [
+      "Solve 12 timed mixture & partnership questions in 15 minutes",
+      "Verify ratio sum sanity checks",
+      "Log replacement formula shortcuts"
+    ],
+    "resources": [
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-228",
+    "title": "Aptitude: Permutations & Combinations Deep Drill",
+    "topic": "Quantitative",
+    "category": "Aptitude",
+    "difficulty": "Medium",
+    "dtcc_priority": "Medium",
+    "focus": "Master nPr, nCr, circular arrangements, identical-item division, and inclusion-exclusion.",
+    "learning_objectives": [
+      "Distinguish order-matters (nPr) vs selection (nCr)",
+      "Avoid double-counting in 'at least one' problems (use complement)",
+      "Solve 12 timed P&C questions"
+    ],
+    "resources": [
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-229",
+    "title": "Aptitude: Conditional Probability & Expected Value",
+    "topic": "Quantitative",
+    "category": "Aptitude",
+    "difficulty": "Medium",
+    "dtcc_priority": "Medium",
+    "focus": "Compute independent/dependent events, Bayes updates, and expected value under constraints.",
+    "learning_objectives": [
+      "Check sample space reduction in conditional problems",
+      "Use complement rule P(at least 1) = 1 - P(none)",
+      "Solve 12 probability questions cleanly"
+    ],
+    "resources": [
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-230",
+    "title": "Aptitude: Syllogisms, Blood Relations & Direction Sense",
+    "topic": "Logical_Reasoning",
+    "category": "Aptitude",
+    "difficulty": "Easy",
+    "dtcc_priority": "Medium",
+    "focus": "Draw clean Venn diagrams for 'All/Some/No' statements and family-tree symbols for relations.",
+    "learning_objectives": [
+      "Avoid assuming converse of 'All A are B'",
+      "Trace N/E/S/W coordinate shifts cleanly",
+      "Complete 15 logic questions under 15 minutes"
+    ],
+    "resources": [
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-231",
+    "title": "Aptitude: Data Interpretation Charts & Growth Calculations",
+    "topic": "Logical_Reasoning",
+    "category": "Aptitude",
+    "difficulty": "Easy",
+    "dtcc_priority": "Medium",
+    "focus": "Practice fast fraction-to-percentage equivalents (1/6 = 16.67%, 1/7 = 14.28%, 1/8 = 12.5%) for DI tables.",
+    "learning_objectives": [
+      "Use approximation bounds before exact division",
+      "Distinguish percentage change vs percentage-point difference",
+      "Complete 2 DI sets in 16 minutes"
+    ],
+    "resources": [
+      {
+        "label": "HackerRank Algorithms",
+        "url": "https://www.hackerrank.com/domains/algorithms"
+      }
+    ]
+  },
+  {
+    "id": "PREP-232",
+    "title": "DTCC Prep: Financial Infrastructure, Reliability & Java/SQL Mindset",
+    "topic": "DTCC",
+    "category": "Interview_Prep",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Connect Java immutability, SQL ACID transactions, and idempotency to high-integrity financial clearing systems.",
+    "learning_objectives": [
+      "Explain why ACID, auditability, and precision (BigDecimal vs double) matter in finance",
+      "Prepare crisp 'Why DTCC?' talking points grounded in engineering reliability",
+      "Review core Java + SQL integration concepts"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      },
+      {
+        "label": "PostgreSQL Documentation",
+        "url": "https://www.postgresql.org/docs/"
+      }
+    ]
+  },
+  {
+    "id": "PREP-233",
+    "title": "DTCC Prep: Rapid-Fire Java, SQL & CS Fundamentals Mock",
+    "topic": "DTCC",
+    "category": "Interview_Prep",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Test 20 mixed rapid-fire questions covering HashMap, Exceptions, Joins, Normalization, Deadlocks, and TCP.",
+    "learning_objectives": [
+      "Answer each prompt aloud in under 45 seconds",
+      "Flag weak topics for immediate next-day review",
+      "Verify zero confusion between similar terms"
+    ],
+    "resources": [
+      {
+        "label": "HackerRank Interview Prep Kit",
+        "url": "https://www.hackerrank.com/interview/interview-preparation-kit"
+      },
+      {
+        "label": "HackerRank Java Domain",
+        "url": "https://www.hackerrank.com/domains/java"
+      },
+      {
+        "label": "HackerRank SQL Domain",
+        "url": "https://www.hackerrank.com/domains/sql"
+      }
+    ]
+  },
+  {
+    "id": "PREP-234",
+    "title": "Interview Prep: Code Review, Debugging & Edge-Case Walkthrough",
+    "topic": "Technical",
+    "category": "Interview_Prep",
+    "difficulty": "Medium",
+    "dtcc_priority": "High",
+    "focus": "Practice spotting off-by-one, integer overflow, null dereference, and concurrency bugs in sample Java snippets.",
+    "learning_objectives": [
+      "Audit 5 buggy Java snippets and explain each root cause",
+      "Propose minimal, clean fixes plus regression test cases",
+      "Practice calm debugging narration"
+    ],
+    "resources": [
+      {
+        "label": "Oracle Java SE Docs",
+        "url": "https://docs.oracle.com/en/java/javase/"
+      },
+      {
+        "label": "HackerRank Interview Prep Kit",
+        "url": "https://www.hackerrank.com/interview/interview-preparation-kit"
+      }
+    ]
+  },
+  {
+    "id": "PREP-235",
+    "title": "Interview Prep: Final Behavioral STAR Portfolio & Questions to Ask",
+    "topic": "HR",
+    "category": "Interview_Prep",
+    "difficulty": "Easy",
+    "dtcc_priority": "High",
+    "focus": "Refine 6 STAR stories and 5 thoughtful engineering questions for interviewers.",
+    "learning_objectives": [
+      "Tighten each STAR story to 90\u2013120 seconds with clear personal ownership ('I', not just 'we')",
+      "Prepare role-specific questions about team architecture, testing, and mentorship",
+      "Review resume metrics for 100% honesty and accuracy"
+    ],
+    "resources": [
+      {
+        "label": "HackerRank Interview Prep Kit",
+        "url": "https://www.hackerrank.com/interview/interview-preparation-kit"
+      }
+    ]
   }
 ]

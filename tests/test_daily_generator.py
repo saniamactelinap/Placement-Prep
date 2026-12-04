@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for scripts/generate_daily_task.py and curriculum manifest."""
+"""Unit tests for multi-deliverable daily generator, validators, and monthly tracker."""
 
 from __future__ import annotations
 
@@ -15,6 +15,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import generate_daily_task as gen  # noqa: E402
+import validate_java as vjava  # noqa: E402
+import validate_sql as vsql  # noqa: E402
 
 SAMPLE_INDEX = """# Daily Practice Index
 
@@ -58,10 +60,10 @@ class DailyGeneratorTests(unittest.TestCase):
     def tearDown(self) -> None:
         self.tmpdir.cleanup()
 
-    def test_real_curriculum_has_at_least_180_valid_tasks(self) -> None:
+    def test_real_curriculum_has_over_200_valid_tasks(self) -> None:
         real_manifest = REPO_ROOT / "curriculum" / "daily_curriculum.json"
         tasks = gen.load_and_validate_manifest(real_manifest)
-        self.assertGreaterEqual(len(tasks), 180)
+        self.assertGreaterEqual(len(tasks), 220)
 
     def test_all_four_cron_to_session_mappings(self) -> None:
         self.assertEqual(gen.resolve_cron_to_slot("30 0 * * *"), "morning")
@@ -72,49 +74,55 @@ class DailyGeneratorTests(unittest.TestCase):
         with self.assertRaises(gen.CurriculumError):
             gen.resolve_cron_to_slot("0 12 * * *")
 
-    def test_curriculum_selection_topic_folder_and_eight_sections(self) -> None:
+    def test_four_sessions_produce_19_validated_deliverables_per_day(self) -> None:
         tasks = [
-            make_task("PREP-001", "Java Basics", "Java", "Java", "Beginner"),
+            make_task("PREP-002", "Primitive Data Types", "Java", "Java", "Beginner"),
             make_task("PREP-027", "Two Sum", "HashMaps", "DSA", "Easy"),
+            make_task("PREP-165", "SQL Basics", "SQL", "SQL", "Beginner"),
+            make_task("PREP-175", "OS Deadlocks", "Operating_Systems", "CS_Fundamentals", "Medium"),
         ]
         self.manifest.write_text(json.dumps(tasks), encoding="utf-8")
+        date = dt.date(2026, 12, 5)
 
-        res = gen.run_generation(
-            manifest_path=self.manifest,
-            index_path=self.index,
-            output_dir=self.output_dir,
-            target_date=dt.date(2026, 12, 4),
-            dry_run=False,
-            repo_root=self.root,
-            slot="morning",
-        )
+        morning = gen.run_generation(self.manifest, self.index, self.output_dir, date, False, self.root, slot="morning")
+        afternoon = gen.run_generation(self.manifest, self.index, self.output_dir, date, False, self.root, slot="afternoon")
+        evening = gen.run_generation(self.manifest, self.index, self.output_dir, date, False, self.root, slot="evening")
+        night = gen.run_generation(self.manifest, self.index, self.output_dir, date, False, self.root, slot="night")
 
-        self.assertTrue(res["generated"])
-        self.assertEqual(res["task_id"], "PREP-001")
-        self.assertEqual(res["day_label"], "Day_001")
-        expected_file = self.output_dir / "Java" / "Day_001_PREP-001.md"
-        self.assertTrue(expected_file.is_file())
+        self.assertEqual(morning["task_id"], "PREP-002")
+        self.assertEqual(afternoon["task_id"], "PREP-027")
+        self.assertEqual(evening["task_id"], "PREP-165")
+        self.assertEqual(night["task_id"], "PREP-175")
 
-        content = expected_file.read_text(encoding="utf-8")
-        self.assertIn("Assignment Status:** `GENERATED`", content)
-        self.assertIn("Session:** Morning", content)
-        self.assertNotIn("Assignment Status:** `COMPLETED`", content)
-        for heading in (
-            "## 1. Beginner-Friendly Explanation",
-            "## 2. Detailed Concept Explanation",
-            "## 3. Code / Query Reference",
-            "## 4. Dry Run & Sample Trace",
-            "## 5. Edge Cases & Common Mistakes",
-            "## 6. Interview Questions & Answers",
-            "## 7. Practice Links",
-            "## 8. Completion Checklist",
-        ):
-            self.assertIn(heading, content)
+        # 5 + 5 + 4 + 5 = 19 deliverable commits per day
+        total_commits = sum(r["deliverable_count"] for r in (morning, afternoon, evening, night))
+        self.assertEqual(morning["deliverable_count"], 5)
+        self.assertEqual(afternoon["deliverable_count"], 5)
+        self.assertEqual(evening["deliverable_count"], 4)
+        self.assertEqual(night["deliverable_count"], 5)
+        self.assertEqual(total_commits, 19)
 
-        idx_content = self.index.read_text(encoding="utf-8")
-        self.assertIn("| PREP-001 | Java Basics | Java | Java | 2026-12-04 (Morning) |", idx_content)
-        self.assertIn("(Java/Day_001_PREP-001.md)", idx_content)
-        self.assertIn("| GENERATED |", idx_content)
+        # Validate generated Java files & DSA test cases with validate_java
+        java_files = vjava.collect_java_files(self.root, [])
+        self.assertEqual(len(java_files), 3)  # Java Main.java, Java tests/UnitTest.java, DSA Optimal.java
+        for jf in java_files:
+            ok, msg = vjava.validate_file(jf, self.root, run_tests=True, timeout_sec=10)
+            self.assertTrue(ok, msg)
+
+        # Validate generated SQL pack with validate_sql (sqlite3)
+        sql_packs = vsql.find_sql_packs(self.root, [])
+        self.assertEqual(len(sql_packs), 1)
+        ok_sql, sql_msg = vsql.validate_sql_pack(sql_packs[0], self.root)
+        self.assertTrue(ok_sql, sql_msg)
+
+        # Duplicate prevention across all 4 slots on the same date
+        for slot in ("morning", "afternoon", "evening", "night"):
+            repeat = gen.run_generation(self.manifest, self.index, self.output_dir, date, False, self.root, slot=slot)
+            self.assertFalse(repeat["generated"])
+            self.assertEqual(repeat["skip_reason"], "duplicate")
+
+        _, rows = gen.parse_index_rows(self.index)
+        self.assertEqual(len(rows), 4)
 
     def test_duplicate_prevention_by_id_and_title(self) -> None:
         tasks = [
@@ -143,57 +151,7 @@ class DailyGeneratorTests(unittest.TestCase):
         )
         self.assertTrue(res["generated"])
         self.assertEqual(res["task_id"], "PREP-003")
-        self.assertEqual(res["day_label"], "Day_003")
-        self.assertTrue((self.output_dir / "DSA" / "Strings" / "Day_003_PREP-003.md").is_file())
-
-    def test_four_sessions_same_date_select_distinct_domains_and_block_duplicates(self) -> None:
-        tasks = [
-            make_task("PREP-001", "Java Basics", "Java", "Java", "Beginner"),
-            make_task("PREP-027", "Two Sum", "HashMaps", "DSA", "Easy"),
-            make_task("PREP-165", "SQL Basics", "SQL", "SQL", "Beginner"),
-            make_task("PREP-174", "DBMS Normalization", "DBMS", "CS_Fundamentals", "Medium"),
-            make_task("PREP-175", "OS Deadlocks", "Operating_Systems", "CS_Fundamentals", "Medium"),
-            make_task("PREP-181", "DTCC Mock Drill", "DTCC", "Interview_Prep", "Medium"),
-        ]
-        self.manifest.write_text(json.dumps(tasks), encoding="utf-8")
-        date = dt.date(2026, 12, 5)
-
-        results = {}
-        for slot in ("morning", "afternoon", "evening", "night"):
-            res = gen.run_generation(self.manifest, self.index, self.output_dir, date, False, self.root, slot=slot)
-            self.assertTrue(res["generated"], f"Expected {slot} to generate a note")
-            results[slot] = res
-
-        # Distinct task selection matched to session role:
-        # Morning -> Java, Afternoon -> DSA, Evening -> SQL/DBMS, Night -> OS/CN/Aptitude/Interview
-        self.assertEqual(results["morning"]["task_id"], "PREP-001")
-        self.assertEqual(results["afternoon"]["task_id"], "PREP-027")
-        self.assertEqual(results["evening"]["task_id"], "PREP-165")
-        self.assertEqual(results["night"]["task_id"], "PREP-175")
-
-        # Distinct commit messages per session & task ID
-        self.assertEqual(results["morning"]["commit_message"], "docs(java): add morning Java placement study notes (PREP-001)")
-        self.assertEqual(results["afternoon"]["commit_message"], "docs(dsa): add afternoon DSA coding practice (PREP-027)")
-        self.assertEqual(results["evening"]["commit_message"], "docs(sql): add evening SQL preparation (PREP-165)")
-        self.assertEqual(results["night"]["commit_message"], "docs(cs): add night CS fundamentals notes (PREP-175)")
-
-        # Re-running any of the 4 slots on the same date is blocked cleanly
-        for slot in ("morning", "afternoon", "evening", "night"):
-            repeat = gen.run_generation(self.manifest, self.index, self.output_dir, date, False, self.root, slot=slot)
-            self.assertFalse(repeat["generated"])
-            self.assertEqual(repeat["skip_reason"], "duplicate")
-
-        _, rows = gen.parse_index_rows(self.index)
-        self.assertEqual(len(rows), 4)
-        self.assertEqual(
-            [r["date"] for r in rows],
-            [
-                "2026-12-05 (Morning)",
-                "2026-12-05 (Afternoon)",
-                "2026-12-05 (Evening)",
-                "2026-12-05 (Night)",
-            ],
-        )
+        self.assertTrue((self.output_dir / "DSA" / "Strings" / "Day_003_PREP-003" / "Optimal.java").is_file())
 
     def test_rerun_idempotency_and_cli_fail_on_duplicate(self) -> None:
         tasks = [make_task("PREP-001", "Java Basics", "Java", "Java", "Beginner")]

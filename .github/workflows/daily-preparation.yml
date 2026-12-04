@@ -2,13 +2,13 @@ name: Daily Preparation Assignment
 
 on:
   schedule:
-    # Morning: 6:00 AM IST (00:30 UTC)
+    # Morning: 6:00 AM IST (00:30 UTC) -> Java (5 deliverables)
     - cron: "30 0 * * *"
-    # Afternoon: 1:00 PM IST (07:30 UTC)
+    # Afternoon: 1:00 PM IST (07:30 UTC) -> DSA (5 deliverables)
     - cron: "30 7 * * *"
-    # Evening: 5:00 PM IST (11:30 UTC)
+    # Evening: 5:00 PM IST (11:30 UTC) -> SQL & DBMS (4 deliverables)
     - cron: "30 11 * * *"
-    # Night: 8:00 PM IST (14:30 UTC)
+    # Night: 8:00 PM IST (14:30 UTC) -> CS, Aptitude & DTCC Interviews (5 deliverables)
     - cron: "30 14 * * *"
   workflow_dispatch:
     inputs:
@@ -41,6 +41,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
 
       - name: Set up Java 25 (Temurin)
         uses: actions/setup-java@v4
@@ -53,7 +54,7 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Generate scheduled study note
+      - name: Generate scheduled study deliverables
         id: generate
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -64,61 +65,91 @@ jobs:
             python3 scripts/generate_daily_task.py \
               --cron "$EVENT_SCHEDULE" \
               --fail-on-duplicate \
-              --commit-msg-file "${RUNNER_TEMP}/daily_commit_msg.txt" \
+              --commits-file "${RUNNER_TEMP}/session_commits.json" \
               --github-output "${GITHUB_OUTPUT}"
           else
             python3 scripts/generate_daily_task.py \
               --slot "$INPUT_SLOT" \
               --fail-on-duplicate \
-              --commit-msg-file "${RUNNER_TEMP}/daily_commit_msg.txt" \
+              --commits-file "${RUNNER_TEMP}/session_commits.json" \
               --github-output "${GITHUB_OUTPUT}"
           fi
 
       - name: Run generator unit tests
         run: python3 -m unittest discover -s tests -p "test_*.py" -v
 
-      - name: Validate Java solutions
+      - name: Validate Java programs and unit tests
         run: python3 scripts/validate_java.py
+
+      - name: Validate SQL schemas and query solutions
+        run: python3 scripts/validate_sql.py
 
       - name: Run repository health and secret checks
         run: python3 scripts/repository_health_check.py
 
-      - name: Verify curriculum completion if no note generated
+      - name: Verify curriculum completion if no deliverables generated
         if: steps.generate.outputs.generated != 'true'
         env:
           SKIP_REASON: ${{ steps.generate.outputs.skip_reason }}
         run: |
           if [ "$SKIP_REASON" = "exhausted" ]; then
             echo "## Daily Preparation Notice" >> "$GITHUB_STEP_SUMMARY"
-            echo "All curriculum tasks have already been generated. No commit created." >> "$GITHUB_STEP_SUMMARY"
+            echo "All curriculum tasks have already been generated. No commits created." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          echo "ERROR: Expected a generated assignment, but generation was skipped (reason=$SKIP_REASON)." >&2
+          echo "ERROR: Expected generated deliverables, but generation was skipped (reason=$SKIP_REASON)." >&2
           exit 1
 
-      - name: Commit and push generated study note
+      - name: Commit each verified deliverable and push to main
         if: steps.generate.outputs.generated == 'true'
         env:
           TASK_ID: ${{ steps.generate.outputs.task_id }}
           SLOT: ${{ steps.generate.outputs.slot }}
-          FILE_PATH: ${{ steps.generate.outputs.file_path }}
           EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: |
-          git add -- Daily_Practice/
-          if git diff --cached --quiet; then
-            echo "ERROR: Generator reported success but no changes were staged in Daily_Practice/." >&2
-            exit 1
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -F "${RUNNER_TEMP}/daily_commit_msg.txt"
-          COMMIT_SHA=$(git rev-parse --short HEAD)
-          git push origin HEAD:main
-          {
-            echo "## Daily Preparation Commit Verified"
-            echo "- **Schedule:** \`${EVENT_SCHEDULE:-manual}\`"
-            echo "- **Session:** \`$SLOT\`"
-            echo "- **Task ID:** \`$TASK_ID\`"
-            echo "- **File:** \`$FILE_PATH\`"
-            echo "- **Commit:** \`$COMMIT_SHA\`"
-          } >> "$GITHUB_STEP_SUMMARY"
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+
+          plan_path = Path(os.environ["RUNNER_TEMP"]) / "session_commits.json"
+          plan = json.loads(plan_path.read_text(encoding="utf-8"))
+          if not plan:
+              raise SystemExit("ERROR: session_commits.json is empty.")
+
+          subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+          subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+
+          created_shas = []
+          for idx, item in enumerate(plan):
+              files = list(item["files"])
+              if idx == len(plan) - 1:
+                  # Update monthly tracker right before final deliverable commit so real Git count matches
+                  subprocess.run([sys.executable, "scripts/update_monthly_progress.py", "--pending-commits", "1"], check=True)
+                  if "docs/MONTHLY_PROGRESS.md" not in files:
+                      files.append("docs/MONTHLY_PROGRESS.md")
+
+              subprocess.run(["git", "add", "--", *files], check=True)
+              diff_check = subprocess.run(["git", "diff", "--cached", "--quiet"])
+              if diff_check.returncode == 0:
+                  raise SystemExit(f"ERROR: Empty staged diff for deliverable commit: {item['message']}")
+
+              subprocess.run(["git", "commit", "-m", item["message"]], check=True)
+              sha = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
+              created_shas.append((sha, item["message"]))
+
+          subprocess.run(["git", "push", "origin", "HEAD:main"], check=True)
+          dec_count = subprocess.check_output(
+              ["git", "rev-list", "--count", "--since=2026-12-01T00:00:00", "--before=2027-01-01T00:00:00", "HEAD"],
+              text=True,
+          ).strip()
+
+          summary_path = Path(os.environ["GITHUB_STEP_SUMMARY"])
+          with summary_path.open("a", encoding="utf-8") as fh:
+              fh.write("## Daily Preparation Multi-Deliverable Commit Report\n")
+              fh.write(f"- **Schedule:** `{os.environ.get('EVENT_SCHEDULE') or 'manual'}`\n")
+              fh.write(f"- **Session:** `{os.environ['SLOT']}` | **Task ID:** `{os.environ['TASK_ID']}`\n")
+              fh.write(f"- **Commits Created & Pushed:** {len(created_shas)}\n")
+              fh.write(f"- **Actual December 2026 Git Commits:** {dec_count}\n\n")
+              for sha, msg in created_shas:
+                  fh.write(f"- `{sha}` {msg}\n")
+          PY
